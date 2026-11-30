@@ -430,6 +430,7 @@ function render(){
   $('#status').innerHTML=D.status.map((s,i)=>`<div class="cell ${esc(s.nivel)}" style="animation-delay:${i*40}ms" title="${esc(s.regra)}"><span class="c">${esc(s.cat)}</span><span class="v">${esc(s.valor)}</span>${s.rotulo!==s.valor?`<span class="t">${esc(s.rotulo)}</span>`:''}<span class="n">${esc(s.nota)}</span><span class="s">${esc(s.data)} · ${esc(s.fonte)}</span></div>`).join('')+convHTML();
   const tk=D.blocos.flatMap(b=>b.noticias.map(n=>`<a href="#${esc(b.id)}"><i>${esc(({b1:'CÂMBIO',b2:'COMMODITIES',b3:'COMEX',b4:'TRANSPORTE',b5:'CLIENTES',b6:'GHT',b8:'TECNOLOGIA'}[b.id]||'RADAR'))}</i>${esc(n.titulo)}</a>`)).join('');$('#tick').innerHTML=tk+'<span aria-hidden="true" style="display:contents">'+tk+'</span>';
   $('#rules tbody').innerHTML=D.status.map(s=>`<tr><td>${esc(s.cat)}</td><td>${esc(s.regra)}</td></tr>`).join('');
+  {const tr=$('#tick');requestAnimationFrame(()=>{const w=tr.scrollWidth/2;tr.style.animationDuration=Math.max(60,w/45).toFixed(0)+'s'})}
   $('#pend').innerHTML=D.pendencias.map(p=>`<li>${esc(p)}</li>`).join('');
   const on=new Set(D.com_noticia||[]);
   const B=D.blocos,LBL={b1:'CÂMBIO',b2:'COMMODITIES',b3:'COMEX',b4:'TRANSPORTE',b5:'CLIENTES',b6:'GHT',b7:'ECOSSISTEMA',b8:'TECNOLOGIA'};
