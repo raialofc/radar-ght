@@ -252,6 +252,7 @@ ul{padding-left:20px;margin:8px 0}li{margin-bottom:6px}
 @media(max-width:1100px){#status{grid-template-columns:repeat(3,minmax(0,1fr))}#status .conv{grid-column:1 / -1;grid-row:auto;order:-1}}
 @media(max-width:860px){#status{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){#status{grid-template-columns:minmax(0,1fr)}}
+.egrp{margin-top:28px}.egrp:first-of-type{margin-top:8px}.egh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid var(--line)}.egh h3{margin:0;font:800 22px "Red Hat Display",sans-serif}.egh span{font-size:14px;color:var(--mute)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -369,6 +370,12 @@ function card(n){
   <div class="tags"><span class="tag ${esc(n.impacto)}">Impacto ${esc(n.impacto)}</span><span class="tag ${esc(n.prob)}">Probabilidade ${esc(n.prob)}</span><span class="tag">Prazo ${esc(n.prazo)}</span></div>
   <div class="acts">${acts}</div></article>`;
 }
+function empGroups(L){
+  if(!L.some(e=>e.grupo))return `<div class="emps">${L.map(emp).join('')}</div>`;
+  const ORD=['Clientes','Fornecedores','Parceiros e outros'],DESC={Clientes:'Empresas que compram da GHT',Fornecedores:'Empresas que fornecem para a GHT, incluindo a fábrica do grupo','Parceiros e outros':'Relação com a GHT ainda a classificar'};
+  const gs=[...new Set([...ORD,...L.map(e=>e.grupo||'Parceiros e outros')])].filter(g=>L.some(e=>(e.grupo||'Parceiros e outros')===g));
+  return gs.map(g=>{const it=L.filter(e=>(e.grupo||'Parceiros e outros')===g);return `<section class="egrp"><div class="egh"><h3>${esc(g)}</h3><span>${it.length} ${it.length===1?'empresa':'empresas'}${DESC[g]?' · '+esc(DESC[g]):''}</span></div><div class="emps">${it.map(emp).join('')}</div></section>`}).join('');
+}
 function emp(e){
   const nw=(e.noticias||[]).map(n=>`<div><a href="${url(n.url)}" target="_blank" rel="noopener">${esc(n.titulo)}</a><div class="meta">${esc(n.data)} · ${esc(n.fonte)}</div><p>${esc(n.resumo)}</p></div>`).join('');
   return `<article class="emp" id="emp-${esc((e.nome||'').toLowerCase().replace(/[^a-z0-9]+/g,'-'))}"><span class="tp">${esc(e.tipo)}</span><h3>${esc(e.nome)}</h3><p>${esc(e.perfil)}${e.url_perfil?` <a href="${url(e.url_perfil)}" target="_blank" rel="noopener">Fonte</a>`:''}</p>${nw?`<div class="nw">${nw}</div>`:''}${e.vazio?`<div class="vz">${esc(e.vazio)}</div>`:''}</article>`;
@@ -442,7 +449,7 @@ function render(){
    ${b.id==='b1'?fxPanel():''}${b.id==='b2'?'':prices(b.precos)}${matriz(b.materias)}
    ${b.id==='b5'?`<div class="panel">${Object.entries(D.clientes).map(([s,l])=>`<div class="seg"><span>${esc(s)}</span><div class="chips">${l.map(c=>`<span class="chip ${on.has(c)?'on':''}">${esc(c)}</span>`).join('')}</div></div>`).join('')}<div class="src">Destacados: clientes com notícia relevante nesta edição</div></div>`:''}
    ${b.abas?`<div class="abas" role="group" aria-label="Filtrar ${esc(b.titulo)}"><button data-aba="" aria-pressed="true">Todas</button>${b.abas.map(a=>`<button data-aba="${esc(a)}" aria-pressed="false">${esc(a)}</button>`).join('')}</div>`:''}
-   ${b.empresas?`<div class="emps">${b.empresas.map(emp).join('')}</div>`:''}
+   ${b.empresas?empGroups(b.empresas):''}
    ${b.noticias.length?`<div class="news">${b.noticias.map(card).join('')}</div>`:''}
    ${b.aviso?`<div class="aviso">${esc(b.aviso)}</div>`:''}${pager(i)}</div></section>`).join('');
   document.querySelectorAll('#views > section[data-blk]').forEach(s=>s.remove());

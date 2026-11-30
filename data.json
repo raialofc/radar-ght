@@ -1498,7 +1498,7 @@
    "id": "b7",
    "num": 6,
    "titulo": "Ecossistema GHT",
-   "objetivo": "Empresas com relação direta com a GHT: fábrica própria, clientes, fornecedores e parceiros do setor.",
+   "objetivo": "Empresas com relação direta com a GHT, separadas entre clientes e fornecedores (inclui a fábrica própria do grupo).",
    "fundo": "img/industria.jpg",
    "precos": [],
    "noticias": [],
@@ -1510,7 +1510,8 @@
      "fonte_perfil": "Perfil público Freshdi",
      "url_perfil": "https://freshdi.com/supplier/HIDRAU-TORQUE-IND-EXP-LTDA",
      "noticias": [],
-     "vazio": "Sem notícia pública. Sugestão: alimentar com notícias internas (capacidade, novos itens, certificações)."
+     "vazio": "Sem notícia pública. Sugestão: alimentar com notícias internas (capacidade, novos itens, certificações).",
+     "grupo": "Fornecedores"
     },
     {
      "nome": "Kinross",
@@ -1531,7 +1532,8 @@
        "url": "https://www.reporteminero.cl/noticia/noticias/2026/10/kinross-gold-q3-2026-resultados-produccion-retorno-capital",
        "resumo": "As duas minas seguem como as operações de menor custo da companhia, que elevou de 40% para 50% a fatia do fluxo de caixa livre devolvida aos acionistas."
       }
-     ]
+     ],
+     "grupo": "Clientes"
     },
     {
      "nome": "Donaldson",
@@ -1545,7 +1547,8 @@
        "url": "https://finviz.com/news/404716/donaldson-appoints-jeff-stierman-president-of-industrial-solutions",
        "resumo": "A nomeação vale a partir de 02/11/2026. Stierman, que hoje comanda Operações de Negócio (incluindo compras, cadeia de suprimentos e manufatura), acumulará essa área até a escolha de um sucessor."
       }
-     ]
+     ],
+     "grupo": "Fornecedores"
     },
     {
      "nome": "Costex (CTP)",
@@ -1559,14 +1562,16 @@
        "url": "https://www.costex.com/press-releases/",
        "resumo": "Parceria estratégica com a Granit Parts para distribuição das peças CTP na Europa."
       }
-     ]
+     ],
+     "grupo": "Fornecedores"
     },
     {
      "nome": "L&H Industrial",
      "tipo": "Engenharia e serviços de mineração",
      "perfil": "Empresa de Gillette (EUA), fundada em 1964, que projeta, fabrica, recondiciona e monitora componentes dos maiores equipamentos de mineração.",
      "noticias": [],
-     "vazio": "Sem notícia relevante no período. Destaque do portfólio: monitoramento de condição em tempo real e serviço de campo 24 horas."
+     "vazio": "Sem notícia relevante no período. Destaque do portfólio: monitoramento de condição em tempo real e serviço de campo 24 horas.",
+     "grupo": "Parceiros e outros"
     }
    ]
   },
