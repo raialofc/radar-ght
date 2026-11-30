@@ -437,7 +437,7 @@ function render(){
   const pager=i=>{const p=B[i-1],n=B[i+1];return `<div class="pager">${p?`<a class="btn" href="#${esc(p.id)}"><small>← Bloco ${esc(p.num)}</small>${esc(p.titulo)}</a>`:`<a class="btn" href="#inicio"><small>←</small>Capa</a>`}${n?`<a class="btn pri nx" href="#${esc(n.id)}"><small style="color:#2a2400">Bloco ${esc(n.num)} →</small>${esc(n.titulo)}</a>`:`<a class="btn pri nx" href="#metodo"><small style="color:#2a2400">→</small>Como ler o radar</a>`}</div>`};
   const html=B.map((b,i)=>`<section class="band view${bgCls(b.fundo)}" id="${esc(b.id)}"${bgAttr(b.fundo)} hidden><div class="w">
    <div class="bh"><span class="num" style="--c:var(${BC[b.id]||'--az'})">Bloco ${esc(b.num)}</span><h2>${esc(b.titulo)}</h2></div><p class="obj">${esc(b.objetivo)}</p>
-   ${b.id==='b1'?fxPanel():''}${prices(b.precos)}${matriz(b.materias)}
+   ${b.id==='b1'?fxPanel():''}${b.id==='b2'?'':prices(b.precos)}${matriz(b.materias)}
    ${b.id==='b5'?`<div class="panel">${Object.entries(D.clientes).map(([s,l])=>`<div class="seg"><span>${esc(s)}</span><div class="chips">${l.map(c=>`<span class="chip ${on.has(c)?'on':''}">${esc(c)}</span>`).join('')}</div></div>`).join('')}<div class="src">Destacados: clientes com notícia relevante nesta edição</div></div>`:''}
    ${b.abas?`<div class="abas" role="group" aria-label="Filtrar ${esc(b.titulo)}"><button data-aba="" aria-pressed="true">Todas</button>${b.abas.map(a=>`<button data-aba="${esc(a)}" aria-pressed="false">${esc(a)}</button>`).join('')}</div>`:''}
    ${b.empresas?`<div class="emps">${b.empresas.map(emp).join('')}</div>`:''}
