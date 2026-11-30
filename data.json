@@ -1155,7 +1155,7 @@
    "id": "b3",
    "num": 3,
    "titulo": "Comex",
-   "objetivo": "Frete internacional, portos, rotas marítimas e riscos para importação e exportação.",
+   "objetivo": "Frete China–Brasil, mudanças tributárias e de NCM, riscos geopolíticos, portos brasileiros e disponibilidade de contêineres.",
    "precos": [
     {
      "item": "Drewry WCI (global, 40 pés)",
@@ -1209,7 +1209,8 @@
       "estoque": "Reforçar cobertura de itens com origem ou trânsito pelo Golfo.",
       "comercial": "Sem efeito direto.",
       "logistica": "Confirmar com armadores rotas, escalas e sobretaxas de risco de guerra."
-     }
+     },
+     "aba": "Riscos geopolíticos"
     },
     {
      "titulo": "Rota Suez/Mar Vermelho ganha tráfego, mas Drewry alerta para piora da segurança em Bab al-Mandab",
@@ -1225,7 +1226,8 @@
       "estoque": "Manter folga de lead time para importados da Europa.",
       "comercial": "Sem efeito direto.",
       "logistica": "Monitorar mudanças de rota dos armadores para dezembro e janeiro."
-     }
+     },
+     "aba": "Riscos geopolíticos"
     },
     {
      "titulo": "Porto de Santos segue com mais de 30 sistemas em modo alternativo após ataque cibernético",
@@ -1241,7 +1243,8 @@
       "estoque": "Sem ação imediata.",
       "comercial": "Sem efeito direto.",
       "logistica": "Pedir ao despachante e ao terminal alerta sobre atrasos documentais em cargas que chegam por Santos."
-     }
+     },
+     "aba": "Portos brasileiros"
     },
     {
      "titulo": "Gecex reduz imposto de importação de bens de capital; medida vale desde 20/11",
@@ -1257,10 +1260,70 @@
       "estoque": "Sem ação imediata.",
       "comercial": "Avaliar se clientes de mineração terão equipamentos importados mais baratos, com efeito na demanda por peças.",
       "logistica": "Alinhar com o despachante a aplicação da nova alíquota nas próximas DIs."
-     }
+     },
+     "aba": "Tributário e NCM"
     }
    ],
-   "fundo": "img/maritimo.jpg"
+   "fundo": "img/maritimo.jpg",
+   "temas": [
+    {
+     "tema": "Frete China–Brasil",
+     "valor": "US$ 3.667/TEU",
+     "nivel": "normal",
+     "rotulo": "▼ −9,1% na semana",
+     "leitura": "Frete spot Xangai–Santos (SCFI) caiu de US$ 4.034 para US$ 3.667 por contêiner de 20 pés.",
+     "data": "13/11/2026",
+     "fonte": "Shanghai Shipping Exchange (SCFI) via ShipUniverse",
+     "url": "https://www.shipuniverse.com/?p=27833"
+    },
+    {
+     "tema": "Tributário e NCM",
+     "valor": "Gecex",
+     "nivel": "atencao",
+     "rotulo": "Checar NCMs",
+     "leitura": "Redução temporária do imposto de importação de cerca de 400 bens de capital, válida desde 20/11. Conferir se há NCMs do portfólio GHT.",
+     "data": "20/11/2026",
+     "fonte": "Global Trade Alert",
+     "url": "https://globaltradealert.org/intervention/162671-brazil-modification-of-import-duties-on-408-capital-goods-november-2026"
+    },
+    {
+     "tema": "Riscos geopolíticos",
+     "valor": "Alto",
+     "nivel": "alerta",
+     "rotulo": "",
+     "leitura": "Ataques a navios continuam em Ormuz: petroleiro atingido em 18/11 ao norte de Khasab, após incidentes em 15, 16 e 17/11. A OMI registra 138 incidentes desde o início do conflito. No Mar Vermelho, a Drewry alerta para piora da segurança em Bab al-Mandab.",
+     "data": "19/11/2026",
+     "fonte": "Gulf News / UKMTO; Drewry",
+     "url": ""
+    },
+    {
+     "tema": "Portos brasileiros",
+     "valor": "Normal",
+     "nivel": "normal",
+     "rotulo": "Porto de Santos",
+     "leitura": "Sem greve, bloqueio ou fila registrados nos últimos 7 dias. Desde o ataque cibernético de 06/11, a APS opera mais de 30 sistemas administrativos em contingência; atracações, carga e acessos seguem normais.",
+     "data": "18/11/2026",
+     "fonte": "ABCdoABC / APS",
+     "url": ""
+    },
+    {
+     "tema": "Contêineres",
+     "valor": "Sem dado",
+     "nivel": "semdado",
+     "rotulo": "",
+     "leitura": "Sem fonte pública confiável definida. Candidatos: índice de disponibilidade (CAx) da Container xChange para Santos e Xangai.",
+     "data": "",
+     "fonte": "",
+     "url": ""
+    }
+   ],
+   "abas": [
+    "Frete China–Brasil",
+    "Tributário e NCM",
+    "Riscos geopolíticos",
+    "Portos brasileiros",
+    "Contêineres"
+   ]
   },
   {
    "id": "b4",
