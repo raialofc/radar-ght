@@ -234,6 +234,24 @@ ul{padding-left:20px;margin:8px 0}li{margin-bottom:6px}
 .herobg .hero>div{max-width:640px}
 .herobg .hero h1{font-size:clamp(44px,6.2vw,84px)}
 @media(max-width:900px){.herobg{background-position:70% center;min-height:auto}.herobg .hero>div{background:color-mix(in srgb,var(--bg) 78%,transparent);border-radius:20px;padding:4px 0}}
+
+.conv{display:flex;flex-direction:column;gap:12px;padding:18px 18px 14px;border-radius:var(--r);background:var(--bg2);border:1px solid var(--line);border-top:3px solid var(--am)}
+.conv h3{margin:0;font:800 16px "Red Hat Display",sans-serif;display:flex;align-items:center;gap:8px}
+.conv .rate{font:800 clamp(22px,2.2vw,28px)/1.1 "Red Hat Display",sans-serif}
+.conv .rate small{display:block;font:500 13px "Red Hat Text",sans-serif;color:var(--mute);margin-bottom:4px}
+.conv .row{display:grid;grid-template-columns:minmax(0,1fr) 96px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
+.conv .row:focus-within{border-color:var(--am);box-shadow:0 0 0 2px color-mix(in srgb,var(--am) 35%,transparent)}
+.conv input,.conv select{font:600 18px "Red Hat Text",sans-serif;color:var(--ink);background:transparent;border:0;padding:10px 12px;min-width:0;outline:none}
+.conv select{font-size:15px;border-left:1px solid var(--line);cursor:pointer;background:var(--bg2)}
+.conv select option{color:#111;background:#fff}
+.conv .sw{align-self:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-size:16px;line-height:1}
+.conv .sw:hover{border-color:var(--am)}
+.conv .src{margin:0}
+#status{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.15fr);grid-auto-flow:dense}
+#status .conv{grid-column:4;grid-row:1 / span 3;align-self:start}
+@media(max-width:1100px){#status{grid-template-columns:repeat(3,minmax(0,1fr))}#status .conv{grid-column:1 / -1;grid-row:auto;order:-1}}
+@media(max-width:860px){#status{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){#status{grid-template-columns:minmax(0,1fr)}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -363,6 +381,36 @@ function prices(p){
   if(!p.length)return '';
     return `<div class="panel"><table class="stack"><thead><tr><th>Item</th><th>Valor</th><th>Variação</th><th>Data · fonte</th></tr></thead><tbody>${p.map(r=>`<tr><td>${esc(r.item)}</td><td class="nb">${esc(r.valor)}</td><td>${esc(r.var)}</td><td><a href="${url(r.url)}" target="_blank" rel="noopener">${esc(r.data)} · ${esc(r.fonte)}</a></td></tr>`).join('')}</tbody></table></div>`;
 }
+
+const CUR={BRL:['Real','R$'],USD:['Dólar','US$'],EUR:['Euro','€']};
+function rateBRL(c){if(c==='BRL')return 1;const s=D.fx[c.toLowerCase()];return s&&s.length?s[s.length-1][1]:NaN}
+function convHTML(){
+  const u=D.fx.usd[D.fx.usd.length-1],e=D.fx.eur[D.fx.eur.length-1];
+  const opt=sel=>Object.keys(CUR).map(k=>`<option value="${k}"${k===sel?' selected':''}>${k}</option>`).join('');
+  return `<div class="conv" data-conv><h3>Conversor de moedas</h3>
+   <div class="rate" aria-live="polite"><small data-k="lbl">1 Dólar americano igual a</small><span data-k="rt"></span></div>
+   <label class="row"><input type="text" inputmode="decimal" data-k="a" value="1" aria-label="Valor de origem"><select data-k="ca" aria-label="Moeda de origem">${opt('USD')}</select></label>
+   <button type="button" class="sw" data-k="sw" aria-label="Inverter moedas">⇅</button>
+   <label class="row"><input type="text" inputmode="decimal" data-k="b" aria-label="Valor convertido"><select data-k="cb" aria-label="Moeda de destino">${opt('BRL')}</select></label>
+   <p class="src">PTAX venda do Banco Central · dólar ${esc(u[0])} · euro ${esc(e[0])}. Referência oficial; não inclui spread de banco, IOF nem câmbio turismo.</p></div>`;
+}
+const fmtN=(v,d=2)=>isFinite(v)?v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d}):'';
+const parseN=s=>{s=String(s).trim().replace(/\s|R\$|US\$|€/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');const v=parseFloat(s);return isFinite(v)?v:NaN};
+function convCalc(el,from){
+  const q=k=>el.querySelector(`[data-k="${k}"]`),ca=q('ca').value,cb=q('cb').value,f=rateBRL(ca)/rateBRL(cb);
+  if(from==='b'){const v=parseN(q('b').value);q('a').value=isFinite(v)?fmtN(v/f):''}
+  else{const v=parseN(q('a').value);q('b').value=isFinite(v)?fmtN(v*f):''}
+  const nm={BRL:'Real brasileiro',USD:'Dólar americano',EUR:'Euro'};
+  q('lbl').textContent=`1 ${nm[ca]} igual a`;q('rt').textContent=`${fmtN(f,4)} ${nm[cb]}`;
+}
+function bindConv(){
+  document.querySelectorAll('[data-conv]').forEach(el=>{if(el.dataset.ok)return;el.dataset.ok=1;
+    el.addEventListener('input',e=>{const k=e.target.dataset.k;convCalc(el,k==='b'?'b':'a')});
+    el.addEventListener('change',e=>{if(e.target.tagName==='SELECT')convCalc(el,'a')});
+    el.querySelector('[data-k="sw"]').addEventListener('click',()=>{const a=el.querySelector('[data-k="ca"]'),b=el.querySelector('[data-k="cb"]');[a.value,b.value]=[b.value,a.value];convCalc(el,'a')});
+    el.querySelector('[data-k="a"]').addEventListener('blur',e=>{const v=parseN(e.target.value);if(isFinite(v))e.target.value=fmtN(v)});
+    convCalc(el,'a');});
+}
 function fxPanel(){
   return `<div class="two"><div class="panel fxp">
    <div class="tabs" role="group" aria-label="Moeda"><button data-c="usd">Dólar</button><button data-c="eur">Euro</button><span style="flex:1"></span><button data-r="21">30 dias</button><button data-r="90">90 dias</button></div>
@@ -370,6 +418,7 @@ function fxPanel(){
    <div class="fig" id="fxfig"><svg id="fxsvg" role="img" aria-label="Gráfico da cotação"></svg><div class="tip" id="tip"></div></div>
    <div class="src">PTAX venda, dias úteis · Fonte: Banco Central do Brasil (SGS 1 e 21619)</div></div>
    <div style="display:grid;gap:20px;align-content:start">
+   ${convHTML()}
    <div class="panel"><h3>Indicadores</h3><table class="stack"><thead><tr><th>Indicador</th><th>Valor</th><th>Referência</th></tr></thead><tbody>${D.indicadores.map(i=>`<tr><td><a href="${url(i.url)}" target="_blank" rel="noopener">${esc(i.nome)}</a></td><td class="nb">${esc(i.valor)}</td><td>${esc(i.ref)}</td></tr>`).join('')}</tbody></table><div class="src">Fontes: Banco Central e Copom</div></div>
    <div class="panel"><h3>Dólar · média mensal (12 meses)</h3><div class="bars" id="mbars"></div><div class="src">PTAX venda, média do mês · SGS 3698 · *mês em curso, média das PTAX diárias</div></div>
    </div></div>`;
@@ -378,7 +427,7 @@ function render(){
   $('#ed').textContent=D.edicao;$('#pulso-ed').textContent=D.edicao;
   const u=new Date(D.atualizado);$('#upd').textContent='Atualizado em '+u.toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short',timeZone:'America/Sao_Paulo'});
   $('#headline').textContent=D.manchete;$('#lede').textContent=D.resumo;
-  $('#status').innerHTML=D.status.map((s,i)=>`<div class="cell ${esc(s.nivel)}" style="animation-delay:${i*40}ms" title="${esc(s.regra)}"><span class="c">${esc(s.cat)}</span><span class="v">${esc(s.valor)}</span>${s.rotulo!==s.valor?`<span class="t">${esc(s.rotulo)}</span>`:''}<span class="n">${esc(s.nota)}</span><span class="s">${esc(s.data)} · ${esc(s.fonte)}</span></div>`).join('');
+  $('#status').innerHTML=D.status.map((s,i)=>`<div class="cell ${esc(s.nivel)}" style="animation-delay:${i*40}ms" title="${esc(s.regra)}"><span class="c">${esc(s.cat)}</span><span class="v">${esc(s.valor)}</span>${s.rotulo!==s.valor?`<span class="t">${esc(s.rotulo)}</span>`:''}<span class="n">${esc(s.nota)}</span><span class="s">${esc(s.data)} · ${esc(s.fonte)}</span></div>`).join('')+convHTML();
   const tk=D.blocos.flatMap(b=>b.noticias.map(n=>`<a href="#${esc(b.id)}"><i>${esc(({b1:'CÂMBIO',b2:'COMMODITIES',b3:'COMEX',b4:'TRANSPORTE',b5:'CLIENTES',b6:'GHT',b8:'TECNOLOGIA'}[b.id]||'RADAR'))}</i>${esc(n.titulo)}</a>`)).join('');$('#tick').innerHTML=tk+'<span aria-hidden="true" style="display:contents">'+tk+'</span>';
   $('#rules tbody').innerHTML=D.status.map(s=>`<tr><td>${esc(s.cat)}</td><td>${esc(s.regra)}</td></tr>`).join('');
   $('#pend').innerHTML=D.pendencias.map(p=>`<li>${esc(p)}</li>`).join('');
@@ -404,6 +453,7 @@ function render(){
   $('#mbars').innerHTML=m.map((x,i)=>`<div class="bar"><span>${esc(x[0])}</span><i class="${i===m.length-1?'hot':''}" style="width:${((x[1]-mn)/(mx-mn)*100).toFixed(1)}%"></i><span>${br(x[1],2)}</span></div>`).join('');
   document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.c)cur=b.dataset.c;if(b.dataset.r)range=+b.dataset.r;draw()}));
   const ro=new ResizeObserver(draw);ro.observe($('#fxfig'));
+  bindConv();
   route(true);
 }
 const ORDER=()=>['inicio',...D.blocos.map(b=>b.id),'metodo'];
