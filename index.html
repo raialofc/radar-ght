@@ -174,7 +174,7 @@ ul{padding-left:20px;margin:8px 0}li{margin-bottom:6px}
 .pulse .lede{margin-top:10px}
 .pulse .grid{margin-top:22px}
 .pulse .cell{min-height:132px;padding:16px 18px}.pulse .cell .v{font-size:clamp(22px,2.4vw,28px)}
-.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
 @media(max-width:1000px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.tiles{grid-template-columns:minmax(0,1fr)}}
 .tile{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:230px;border-radius:var(--r);overflow:hidden;text-decoration:none;color:#fff;isolation:isolate;background:#111014;box-shadow:0 18px 40px -28px rgba(0,0,0,.6)}
@@ -274,7 +274,7 @@ ul{padding-left:20px;margin:8px 0}li{margin-bottom:6px}
   <circle cx="86.5" cy="33.5" r="7" fill="#F2C200" stroke="currentColor" stroke-width="2.5"/>
 </svg>
 <span class="rtxt"><b>RADAR</b><small>Estratégico de Supply Chain</small></span></a><span class="sp"></span><div class="meta-r"><div class="dt"><span id="ed">Carregando…</span><span id="upd"></span></div><span class="eb sm">Desenvolvido internamente · GHT</span></div></div>
-  <nav class="tabsnav" aria-label="Blocos"><a href="#inicio" class="home">Capa</a><a href="#b1" style="--c:var(--am)">1 Câmbio</a><a href="#b2" style="--c:var(--ro)">2 Commodities</a><a href="#b3" style="--c:var(--az)">3 Comex</a><a href="#b4" style="--c:var(--la)">4 Transporte</a><a href="#b5" style="--c:var(--co)">5 Clientes</a><a href="#b6" style="--c:var(--ght)">6 Notícias GHT</a><a href="#b7" style="--c:var(--az2)">7 Ecossistema</a><a href="#b8" style="--c:var(--vd)">8 Tecnologia</a><a href="#metodo">Como ler</a></nav>
+  <nav class="tabsnav" aria-label="Blocos"><a href="#inicio" class="home">Capa</a><span id="tabsb" style="display:contents"></span><a href="#metodo">Como ler</a></nav>
   <div class="tick top-tick" aria-label="Últimas"><b>ÚLTIMAS</b><div class="vp"><div class="tr" id="tick"></div></div></div>
 </header>
 <main id="views">
@@ -433,7 +433,9 @@ function render(){
   {const tr=$('#tick');requestAnimationFrame(()=>{const w=tr.scrollWidth/2;tr.style.animationDuration=Math.max(60,w/45).toFixed(0)+'s'})}
   $('#pend').innerHTML=D.pendencias.map(p=>`<li>${esc(p)}</li>`).join('');
   const on=new Set(D.com_noticia||[]);
+  const TABN={b1:'Câmbio',b2:'Commodities',b3:'Comex',b4:'Transporte',b5:'Clientes',b6:'Notícias GHT',b7:'Ecossistema',b8:'Tecnologia'};
   const B=D.blocos,LBL={b1:'CÂMBIO',b2:'COMMODITIES',b3:'COMEX',b4:'TRANSPORTE',b5:'CLIENTES',b6:'GHT',b7:'ECOSSISTEMA',b8:'TECNOLOGIA'};
+  $('#tabsb').innerHTML=B.map(b=>`<a href="#${esc(b.id)}" style="--c:var(${BC[b.id]||'--az'})">${esc(b.num)} ${esc(TABN[b.id]||b.titulo)}</a>`).join('');
   const pager=i=>{const p=B[i-1],n=B[i+1];return `<div class="pager">${p?`<a class="btn" href="#${esc(p.id)}"><small>← Bloco ${esc(p.num)}</small>${esc(p.titulo)}</a>`:`<a class="btn" href="#inicio"><small>←</small>Capa</a>`}${n?`<a class="btn pri nx" href="#${esc(n.id)}"><small style="color:#2a2400">Bloco ${esc(n.num)} →</small>${esc(n.titulo)}</a>`:`<a class="btn pri nx" href="#metodo"><small style="color:#2a2400">→</small>Como ler o radar</a>`}</div>`};
   const html=B.map((b,i)=>`<section class="band view${bgCls(b.fundo)}" id="${esc(b.id)}"${bgAttr(b.fundo)} hidden><div class="w">
    <div class="bh"><span class="num" style="--c:var(${BC[b.id]||'--az'})">Bloco ${esc(b.num)}</span><h2>${esc(b.titulo)}</h2></div><p class="obj">${esc(b.objetivo)}</p>
