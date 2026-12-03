@@ -147,9 +147,9 @@ ul{padding-left:20px;margin:8px 0}li{margin-bottom:6px}
 .tabsnav a::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c,var(--mute))}
 .tabsnav a:hover{color:var(--ink)}
 .tabsnav a[aria-current=page]{color:var(--ink);border-bottom-color:var(--c,var(--ink))}
-.tabsnav a.home::before{display:none}
+.tabsnav a.home::before{display:none}.tabsnav a.eq{--c:var(--ght)}
 .view[hidden]{display:none!important}
-.view{animation:vin .35s ease both}@keyframes vin{from{opacity:0;transform:translateY(8px)}}
+.view{animation:vin .35s ease both}@keyframes vin{from{opacity:0}}
 @media(prefers-reduced-motion:reduce){.view{animation:none}}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:28px 56px;align-items:center}
 @media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
@@ -174,8 +174,8 @@ ul{padding-left:20px;margin:8px 0}li{margin-bottom:6px}
 .pulse .lede{margin-top:10px}
 .pulse .grid{margin-top:22px}
 .pulse .cell{min-height:132px;padding:16px 18px}.pulse .cell .v{font-size:clamp(22px,2.4vw,28px)}
-.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
-@media(max-width:1000px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:22px}
+@media(max-width:1279px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.tiles{grid-template-columns:minmax(0,1fr)}}
 .tile{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:230px;border-radius:var(--r);overflow:hidden;text-decoration:none;color:#fff;isolation:isolate;background:#111014;box-shadow:0 18px 40px -28px rgba(0,0,0,.6)}
 .tile::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--img) center/cover no-repeat;transition:transform .5s ease}
@@ -227,9 +227,8 @@ ul{padding-left:20px;margin:8px 0}li{margin-bottom:6px}
 .eb.sm{display:inline-flex;align-items:center;font:700 11px "Red Hat Text",sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--ink);background:color-mix(in srgb,var(--am) 30%,transparent);border:1px solid color-mix(in srgb,var(--am) 70%,transparent);padding:3px 10px;border-radius:14px}
 .eb.sm{white-space:nowrap}@media(max-width:700px){.meta-r .eb.sm{font-size:8px;padding:2px 7px;letter-spacing:.03em}.meta-r{gap:4px}}
 .team-ft{margin:18px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:15px;color:var(--mute)}.team-ft b{color:var(--ink)}
-.herobg{position:relative;background:url('img/fundo-capa-escuro.svg') right center/cover no-repeat;min-height:min(78vh,760px);display:flex;align-items:center}
-@media(prefers-color-scheme:light){:root:not([data-theme=dark]) .herobg{background-image:url('img/fundo-capa-claro.svg')}}
-:root[data-theme=light] .herobg{background-image:url('img/fundo-capa-claro.svg')}
+.herobg{position:relative;background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 92%,transparent) 0,color-mix(in srgb,var(--bg) 75%,transparent) 40%,transparent 66%),linear-gradient(0deg,var(--bg) 0,transparent 22%),url('img/capa.webp') 88% center/cover no-repeat;min-height:min(82vh,800px);display:flex;align-items:center}
+@media(min-width:1100px){.herobg{background-color:var(--bg);background-size:100% 100%,100% 100%,auto 100%;background-position:0 0,0 0,calc(100% + 300px) center}}
 .herobg .hero{grid-template-columns:minmax(0,1fr);width:100%}
 .herobg .hero>div{max-width:640px}
 .herobg .hero h1{font-size:clamp(44px,6.2vw,84px)}
@@ -259,6 +258,88 @@ ul{padding-left:20px;margin:8px 0}li{margin-bottom:6px}
 .tema .v{font:800 clamp(20px,1.9vw,26px)/1.1 "Red Hat Display",sans-serif}.tema .t{font-size:13px;font-weight:700}.tema .n{font-size:14px;line-height:1.4;color:var(--mute)}.tema .s{font-size:12px;color:var(--mute);margin-top:auto;padding-top:6px}
 .tg{flex:none;font:800 11px "Red Hat Text",sans-serif;text-transform:uppercase;letter-spacing:.04em;padding:4px 9px;border-radius:12px;white-space:nowrap}.tg.normal{background:var(--az);color:#06202a}.tg.atencao{background:var(--am);color:#2a2400}.tg.alerta{background:var(--vivo);color:#fff}.tg.semdado{background:var(--bg3);color:var(--mute);border:1px dashed var(--line)}
 @media(max-width:1100px){.temas{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:700px){.temas{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:430px){.temas{grid-template-columns:minmax(0,1fr)}}
+button.chip{font:inherit;font-size:14px;background:transparent;cursor:pointer}button.chip b{display:inline-block;min-width:18px;margin-left:4px;padding:0 5px;border-radius:9px;background:var(--la);color:#1b1030;font-size:12px;text-align:center}
+.chip[aria-pressed=true],.segb[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:hover,.segb:hover{border-color:var(--ink)}
+.segb{font:700 13px "Red Hat Text",sans-serif;color:var(--mute);background:transparent;border:1px solid transparent;border-radius:12px;padding:2px 8px;margin-left:-8px;cursor:pointer;text-transform:uppercase;letter-spacing:.04em}
+.cli-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line)}.cli-top .hint{font-size:13px;color:var(--mute)}
+.chip.all{font-weight:700}
+.cnav{margin:6px 0 18px}.cbw{position:relative}
+.cbar{display:flex;align-items:stretch;gap:0;background:#141217;border-radius:14px;padding:0 6px;overflow-x:auto;scrollbar-width:none}.cbar::-webkit-scrollbar{display:none}
+.cseg{position:static;flex:none;display:flex}
+.cb{flex:none;display:flex;align-items:center;gap:6px;min-height:54px;padding:0 18px;background:transparent;border:0;color:#fff;font:700 15px "Red Hat Text",sans-serif;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+.cb .car{font-size:11px;opacity:.6}
+.cb b{min-width:18px;padding:0 5px;border-radius:9px;background:var(--am);color:#2a2400;font-size:11px;text-align:center}
+.cb:hover,.cseg.open .cb{background:#26232c}
+.cb[aria-pressed=true]{border-bottom-color:var(--am);background:#26232c}
+.cb.all{background:var(--am);color:#2a2400;margin:8px 8px 8px 0;min-height:38px;border-radius:10px;border-bottom:0}
+.cb.all[aria-pressed=false]{background:transparent;color:#fff;border:1px solid #3a3640}
+.cdd{position:absolute;left:0;right:0;top:100%;z-index:5;margin-top:6px;}.cdd::before{content:'';position:absolute;left:0;right:0;top:-8px;height:8px}.cdd{padding:18px 20px;border-radius:14px;background:var(--bg);border:1px solid var(--line);box-shadow:0 24px 48px -20px rgba(0,0,0,.45)}
+.cdd-h{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;font:800 18px "Red Hat Display",sans-serif}
+.csel{margin-top:10px;font-size:14px;color:var(--mute)}.csel b{color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.frete{margin:6px 0 22px;border-top-color:var(--la)}
+.frete .pill{font:700 11px "Red Hat Text",sans-serif;padding:3px 8px;border-radius:99px;background:color-mix(in srgb,var(--la) 18%,transparent);color:var(--ink)}
+.fg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.fld{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mute);font-weight:600}
+.fld input,.fld select{font:600 16px "Red Hat Text",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 11px;min-width:0}
+.fld select option{color:#111;background:#fff}
+.fld input:focus,.fld select:focus{outline:none;border-color:var(--la);box-shadow:0 0 0 2px color-mix(in srgb,var(--la) 30%,transparent)}
+.fld input:disabled{opacity:.75}
+.fres{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.fres>div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.fres small{font-size:12px;color:var(--mute)}.fres b{font:800 19px "Red Hat Display",sans-serif}.fres em{font-style:normal;font-size:12px;color:var(--mute)}
+.frete .obs{margin:0;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--la) 14%,transparent);font-size:14px}
+@media(max-width:900px){.fg{grid-template-columns:repeat(2,minmax(0,1fr))}.fres{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.fg{grid-template-columns:minmax(0,1fr)}}
+.enso{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:16px;margin:6px 0 18px}
+.enso>div{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
+.enso .eb1{border-top:3px solid var(--vivo);display:flex;flex-direction:column;gap:4px}
+.eb1 .c{font:700 12px "Red Hat Text",sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.eb1 .v{font:800 40px/1 "Red Hat Display",sans-serif}.eb1 .t{font-weight:800;color:var(--vivo)}.eb1 .n{font-size:13px;color:var(--mute)}.eb1 p{margin:6px 0 0;font-size:15px}.eb1 .s{font-size:12px;color:var(--lk)}
+.eb2 h3{margin:0 0 8px;font:800 18px "Red Hat Display",sans-serif}.eb2 ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:15px}
+.regs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.reg{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:flex;flex-direction:column;gap:10px;border-top:3px solid var(--vd)}
+.reg.alta{border-top-color:var(--ght)}.reg.atencao{border-top-color:var(--vivo)}
+.reg .rh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 8px}.reg h3{margin:0;font:800 20px "Red Hat Display",sans-serif}
+.reg .lv{font:700 11px "Red Hat Text",sans-serif;padding:3px 9px;border-radius:99px;background:color-mix(in srgb,var(--ght) 22%,transparent)}
+.reg.atencao .lv{background:color-mix(in srgb,var(--vivo) 22%,transparent)}.reg.normal .lv{background:color-mix(in srgb,var(--vd) 22%,transparent)}
+.reg .fil{display:flex;flex-wrap:wrap;gap:6px}.reg .fil span{font-size:12px;font-weight:700;padding:3px 8px;border-radius:8px;background:var(--bg3)}
+.reg p{margin:0;font-size:14px}.reg b{display:block;font:700 11px "Red Hat Text",sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin-bottom:3px}
+.reg .op div{display:flex;flex-wrap:wrap;gap:6px}.reg .op span{font-size:13px;padding:4px 10px;border-radius:99px;border:1px solid color-mix(in srgb,var(--ght) 60%,transparent);background:color-mix(in srgb,var(--ght) 10%,transparent)}
+@media(max-width:800px){.enso{grid-template-columns:minmax(0,1fr)}}
+.ejump{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px}.ejump button{cursor:pointer;font:700 14px "Red Hat Text",sans-serif;padding:7px 12px;border-radius:99px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);text-decoration:none}.ejump button:hover{border-color:var(--az2)}.ejump b{color:var(--az2)}
+.fontes{margin:26px 0 6px;background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:4px 18px}
+.fontes summary{cursor:pointer;padding:12px 0;font:800 16px "Red Hat Display",sans-serif}.fontes summary b{font-size:12px;padding:2px 7px;border-radius:99px;background:var(--bg3);margin-left:4px}
+.fontes ul{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px 20px}
+.fontes li{display:flex;flex-wrap:wrap;gap:2px 8px;font-size:14px}.fontes li a{font-weight:700;color:var(--lk)}.fontes li>span:last-child{flex-basis:100%;color:var(--mute)}
+.fontes .pw{font:700 10px "Red Hat Text",sans-serif;text-transform:uppercase;padding:2px 6px;border-radius:6px;background:color-mix(in srgb,var(--vivo) 18%,transparent);align-self:center}
+.egrp{scroll-margin-top:170px}
+.tsecs{display:grid;gap:22px;margin-top:24px}.tsec[hidden]{display:none}
+.tsec{background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--az);border-radius:var(--r);padding:22px 24px;display:flex;flex-direction:column;gap:14px;scroll-margin-top:170px}
+.tsh{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}.tsh h3{margin:6px 0 0;font:800 24px "Red Hat Display",sans-serif}
+.tv{font:800 24px "Red Hat Display",sans-serif;text-align:right}.tv small{display:block;font:500 13px "Red Hat Text",sans-serif;color:var(--mute)}
+.tl{margin:0;font-size:15px;color:var(--mute)}.tl a{color:var(--lk);font-size:13px}
+.tnews{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.tnews .card .aba{display:none}
+.trefs{border-top:1px solid var(--line);padding-top:12px}.trefs>b{display:block;font:700 12px "Red Hat Text",sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin-bottom:8px}
+.trefs ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px 18px}
+.trefs li{display:flex;flex-wrap:wrap;gap:2px 8px;font-size:14px}.trefs li a{font-weight:700;color:var(--lk)}.trefs li>span:last-child{flex-basis:100%;color:var(--mute)}
+.trefs .pw,.trefs .esp{font:700 10px "Red Hat Text",sans-serif;text-transform:uppercase;padding:2px 6px;border-radius:6px;align-self:center}
+.trefs .pw{background:color-mix(in srgb,var(--vivo) 18%,transparent)}.trefs .esp{background:color-mix(in srgb,var(--az) 18%,transparent)}
+@media(max-width:600px){.tsec{padding:16px}.tv{text-align:left}}
+/* vidro: imagem do bloco na proporção original (sem zoom), por trás dos cards */
+.hasimg.foto::before{height:auto;bottom:0;opacity:1;background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 50%,transparent) 0,color-mix(in srgb,var(--bg) 15%,transparent) 45%,transparent 100%) top/100% min(100%,calc(100vw / 1.77)) no-repeat,var(--img) center top/100% auto no-repeat;-webkit-mask-image:none;mask-image:none}
+.alt.hasimg.foto::before{background:linear-gradient(90deg,color-mix(in srgb,var(--bg2) 50%,transparent) 0,color-mix(in srgb,var(--bg2) 15%,transparent) 45%,transparent 100%) top/100% min(100%,calc(100vw / 1.77)) no-repeat,var(--img) center top/100% auto no-repeat}
+.hasimg.foto::after{content:"";position:absolute;left:0;right:0;top:calc(100vw / 1.77 - min(240px,30vw));height:min(240px,30vw);z-index:-1;background:linear-gradient(180deg,transparent,var(--bg) 88%);pointer-events:none}
+.alt.hasimg.foto::after{background:linear-gradient(180deg,transparent,var(--bg2) 88%)}
+.hasimg.foto :is(.card,.emp,.reg,.enso>div,.tsec,.tema,.conv,.panel,.fontes,.egh,.ejump button,.abas button:not([aria-pressed=true]),.fres>div){background:color-mix(in srgb,var(--bg2) 74%,transparent);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%)}
+.hasimg.foto .tsec .card{background:color-mix(in srgb,var(--bg) 62%,transparent)}
+.hasimg.foto .egh{padding:8px 14px;border-radius:14px}
+.hasimg.foto .obj{display:inline-block;padding:6px 12px;border-radius:12px;background:color-mix(in srgb,var(--bg) 60%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);text-shadow:none}
+.hasimg.foto .src,.hasimg.foto .aviso{text-shadow:0 0 8px var(--bg)}
+.eqv>.band{padding-top:max(40px,calc(100vw / 1.77 - min(170px,8vw)))}
+.hasimg.foto .team{background:color-mix(in srgb,var(--bg2) 78%,transparent);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -281,7 +362,7 @@ ul{padding-left:20px;margin:8px 0}li{margin-bottom:6px}
   <circle cx="86.5" cy="33.5" r="7" fill="#F2C200" stroke="currentColor" stroke-width="2.5"/>
 </svg>
 <span class="rtxt"><b>RADAR</b><small>Estratégico de Supply Chain</small></span></a><span class="sp"></span><div class="meta-r"><div class="dt"><span id="ed">Carregando…</span><span id="upd"></span></div><span class="eb sm">Desenvolvido internamente · GHT</span></div></div>
-  <nav class="tabsnav" aria-label="Blocos"><a href="#inicio" class="home">Capa</a><span id="tabsb" style="display:contents"></span><a href="#metodo">Como ler</a></nav>
+  <nav class="tabsnav" aria-label="Blocos"><a href="#inicio" class="home">Capa</a><span id="tabsb" style="display:contents"></span><a href="#metodo">Como ler</a><a href="#equipe-radar" class="eq">Equipe Radar</a></nav>
   <div class="tick top-tick" aria-label="Últimas"><b>ÚLTIMAS</b><div class="vp"><div class="tr" id="tick"></div></div></div>
 </header>
 <main id="views">
@@ -310,19 +391,12 @@ ul{padding-left:20px;margin:8px 0}li{margin-bottom:6px}
         <li style="--c:var(--am)">Câmbio, juros e inflação com dados do Banco Central</li>
         <li style="--c:var(--ro)">Matérias-primas que pesam no custo dos nossos produtos</li>
         <li style="--c:var(--la)">Comex, frete marítimo e transporte rodoviário</li>
-        <li style="--c:var(--co)">Clientes, ecossistema GHT e tecnologia</li>
+        <li style="--c:var(--co)">Clientes, fornecedores e tecnologia</li>
+        <li style="--c:var(--ght)">Clima, sazonalidade e notícias globais</li>
       </ul>
       <div class="cta"><a class="btn pri" href="#b1">Começar pelo Bloco 1 →</a><a class="btn" href="#pulso">Pulso do dia</a></div>
     </div>
     
-  </div></div>
-  <div class="band" style="padding-top:0"><div class="w">
-  <div class="team" id="equipe" aria-labelledby="eq-t">
-      <div class="sec-h"><h2 id="eq-t">Quem faz o Radar</h2></div>
-      <p class="sub">Idealizado e mantido por colaboradores de Logística e Compras do GHT.</p>
-      <div class="ppl"><div class="pp" style="--c:var(--am)"><img src="img/equipe/kelvin.jpg" alt="Foto de Kelvin Barbosa" loading="lazy"><div><b>Kelvin Barbosa</b><a href="https://www.linkedin.com/in/kelvin-silva-48394b247/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a></div></div><div class="pp" style="--c:var(--ro)"><img src="img/equipe/rennys.jpg" alt="Foto de Rennys Rogger" loading="lazy"><div><b>Rennys Rogger</b><a href="https://www.linkedin.com/in/rennys-rogger-460322302" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a></div></div><div class="pp" style="--c:var(--az)"><img src="img/equipe/vinicius.jpg" alt="Foto de Vinicius Rocha" loading="lazy"><div><b>Vinicius Rocha</b><a href="https://www.linkedin.com/in/vinicius-dias-rocha-935457223/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a></div></div><div class="pp" style="--c:var(--la)"><img src="img/equipe/erikson.jpg" alt="Foto de Erikson Miranda" loading="lazy"><div><b>Erikson Miranda</b><a href="https://www.linkedin.com/in/erikson-miranda-01aa852b8" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a></div></div></div>
-      <p class="team-ft"><b>Feito por quem é da casa.</b> Sugestões de fontes, clientes, fornecedores e prestadores são bem-vindas: fale com a equipe do Radar.</p>
-    </div>
   </div></div>
   <div class="band alt pulse" id="pulso"><div class="w">
     <div class="sec-h"><h2>Pulso do dia</h2><span class="meta" id="pulso-ed"></span></div>
@@ -335,6 +409,16 @@ ul{padding-left:20px;margin:8px 0}li{margin-bottom:6px}
     <div class="sec-h"><h2>Acesse os blocos</h2><span class="meta">Clique em um bloco para abrir. Use as setas ← → do teclado para avançar na apresentação.</span></div>
     <div class="tiles" id="tiles"></div>
 
+  </div></div>
+</section>
+<section class="view hasimg foto eqv" id="equipe-radar" style="--img:url('img/equipe-radar.jpg')" hidden>
+  <div class="band"><div class="w">
+  <div class="team" id="equipe" aria-labelledby="eq-t">
+      <div class="sec-h"><h2 id="eq-t">Quem faz o Radar</h2></div>
+      <p class="sub">Idealizado e mantido por colaboradores de Logística e Compras do GHT.</p>
+      <div class="ppl"><div class="pp" style="--c:var(--am)"><img src="img/equipe/kelvin.jpg" alt="Foto de Kelvin Barbosa" loading="lazy"><div><b>Kelvin Barbosa</b><a href="https://www.linkedin.com/in/kelvin-silva-48394b247/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a></div></div><div class="pp" style="--c:var(--ro)"><img src="img/equipe/rennys.jpg" alt="Foto de Rennys Rogger" loading="lazy"><div><b>Rennys Rogger</b><a href="https://www.linkedin.com/in/rennys-rogger-460322302" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a></div></div><div class="pp" style="--c:var(--az)"><img src="img/equipe/vinicius.jpg" alt="Foto de Vinicius Rocha" loading="lazy"><div><b>Vinicius Rocha</b><a href="https://www.linkedin.com/in/vinicius-dias-rocha-935457223/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a></div></div><div class="pp" style="--c:var(--la)"><img src="img/equipe/erikson.jpg" alt="Foto de Erikson Miranda" loading="lazy"><div><b>Erikson Miranda</b><a href="https://www.linkedin.com/in/erikson-miranda-01aa852b8" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a></div></div></div>
+      <p class="team-ft"><b>Feito por quem é da casa.</b> Sugestões de fontes, clientes, fornecedores e prestadores são bem-vindas: fale com a equipe do Radar.</p>
+    </div>
   </div></div>
 </section>
 <section class="band view" id="metodo" hidden><div class="w">
@@ -363,7 +447,7 @@ const url=u=>/^https:\/\//.test(u||'')?esc(u):'#';
 const br=(v,d=4)=>v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
 const pct=v=>(v>0?'+':'')+v.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
 const AREAS=[['compras','Compras','--ro'],['estoque','Estoque','--am'],['comercial','Comercial','--la'],['logistica','Logística','--az']];
-const BC={b1:'--am',b2:'--ro',b3:'--az',b4:'--la',b5:'--co',b6:'--ght',b7:'--az2',b8:'--vd'};
+const BC={b1:'--am',b2:'--ro',b3:'--az',b4:'--la',b5:'--co',b6:'--ght',b7:'--az2',b8:'--vd',b9:'--ght',b10:'--vivo'};
 const img=u=>/^img\/[\w.-]+\.(svg|jpe?g|png|webp)$/i.test(u||'')?u:'';
 const bgAttr=u=>img(u)?` style="--img:url('${img(u)}')"`:'';
 const bgCls=u=>img(u)?' hasimg'+(/\.svg$/i.test(u)?'':' foto'):'';
@@ -376,11 +460,11 @@ function card(n){
   <div class="tags"><span class="tag ${esc(n.impacto)}">Impacto ${esc(n.impacto)}</span><span class="tag ${esc(n.prob)}">Probabilidade ${esc(n.prob)}</span><span class="tag">Prazo ${esc(n.prazo)}</span></div>
   <div class="acts">${acts}</div></article>`;
 }
-function empGroups(L){
+function empGroups(L,ord){
   if(!L.some(e=>e.grupo))return `<div class="emps">${L.map(emp).join('')}</div>`;
-  const ORD=['Clientes','Fornecedores','Parceiros e outros'],DESC={Clientes:'Empresas que compram da GHT',Fornecedores:'Empresas que fornecem para a GHT, incluindo a fábrica do grupo','Parceiros e outros':'Relação com a GHT ainda a classificar'};
-  const gs=[...new Set([...ORD,...L.map(e=>e.grupo||'Parceiros e outros')])].filter(g=>L.some(e=>(e.grupo||'Parceiros e outros')===g));
-  return gs.map(g=>{const it=L.filter(e=>(e.grupo||'Parceiros e outros')===g);return `<section class="egrp"><div class="egh"><h3>${esc(g)}</h3><span>${it.length} ${it.length===1?'empresa':'empresas'}${DESC[g]?' · '+esc(DESC[g]):''}</span></div><div class="emps">${it.map(emp).join('')}</div></section>`}).join('');
+  const gid=g=>'eg-'+normTxt(g).replace(/[^a-z0-9]+/g,'-'),G=e=>e.grupo||'A classificar';
+  const gs=[...new Set([...(ord||[]),...L.map(G)])].filter(g=>L.some(e=>G(e)===g));
+  return `<nav class="ejump" aria-label="Categorias">${gs.map(g=>`<button type="button" data-goto="${esc(gid(g))}">${esc(g)} <b>${L.filter(e=>G(e)===g).length}</b></button>`).join('')}</nav>`+gs.map(g=>{const it=L.filter(e=>G(e)===g);return `<section class="egrp" id="${esc(gid(g))}"><div class="egh"><h3>${esc(g)}</h3><span>${it.length} ${it.length===1?'fornecedor':'fornecedores'}</span></div><div class="emps">${it.map(emp).join('')}</div></section>`}).join('');
 }
 function emp(e){
   const nw=(e.noticias||[]).map(n=>`<div><a href="${url(n.url)}" target="_blank" rel="noopener">${esc(n.titulo)}</a><div class="meta">${esc(n.data)} · ${esc(n.fonte)}</div><p>${esc(n.resumo)}</p></div>`).join('');
@@ -389,6 +473,47 @@ function emp(e){
 function matriz(m){if(!m||!m.length)return '';
   const ic={'Muito alto':'mto','Alto':'alto','Médio':'medio'},tl={alta:'▲ Alta',queda:'▼ Queda',misto:'◆ Misto',semdado:'— Sem dado'};
   return `<div class="panel"><h3>Exposição por matéria-prima</h3><table class="stack mat"><thead><tr><th>Matéria-prima</th><th>Produtos impactados</th><th>Impacto</th><th>Mercado agora</th></tr></thead><tbody>${m.map(r=>`<tr><td><b>${esc(r.materia)}</b></td><td>${esc(r.produtos)}</td><td><span class="imp ${ic[r.impacto]||'medio'}">${esc(r.impacto)}</span></td><td><span class="tend ${esc(r.tend)}">${tl[r.tend]||esc(r.tend)}</span> ${esc(r.mercado)}${r.url?`<a class="mk" href="${url(r.url)}" target="_blank" rel="noopener">${esc(r.data)} · ${esc(r.fonte)}</a>`:(r.data?`<span class="mk">${esc(r.data)}</span>`:'')}</td></tr>`).join('')}</tbody></table><div class="src">Impacto: peso da matéria-prima no custo dos produtos que a GHT comercializa. Mercado agora: tendência do preço internacional de referência na última leitura disponível.</div></div>`;
+}
+const normTxt=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+function cliCount(b,c){const k=normTxt(c);return b.noticias.filter(n=>normTxt(n.titulo+' '+n.resumo).includes(k)).length}
+function cliPanel(b,on){
+  const segs=Object.entries(D.clientes);
+  return `<div class="cnav" data-cli-panel>
+   <div class="cbw"><div class="cbar" role="menubar" aria-label="Segmentos de clientes">
+    <button type="button" class="cb all" data-cli="" aria-pressed="true">Todos</button>
+    ${segs.map(([s,l],i)=>{const k=l.reduce((a,c)=>a+cliCount(b,c),0);return `<div class="cseg"><button type="button" class="cb" data-seg="${esc(s)}" aria-pressed="false" aria-expanded="false" aria-controls="cdd${i}">${esc(s)}${k?` <b>${k}</b>`:''}<span class="car" aria-hidden="true">▾</span></button>
+      <div class="cdd" id="cdd${i}" role="menu" hidden><div class="cdd-h"><span>${esc(s)}</span><button type="button" class="chip seeall" data-seg="${esc(s)}">Ver todo o segmento</button></div>
+      <div class="chips">${l.map(c=>{const k=cliCount(b,c);return `<button type="button" class="chip ${k?'on':''}" data-cli="${esc(c)}" aria-pressed="false">${esc(c)}${k?` <b>${k}</b>`:''}</button>`}).join('')}</div></div></div>`}).join('')}
+   </div></div>
+   <div class="csel" aria-live="polite">Mostrando: <b data-k="sel">todos os clientes</b></div>
+  </div>`;
+}
+function bindCli(){
+  const p=document.querySelector('[data-cli-panel]');if(!p||p.dataset.ok)return;p.dataset.ok=1;
+  const sec=p.closest('section'),news=sec.querySelector('.news'),sel=p.querySelector('[data-k="sel"]');
+  let empty=sec.querySelector('.cli-empty');if(!empty&&news){empty=document.createElement('p');empty.className='cli-empty aviso';empty.hidden=true;news.after(empty)}
+  const closeAll=()=>p.querySelectorAll('.cseg').forEach(g=>{g.querySelector('.cdd').hidden=true;g.querySelector('.cb').setAttribute('aria-expanded','false');g.classList.remove('open')});
+  const open=g=>{closeAll();g.querySelector('.cdd').hidden=false;g.querySelector('.cb').setAttribute('aria-expanded','true');g.classList.add('open')};
+  const apply=(names,label,seg)=>{
+    p.querySelectorAll('.cb').forEach(x=>x.setAttribute('aria-pressed',String(seg!==undefined?x.dataset.seg===seg:(!names&&x.classList.contains('all')))));
+    p.querySelectorAll('.chip[data-cli]').forEach(x=>x.setAttribute('aria-pressed',String(!!names&&names.length===1&&x.dataset.cli===names[0])));
+    let vis=0;sec.querySelectorAll('.news .card').forEach(c=>{const ok=!names||names.some(nm=>normTxt(c.textContent).includes(normTxt(nm)));c.hidden=!ok;if(ok)vis++});
+    sel.textContent=names?label:'todos os clientes';
+    if(empty){empty.hidden=!!vis||!names;empty.textContent=`Sem notícias de ${label} nesta edição.`}
+  };
+  const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+  p.querySelectorAll('.cseg').forEach(g=>{
+    if(fine){let t;g.addEventListener('mouseenter',()=>{clearTimeout(t);open(g)});g.addEventListener('mouseleave',()=>{t=setTimeout(()=>{g.querySelector('.cdd').hidden=true;g.classList.remove('open');g.querySelector('.cb').setAttribute('aria-expanded','false')},250)})}
+  });
+  p.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.classList.contains('cb')&&b.dataset.seg!==undefined){const g=b.closest('.cseg');
+      if(!fine&&g.querySelector('.cdd').hidden){open(g);return}
+      apply(D.clientes[b.dataset.seg],b.dataset.seg,b.dataset.seg);if(fine)closeAll();return}
+    if(b.classList.contains('seeall')){apply(D.clientes[b.dataset.seg],b.dataset.seg,b.dataset.seg);closeAll();return}
+    if(b.dataset.cli){const g=b.closest('.cseg');apply([b.dataset.cli],b.dataset.cli,g?g.querySelector('.cb').dataset.seg:undefined);closeAll();news&&news.scrollIntoView({behavior:'smooth',block:'nearest'});return}
+    closeAll();apply(null,'');});
+  document.addEventListener('click',e=>{if(!p.contains(e.target))closeAll()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
 }
 function temasHTML(b){if(!b.temas||!b.temas.length)return '';
   const LB={normal:'Normal',atencao:'Atenção',alerta:'Alerta',semdado:'Sem dado'};
@@ -412,7 +537,7 @@ function convHTML(){
    <p class="src">PTAX venda do Banco Central · dólar ${esc(u[0])} · euro ${esc(e[0])}. Referência oficial; não inclui spread de banco, IOF nem câmbio turismo.</p></div>`;
 }
 const fmtN=(v,d=2)=>isFinite(v)?v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d}):'';
-const parseN=s=>{s=String(s).trim().replace(/\s|R\$|US\$|€/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');const v=parseFloat(s);return isFinite(v)?v:NaN};
+const parseN=s=>{s=String(s).trim().replace(/\s|R\$|US\$|€/g,'');if(s.includes(',')||/^-?\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'').replace(',','.');const v=parseFloat(s);return isFinite(v)?v:NaN};
 function convCalc(el,from){
   const q=k=>el.querySelector(`[data-k="${k}"]`),ca=q('ca').value,cb=q('cb').value,f=rateBRL(ca)/rateBRL(cb);
   if(from==='b'){const v=parseN(q('b').value);q('a').value=isFinite(v)?fmtN(v/f):''}
@@ -427,6 +552,63 @@ function bindConv(){
     el.querySelector('[data-k="sw"]').addEventListener('click',()=>{const a=el.querySelector('[data-k="ca"]'),b=el.querySelector('[data-k="cb"]');[a.value,b.value]=[b.value,a.value];convCalc(el,'a')});
     el.querySelector('[data-k="a"]').addEventListener('blur',e=>{const v=parseN(e.target.value);if(isFinite(v))e.target.value=fmtN(v)});
     convCalc(el,'a');});
+}
+function freteHTML(f){
+  const opt=f.destinos.map((x,i)=>`<option value="${i}"${x.nome==='GHT Parauapebas'?' selected':''}>${esc(x.nome)}${x.uf?' ('+esc(x.uf)+')':''}</option>`).join('');
+  return `<div class="conv frete" data-frete><h3>Calculadora de frete <span class="pill">CDSP → filial</span></h3>
+   <div class="rate" aria-live="polite"><small data-k="lbl">Piso mínimo ANTT para lotação</small><span data-k="tot">—</span></div>
+   <div class="fg">
+    <label class="fld"><span>Origem</span><input type="text" value="${esc(f.origem)}" disabled></label>
+    <label class="fld"><span>Destino</span><select data-k="dst">${opt}</select></label>
+    <label class="fld"><span>Distância rodoviária (km)</span><input type="text" inputmode="decimal" data-k="km"></label>
+    <label class="fld"><span>Peso da carga (kg)</span><input type="text" inputmode="decimal" data-k="kg" value="1.000"></label>
+    <label class="fld"><span>Valor da mercadoria (R$)</span><input type="text" inputmode="decimal" data-k="nf" placeholder="opcional"></label>
+    <label class="fld"><span>Ad valorem + GRIS (%)</span><input type="text" inputmode="decimal" data-k="adv" value="0"></label>
+   </div>
+   <p class="obs" data-k="obs" hidden></p>
+   <div class="fres">
+    <div><small>Piso ANTT · caminhão inteiro</small><b data-k="piso">—</b></div>
+    <div><small>Rateio pelo peso</small><b data-k="rat">—</b><em data-k="ratx"></em></div>
+    <div><small>Custo por kg (rateio)</small><b data-k="rkg">—</b></div>
+    <div><small>Ad valorem + GRIS</small><b data-k="advv">—</b></div>
+   </div>
+   <p class="src">Fórmula do piso: distância × R$ ${fmtN(f.ccd,4)}/km + R$ ${fmtN(f.cc)} de carga e descarga (${esc(f.fonte)}, vigente desde ${esc(f.vigencia)}). Não inclui pedágio, ICMS nem lucro. O rateio divide o piso pelo peso, considerando ${fmtN(f.capacidade_kg,0)} kg de capacidade: é uma referência, não uma cotação de frete fracionado. Distâncias estimadas a partir do CDSP, na Mooca (São Paulo); edite o campo para usar a do roteirizador. <a href="${url(f.url)}" target="_blank" rel="noopener">Fonte do piso</a></p></div>`;
+}
+function bindFrete(){
+  document.querySelectorAll('[data-frete]').forEach(el=>{if(el.dataset.ok)return;el.dataset.ok=1;
+    const f=D.blocos.find(b=>b.frete).frete,q=k=>el.querySelector(`[data-k="${k}"]`),R=v=>isFinite(v)?'R$ '+fmtN(v):'—';
+    const calc=()=>{const x=f.destinos[+q('dst').value],km=parseN(q('km').value),kg=parseN(q('kg').value),nf=parseN(q('nf').value),adv=parseN(q('adv').value);
+      const piso=km>0?km*f.ccd+f.cc:NaN,fr=kg>0?Math.min(1,kg/f.capacidade_kg):NaN,rat=piso*fr,av=nf>0&&adv>0?nf*adv/100:0;
+      q('lbl').textContent=`Piso mínimo ANTT · CDSP → ${x.nome}`;q('tot').textContent=R(piso);
+      q('piso').textContent=R(piso);q('rat').textContent=R(rat);q('ratx').textContent=isFinite(fr)?`${fmtN(fr*100,1)}% da capacidade`:'';
+      q('rkg').textContent=isFinite(rat)&&kg>0?'R$ '+fmtN(rat/kg,2)+'/kg':'—';q('advv').textContent=av?R(av):'—';};
+    const setDst=()=>{const x=f.destinos[+q('dst').value];q('km').value=x.km?fmtN(x.km,0):'';q('obs').hidden=!x.obs;q('obs').textContent=x.obs||'';calc()};
+    el.addEventListener('input',e=>{if(e.target.dataset.k!=='dst')calc()});
+    q('dst').addEventListener('change',setDst);
+    ['kg','nf','km'].forEach(k=>q(k).addEventListener('blur',e=>{const v=parseN(e.target.value);if(isFinite(v))e.target.value=fmtN(v,k==='nf'?2:0)}));
+    setDst();});
+}
+function sazHTML(b){
+  if(!b.enso&&!b.regioes)return '';const e=b.enso,LV={alta:'Oportunidade alta',atencao:'Atenção logística',normal:'Oportunidade moderada'};
+  return `${e?`<div class="enso"><div class="eb1"><span class="c">El Niño · fase atual</span><span class="v">${esc(e.valor)}</span><span class="t">${esc(e.fase)}</span><span class="n">${esc(e.rotulo)}</span><p>${esc(e.leitura)}</p><a class="s" href="${url(e.url)}" target="_blank" rel="noopener">${esc(e.data)} · ${esc(e.fonte)}</a></div>
+   <div class="eb2"><h3>Como usar o El Niño a favor</h3><ul>${e.playbook.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div></div>`:''}
+   ${b.regioes?`<div class="regs">${b.regioes.map(r=>`<article class="reg ${esc(r.nivel)}"><div class="rh"><h3>${esc(r.regiao)}</h3><span class="lv">${esc(LV[r.nivel]||r.nivel)}</span></div>
+     <div class="fil">${r.filiais.map(x=>`<span>${esc(x)}</span>`).join('')}</div>
+     <p class="cl"><b>Clima</b>${esc(r.clima)}</p>
+     <div class="op"><b>Oportunidade de venda</b><div>${r.oportunidade.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>
+     <p class="ac"><b>Ação sugerida</b>${esc(r.acao)}</p></article>`).join('')}</div>
+     <p class="src">Clima: <a href="${url(b.regioes_fonte.url)}" target="_blank" rel="noopener">${esc(b.regioes_fonte.fonte)} (${esc(b.regioes_fonte.data)})</a>. ${esc(b.nota||'')}</p>`:''}`;
+}
+function fontesHTML(b){if(!b.fontes||!b.fontes.length)return '';
+  return `<details class="fontes"><summary>Fontes de referência deste bloco <b>${b.fontes.length}</b></summary><ul>${b.fontes.map(f=>`<li><a href="${url(f.url)}" target="_blank" rel="noopener">${esc(f.nome)}</a>${f.paywall?'<span class="pw">paywall</span>':''}<span>${esc(f.motivo)}</span></li>`).join('')}</ul></details>`;}
+function temaSecs(b){
+  const LB={normal:'Normal',atencao:'Atenção',alerta:'Alerta',semdado:'Sem dado'};
+  return `<div class="tsecs">${b.abas.map(a=>{const t=(b.temas||[]).find(x=>x.tema===a)||{},ns=b.noticias.filter(n=>n.aba===a),rf=(b.refs||{})[a]||[],n=t.nivel||'semdado';
+   return `<section class="tsec" data-aba="${esc(a)}"><div class="tsh"><div><span class="tg ${esc(n)}">${LB[n]||esc(n)}</span><h3>${esc(a)}</h3></div>${t.valor?`<div class="tv">${esc(t.valor)}<small>${esc(t.rotulo||'')}</small></div>`:''}</div>
+    ${t.leitura?`<p class="tl">${esc(t.leitura)}${t.url?` <a href="${url(t.url)}" target="_blank" rel="noopener">${esc(t.data||'')} · ${esc(t.fonte||'')}</a>`:''}</p>`:''}
+    ${ns.length?`<div class="tnews">${ns.map(card).join('')}</div>`:`<p class="tl">Sem notícia deste tema nesta edição.</p>`}
+    ${rf.length?`<div class="trefs"><b>Referências para acompanhar este tema</b><ul>${rf.map(r=>`<li><a href="${url(r.url)}" target="_blank" rel="noopener">${esc(r.nome)}</a>${r.paywall?'<span class="pw">paywall</span>':''}${r.lista?'':'<span class="esp">fonte especializada</span>'}<span>${esc(r.motivo)}</span></li>`).join('')}</ul></div>`:''}
+   </section>`}).join('')}</div>`;
 }
 function fxPanel(){
   return `<div class="two"><div class="panel fxp">
@@ -445,23 +627,23 @@ function render(){
   const u=new Date(D.atualizado);$('#upd').textContent='Atualizado em '+u.toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short',timeZone:'America/Sao_Paulo'});
   $('#headline').textContent=D.manchete;$('#lede').textContent=D.resumo;
   $('#status').innerHTML=D.status.map((s,i)=>`<div class="cell ${esc(s.nivel)}" style="animation-delay:${i*40}ms" title="${esc(s.regra)}"><span class="c">${esc(s.cat)}</span><span class="v">${esc(s.valor)}</span>${s.rotulo!==s.valor?`<span class="t">${esc(s.rotulo)}</span>`:''}<span class="n">${esc(s.nota)}</span><span class="s">${esc(s.data)} · ${esc(s.fonte)}</span></div>`).join('')+convHTML();
-  const tk=D.blocos.flatMap(b=>b.noticias.map(n=>`<a href="#${esc(b.id)}"><i>${esc(({b1:'CÂMBIO',b2:'COMMODITIES',b3:'COMEX',b4:'TRANSPORTE',b5:'CLIENTES',b6:'GHT',b8:'TECNOLOGIA'}[b.id]||'RADAR'))}</i>${esc(n.titulo)}</a>`)).join('');$('#tick').innerHTML=tk+'<span aria-hidden="true" style="display:contents">'+tk+'</span>';
+  const tk=D.blocos.flatMap(b=>b.noticias.map(n=>`<a href="#${esc(b.id)}"><i>${esc(({b1:'CÂMBIO',b2:'COMMODITIES',b3:'COMEX',b4:'TRANSPORTE',b5:'CLIENTES',b7:'FORNECEDORES',b8:'TECNOLOGIA',b9:'CLIMA',b10:'MUNDO'}[b.id]||'RADAR'))}</i>${esc(n.titulo)}</a>`)).join('');$('#tick').innerHTML=tk+'<span aria-hidden="true" style="display:contents">'+tk+'</span>';
   $('#rules tbody').innerHTML=D.status.map(s=>`<tr><td>${esc(s.cat)}</td><td>${esc(s.regra)}</td></tr>`).join('');
   {const tr=$('#tick');requestAnimationFrame(()=>{const w=tr.scrollWidth/2;tr.style.animationDuration=Math.max(60,w/45).toFixed(0)+'s'})}
   $('#pend').innerHTML=D.pendencias.map(p=>`<li>${esc(p)}</li>`).join('');
   const on=new Set(D.com_noticia||[]);
-  const TABN={b1:'Câmbio',b2:'Commodities',b3:'Comex',b4:'Transporte',b5:'Clientes',b6:'Notícias GHT',b7:'Ecossistema',b8:'Tecnologia'};
-  const B=D.blocos,LBL={b1:'CÂMBIO',b2:'COMMODITIES',b3:'COMEX',b4:'TRANSPORTE',b5:'CLIENTES',b6:'GHT',b7:'ECOSSISTEMA',b8:'TECNOLOGIA'};
+  const TABN={b1:'Câmbio',b2:'Commodities',b3:'Comex',b4:'Transporte',b5:'Clientes',b7:'Fornecedores',b8:'Tecnologia',b9:'Sazonalidade',b10:'Globais'};
+  const B=D.blocos,LBL={b1:'CÂMBIO',b2:'COMMODITIES',b3:'COMEX',b4:'TRANSPORTE',b5:'CLIENTES',b7:'FORNECEDORES',b8:'TECNOLOGIA',b9:'CLIMA',b10:'MUNDO'};
   $('#tabsb').innerHTML=B.map(b=>`<a href="#${esc(b.id)}" style="--c:var(${BC[b.id]||'--az'})">${esc(b.num)} ${esc(TABN[b.id]||b.titulo)}</a>`).join('');
   const pager=i=>{const p=B[i-1],n=B[i+1];return `<div class="pager">${p?`<a class="btn" href="#${esc(p.id)}"><small>← Bloco ${esc(p.num)}</small>${esc(p.titulo)}</a>`:`<a class="btn" href="#inicio"><small>←</small>Capa</a>`}${n?`<a class="btn pri nx" href="#${esc(n.id)}"><small style="color:#2a2400">Bloco ${esc(n.num)} →</small>${esc(n.titulo)}</a>`:`<a class="btn pri nx" href="#metodo"><small style="color:#2a2400">→</small>Como ler o radar</a>`}</div>`};
   const html=B.map((b,i)=>`<section class="band view${bgCls(b.fundo)}" id="${esc(b.id)}"${bgAttr(b.fundo)} hidden><div class="w">
    <div class="bh"><span class="num" style="--c:var(${BC[b.id]||'--az'})">Bloco ${esc(b.num)}</span><h2>${esc(b.titulo)}</h2></div><p class="obj">${esc(b.objetivo)}</p>
-   ${b.id==='b1'?fxPanel():''}${temasHTML(b)}${b.id==='b2'?'':prices(b.precos)}${matriz(b.materias)}
-   ${b.id==='b5'?`<div class="panel">${Object.entries(D.clientes).map(([s,l])=>`<div class="seg"><span>${esc(s)}</span><div class="chips">${l.map(c=>`<span class="chip ${on.has(c)?'on':''}">${esc(c)}</span>`).join('')}</div></div>`).join('')}<div class="src">Destacados: clientes com notícia relevante nesta edição</div></div>`:''}
+   ${b.id==='b1'?fxPanel():''}${temasHTML(b)}${['b2','b3'].includes(b.id)?'':prices(b.precos)}${matriz(b.materias)}
+   ${b.id==='b5'?cliPanel(b,on):''}${b.frete?freteHTML(b.frete):''}${sazHTML(b)}
    ${b.abas?`<div class="abas" role="group" aria-label="Filtrar ${esc(b.titulo)}"><button data-aba="" aria-pressed="true">Todas</button>${b.abas.map(a=>`<button data-aba="${esc(a)}" aria-pressed="false">${esc(a)}</button>`).join('')}</div>`:''}
-   ${b.empresas?empGroups(b.empresas):''}
-   ${b.noticias.length?`<div class="news">${b.noticias.map(card).join('')}</div>`:''}
-   ${b.aviso?`<div class="aviso">${esc(b.aviso)}</div>`:''}${pager(i)}</div></section>`).join('');
+   ${b.empresas?empGroups(b.empresas,b.grupos):''}
+   ${b.refs&&b.abas?temaSecs(b):(b.noticias.length?`<div class="news">${b.noticias.map(card).join('')}</div>`:'')}
+   ${b.aviso?`<div class="aviso">${esc(b.aviso)}</div>`:''}${fontesHTML(b)}${pager(i)}</div></section>`).join('');
   document.querySelectorAll('#views > section[data-blk]').forEach(s=>s.remove());
   $('#metodo').insertAdjacentHTML('beforebegin',html);
   B.forEach(b=>document.getElementById(b.id).dataset.blk='1');
@@ -469,15 +651,17 @@ function render(){
   $('#tiles').innerHTML=B.map(b=>{const nn=b.noticias.length+(b.empresas||[]).reduce((a,e)=>a+(e.noticias||[]).length,0),ld=lastDate(b);return `<a class="tile" href="#${esc(b.id)}" style="--img:url('${img(b.fundo)}');--c:var(${BC[b.id]||'--az'})"><div class="in"><span class="n">Bloco ${esc(b.num)}</span><h3>${esc(b.titulo)}</h3><p>${esc(b.objetivo)}</p><div class="ft"><span><b>${nn}</b> ${nn===1?'notícia':'notícias'}</span><span>${ld?'mais recente '+esc(ld):''}</span></div></div></a>`}).join('')+`<a class="tile" href="#metodo" style="--img:url('img/como-ler-guia.jpg');--c:var(--am)"><div class="in"><span class="n" style="--c:var(--mute)">Guia</span><h3>Como ler este radar</h3><p>Regras dos status, fontes e como a atualização funciona.</p><div class="ft"><span>Metodologia</span><span>→</span></div></div></a>`;
   const mt=$('#metodo');mt.className+=bgCls('img/como-ler-guia.jpg');mt.style.setProperty('--img',"url('img/como-ler-guia.jpg')");
   document.querySelectorAll('.tema').forEach(c=>c.addEventListener('click',()=>{const s=c.closest('section'),bt=[...s.querySelectorAll('.abas button')].find(x=>x.dataset.aba===c.dataset.tema);if(bt){bt.click();s.querySelector('.abas').scrollIntoView({behavior:'smooth',block:'start'})}}));
-  document.querySelectorAll('.abas').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const sec=g.closest('section');sec.querySelectorAll('.card').forEach(c=>{c.hidden=!!b.dataset.aba&&c.dataset.aba!==b.dataset.aba})}));
+  document.querySelectorAll('.abas').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const sec=g.closest('section');sec.querySelectorAll('.card').forEach(c=>{c.hidden=!!b.dataset.aba&&c.dataset.aba!==b.dataset.aba});sec.querySelectorAll('.tsec').forEach(t=>{t.hidden=!!b.dataset.aba&&t.dataset.aba!==b.dataset.aba})}));
+  document.addEventListener('click',e=>{const g=e.target.closest('[data-goto]');if(!g)return;e.preventDefault();const t=document.getElementById(g.dataset.goto);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
   const m=D.fx.usd_mensal,mx=Math.max(...m.map(x=>x[1])),mn=Math.min(...m.map(x=>x[1]))*0.97;
   $('#mbars').innerHTML=m.map((x,i)=>`<div class="bar"><span>${esc(x[0])}</span><i class="${i===m.length-1?'hot':''}" style="width:${((x[1]-mn)/(mx-mn)*100).toFixed(1)}%"></i><span>${br(x[1],2)}</span></div>`).join('');
   document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.c)cur=b.dataset.c;if(b.dataset.r)range=+b.dataset.r;draw()}));
   const ro=new ResizeObserver(draw);ro.observe($('#fxfig'));
   bindConv();
+  bindCli(); bindFrete();
   route(true);
 }
-const ORDER=()=>['inicio',...D.blocos.map(b=>b.id),'metodo'];
+const ORDER=()=>['inicio',...D.blocos.map(b=>b.id),'metodo','equipe-radar'];
 function route(first){
   let id=(location.hash||'#inicio').slice(1);
   if(id==='pulso'){id='inicio'}
