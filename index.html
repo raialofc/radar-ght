@@ -362,7 +362,7 @@ button.chip{font:inherit;font-size:14px;background:transparent;cursor:pointer}bu
   <circle cx="86.5" cy="33.5" r="7" fill="#F2C200" stroke="currentColor" stroke-width="2.5"/>
 </svg>
 <span class="rtxt"><b>RADAR</b><small>Estratégico de Supply Chain</small></span></a><span class="sp"></span><div class="meta-r"><div class="dt"><span id="ed">Carregando…</span><span id="upd"></span></div><span class="eb sm">Desenvolvido internamente · GHT</span></div></div>
-  <nav class="tabsnav" aria-label="Blocos"><a href="#inicio" class="home">Capa</a><span id="tabsb" style="display:contents"></span><a href="#metodo">Como ler</a><a href="#equipe-radar" class="eq">Equipe Radar</a></nav>
+  <nav class="tabsnav" aria-label="Blocos"><a href="#inicio" class="home">Início</a><span id="tabsb" style="display:contents"></span><a href="#metodo">Como ler</a><a href="#equipe-radar" class="eq">Equipe Radar</a></nav>
   <div class="tick top-tick" aria-label="Últimas"><b>ÚLTIMAS</b><div class="vp"><div class="tr" id="tick"></div></div></div>
 </header>
 <main id="views">
@@ -636,7 +636,7 @@ function render(){
   const TABN={b1:'Câmbio',b2:'Commodities',b3:'Comex',b4:'Transporte',b5:'Clientes',b7:'Fornecedores',b8:'Tecnologia',b9:'Sazonalidade',b10:'Globais'};
   const B=D.blocos,LBL={b1:'CÂMBIO',b2:'COMMODITIES',b3:'COMEX',b4:'TRANSPORTE',b5:'CLIENTES',b7:'FORNECEDORES',b8:'TECNOLOGIA',b9:'CLIMA',b10:'MUNDO'};
   $('#tabsb').innerHTML=B.map(b=>`<a href="#${esc(b.id)}" style="--c:var(${BC[b.id]||'--az'})">${esc(b.num)} ${esc(TABN[b.id]||b.titulo)}</a>`).join('');
-  const pager=i=>{const p=B[i-1],n=B[i+1];return `<div class="pager">${p?`<a class="btn" href="#${esc(p.id)}"><small>← Bloco ${esc(p.num)}</small>${esc(p.titulo)}</a>`:`<a class="btn" href="#inicio"><small>←</small>Capa</a>`}${n?`<a class="btn pri nx" href="#${esc(n.id)}"><small style="color:#2a2400">Bloco ${esc(n.num)} →</small>${esc(n.titulo)}</a>`:`<a class="btn pri nx" href="#metodo"><small style="color:#2a2400">→</small>Como ler o radar</a>`}</div>`};
+  const pager=i=>{const p=B[i-1],n=B[i+1];return `<div class="pager">${p?`<a class="btn" href="#${esc(p.id)}"><small>← Bloco ${esc(p.num)}</small>${esc(p.titulo)}</a>`:`<a class="btn" href="#inicio"><small>←</small>Início</a>`}${n?`<a class="btn pri nx" href="#${esc(n.id)}"><small style="color:#2a2400">Bloco ${esc(n.num)} →</small>${esc(n.titulo)}</a>`:`<a class="btn pri nx" href="#metodo"><small style="color:#2a2400">→</small>Como ler o radar</a>`}</div>`};
   const html=B.map((b,i)=>`<section class="band view${bgCls(b.fundo)}" id="${esc(b.id)}"${bgAttr(b.fundo)} hidden><div class="w">
    <div class="bh"><span class="num" style="--c:var(${BC[b.id]||'--az'})">Bloco ${esc(b.num)}</span><h2>${esc(b.titulo)}</h2></div><p class="obj">${esc(b.objetivo)}</p>
    ${b.id==='b1'?fxPanel():''}${temasHTML(b)}${['b2','b3'].includes(b.id)?'':prices(b.precos)}${matriz(b.materias)}
