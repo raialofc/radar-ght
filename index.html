@@ -338,8 +338,17 @@ button.chip{font:inherit;font-size:14px;background:transparent;cursor:pointer}bu
 .hasimg.foto .egh{padding:8px 14px;border-radius:14px}
 .hasimg.foto .obj{display:inline-block;padding:6px 12px;border-radius:12px;background:color-mix(in srgb,var(--bg) 60%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);text-shadow:none}
 .hasimg.foto .src,.hasimg.foto .aviso{text-shadow:0 0 8px var(--bg)}
-.eqv>.band{padding-top:max(40px,calc(100vw / 1.77 - min(170px,8vw)))}
 .hasimg.foto .team{background:color-mix(in srgb,var(--bg2) 78%,transparent);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%)}
+.eqv>.band{padding-top:40px}
+.eqimg{margin:22px 0 0;border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}.eqimg img{display:block;width:100%;height:auto}
+.about{margin-top:22px;background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:26px 28px}
+.about h2{margin:0 0 10px;font:800 28px "Red Hat Display",sans-serif}.about h3{margin:22px 0 12px;font:800 18px "Red Hat Display",sans-serif}
+.about>p{margin:0;font-size:16px;line-height:1.6;max-width:900px}
+.aboutg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.aboutg>div{background:var(--bg);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.5;color:var(--mute)}
+.aboutg b{display:block;color:var(--ink);font:800 16px "Red Hat Display",sans-serif;margin-bottom:4px}
+.about .aboutf{margin-top:18px;font-size:14px;color:var(--mute)}
+@media(max-width:900px){.aboutg{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.aboutg{grid-template-columns:minmax(0,1fr)}.about{padding:20px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -362,7 +371,7 @@ button.chip{font:inherit;font-size:14px;background:transparent;cursor:pointer}bu
   <circle cx="86.5" cy="33.5" r="7" fill="#F2C200" stroke="currentColor" stroke-width="2.5"/>
 </svg>
 <span class="rtxt"><b>RADAR</b><small>Estratégico de Supply Chain</small></span></a><span class="sp"></span><div class="meta-r"><div class="dt"><span id="ed">Carregando…</span><span id="upd"></span></div><span class="eb sm">Desenvolvido internamente · GHT</span></div></div>
-  <nav class="tabsnav" aria-label="Blocos"><a href="#inicio" class="home">Início</a><span id="tabsb" style="display:contents"></span><a href="#metodo">Como ler</a><a href="#equipe-radar" class="eq">Equipe Radar</a></nav>
+  <nav class="tabsnav" aria-label="Blocos"><a href="#inicio" class="home">Início</a><span id="tabsb" style="display:contents"></span><a href="#metodo">Como ler</a><a href="#radar-squad" class="eq">Radar Squad</a></nav>
   <div class="tick top-tick" aria-label="Últimas"><b>ÚLTIMAS</b><div class="vp"><div class="tr" id="tick"></div></div></div>
 </header>
 <main id="views">
@@ -411,14 +420,29 @@ button.chip{font:inherit;font-size:14px;background:transparent;cursor:pointer}bu
 
   </div></div>
 </section>
-<section class="view hasimg foto eqv" id="equipe-radar" style="--img:url('img/equipe-radar.jpg')" hidden>
+<section class="view eqv" id="radar-squad" hidden>
   <div class="band"><div class="w">
   <div class="team" id="equipe" aria-labelledby="eq-t">
-      <div class="sec-h"><h2 id="eq-t">Quem faz o Radar</h2></div>
+      <div class="sec-h"><h2 id="eq-t">Radar Squad</h2></div>
       <p class="sub">Idealizado e mantido por colaboradores de Logística e Compras do GHT.</p>
       <div class="ppl"><div class="pp" style="--c:var(--am)"><img src="img/equipe/kelvin.jpg" alt="Foto de Kelvin Barbosa" loading="lazy"><div><b>Kelvin Barbosa</b><a href="https://www.linkedin.com/in/kelvin-silva-48394b247/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a></div></div><div class="pp" style="--c:var(--ro)"><img src="img/equipe/rennys.jpg" alt="Foto de Rennys Rogger" loading="lazy"><div><b>Rennys Rogger</b><a href="https://www.linkedin.com/in/rennys-rogger-460322302" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a></div></div><div class="pp" style="--c:var(--az)"><img src="img/equipe/vinicius.jpg" alt="Foto de Vinicius Rocha" loading="lazy"><div><b>Vinicius Rocha</b><a href="https://www.linkedin.com/in/vinicius-dias-rocha-935457223/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a></div></div><div class="pp" style="--c:var(--la)"><img src="img/equipe/erikson.jpg" alt="Foto de Erikson Miranda" loading="lazy"><div><b>Erikson Miranda</b><a href="https://www.linkedin.com/in/erikson-miranda-01aa852b8" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a></div></div></div>
-      <p class="team-ft"><b>Feito por quem é da casa.</b> Sugestões de fontes, clientes, fornecedores e prestadores são bem-vindas: fale com a equipe do Radar.</p>
+      <p class="team-ft"><b>Feito por quem é da casa.</b> Sugestões de fontes, clientes, fornecedores e prestadores são bem-vindas: fale com o Radar Squad.</p>
     </div>
+  <figure class="eqimg"><img src="img/radar-squad.jpg" alt="Ilustração do Radar Squad em um terminal de contêineres à noite" loading="lazy"></figure>
+  <article class="about">
+    <h2>Por que criamos o Radar</h2>
+    <p>O Radar Estratégico de Supply Chain nasceu de uma necessidade do dia a dia. As notícias que mudam custos, prazos e demanda da GHT estão espalhadas em dezenas de fontes e quase sempre chegam tarde, quando o impacto já apareceu no pedido, no estoque ou no frete. Reunimos essas informações em um só lugar, com fonte, data e uma leitura do que cada fato significa para a empresa.</p>
+    <h3>O que o Radar pode potencializar</h3>
+    <div class="aboutg">
+      <div style="--c:var(--la)"><b>Comercial</b>Antecipar a demanda de clientes e dealers, enxergar oportunidades sazonais, como calor, chuva e safra, e chegar ao cliente com argumento antes da concorrência.</div>
+      <div style="--c:var(--ro)"><b>Compras</b>Acompanhar câmbio, matérias-primas e fornecedores-chave para negociar no momento certo e se proteger de reajustes.</div>
+      <div style="--c:var(--az)"><b>Logística</b>Monitorar portos, rotas internacionais, contêineres e clima que afetam os prazos de importação e as entregas às filiais.</div>
+      <div style="--c:var(--am)"><b>Planejamento</b>Ajustar a cobertura de estoque e a programação de compras com base em sinais de mercado, e não só no histórico.</div>
+      <div style="--c:var(--vivo)"><b>Transporte</b>Acompanhar diesel, piso mínimo da ANTT e condições das rodovias, e simular o custo de frete do CDSP para as filiais.</div>
+      <div style="--c:var(--vd)"><b>Para todos</b>Uma leitura rápida e confiável do que acontece no Brasil e no mundo, sem precisar abrir dez sites.</div>
+    </div>
+    <p class="aboutf">Cada notícia traz a fonte original, a data e uma sugestão de ação por área. As recomendações são um ponto de partida para a decisão de cada setor, não decisões prontas.</p>
+  </article>
   </div></div>
 </section>
 <section class="band view" id="metodo" hidden><div class="w">
@@ -662,7 +686,7 @@ function render(){
   bindCli(); bindFrete();
   route(true);
 }
-const ORDER=()=>['inicio',...D.blocos.map(b=>b.id),'metodo','equipe-radar'];
+const ORDER=()=>['inicio',...D.blocos.map(b=>b.id),'metodo','radar-squad'];
 function route(first){
   let id=(location.hash||'#inicio').slice(1);
   if(id==='pulso'){id='inicio'}
