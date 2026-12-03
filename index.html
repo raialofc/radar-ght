@@ -556,7 +556,7 @@ function bindConv(){
 function freteHTML(f){
   const opt=f.destinos.map((x,i)=>`<option value="${i}"${x.nome==='GHT Parauapebas'?' selected':''}>${esc(x.nome)}${x.uf?' ('+esc(x.uf)+')':''}</option>`).join('');
   return `<div class="conv frete" data-frete><h3>Calculadora de frete <span class="pill">CDSP → filial</span></h3>
-   <div class="rate" aria-live="polite"><small data-k="lbl">Piso mínimo ANTT para lotação</small><span data-k="tot">—</span></div>
+   <div class="rate" aria-live="polite"><small data-k="lbl">Frete estimado total</small><span data-k="tot">—</span></div>
    <div class="fg">
     <label class="fld"><span>Origem</span><input type="text" value="${esc(f.origem)}" disabled></label>
     <label class="fld"><span>Destino</span><select data-k="dst">${opt}</select></label>
@@ -567,21 +567,22 @@ function freteHTML(f){
    </div>
    <p class="obs" data-k="obs" hidden></p>
    <div class="fres">
-    <div><small>Piso ANTT · caminhão inteiro</small><b data-k="piso">—</b></div>
-    <div><small>Rateio pelo peso</small><b data-k="rat">—</b><em data-k="ratx"></em></div>
-    <div><small>Custo por kg (rateio)</small><b data-k="rkg">—</b></div>
+    <div><small>Piso ANTT · 1 caminhão inteiro</small><b data-k="piso">—</b></div>
+    <div><small>Frete da carga</small><b data-k="rat">—</b><em data-k="ratx"></em></div>
+    <div><small>Custo por kg</small><b data-k="rkg">—</b></div>
     <div><small>Ad valorem + GRIS</small><b data-k="advv">—</b></div>
    </div>
-   <p class="src">Fórmula do piso: distância × R$ ${fmtN(f.ccd,4)}/km + R$ ${fmtN(f.cc)} de carga e descarga (${esc(f.fonte)}, vigente desde ${esc(f.vigencia)}). Não inclui pedágio, ICMS nem lucro. O rateio divide o piso pelo peso, considerando ${fmtN(f.capacidade_kg,0)} kg de capacidade: é uma referência, não uma cotação de frete fracionado. Distâncias estimadas a partir do CDSP, na Mooca (São Paulo); edite o campo para usar a do roteirizador. <a href="${url(f.url)}" target="_blank" rel="noopener">Fonte do piso</a></p></div>`;
+   <p class="src">Fórmula do piso: distância × R$ ${fmtN(f.ccd,4)}/km + R$ ${fmtN(f.cc)} de carga e descarga (${esc(f.fonte)}, vigente desde ${esc(f.vigencia)}). Não inclui pedágio, ICMS nem lucro. O frete da carga é o piso proporcional ao peso, considerando ${fmtN(f.capacidade_kg,0)} kg por caminhão; acima disso, conta caminhões inteiros. O total soma o ad valorem/GRIS quando informado. É uma referência, não uma cotação de frete fracionado. Distâncias estimadas a partir do CDSP, na Mooca (São Paulo); edite o campo para usar a do roteirizador. <a href="${url(f.url)}" target="_blank" rel="noopener">Fonte do piso</a></p></div>`;
 }
 function bindFrete(){
   document.querySelectorAll('[data-frete]').forEach(el=>{if(el.dataset.ok)return;el.dataset.ok=1;
     const f=D.blocos.find(b=>b.frete).frete,q=k=>el.querySelector(`[data-k="${k}"]`),R=v=>isFinite(v)?'R$ '+fmtN(v):'—';
-    const calc=()=>{const x=f.destinos[+q('dst').value],km=parseN(q('km').value),kg=parseN(q('kg').value),nf=parseN(q('nf').value),adv=parseN(q('adv').value);
-      const piso=km>0?km*f.ccd+f.cc:NaN,fr=kg>0?Math.min(1,kg/f.capacidade_kg):NaN,rat=piso*fr,av=nf>0&&adv>0?nf*adv/100:0;
-      q('lbl').textContent=`Piso mínimo ANTT · CDSP → ${x.nome}`;q('tot').textContent=R(piso);
-      q('piso').textContent=R(piso);q('rat').textContent=R(rat);q('ratx').textContent=isFinite(fr)?`${fmtN(fr*100,1)}% da capacidade`:'';
-      q('rkg').textContent=isFinite(rat)&&kg>0?'R$ '+fmtN(rat/kg,2)+'/kg':'—';q('advv').textContent=av?R(av):'—';};
+    const calc=()=>{const x=f.destinos[+q('dst').value],km=parseN(q('km').value),kg=parseN(q('kg').value),nf=parseN(q('nf').value),adv=parseN(q('adv').value),cap=f.capacidade_kg;
+      const piso=km>0?km*f.ccd+f.cc:NaN,n=kg>0?Math.ceil(kg/cap):NaN,fr=n>1?n*piso:piso*kg/cap,av=nf>0&&adv>0?nf*adv/100:0,tot=fr+av;
+      q('lbl').textContent=`Frete estimado total · CDSP → ${x.nome}`+(av?' (frete + ad valorem/GRIS)':'');q('tot').textContent=R(tot);
+      q('piso').textContent=R(piso);q('rat').textContent=R(fr);
+      q('ratx').textContent=!isFinite(n)?'':n>1?`${n} caminhões inteiros (carga acima de ${fmtN(cap,0)} kg)`:`${fmtN(kg/cap*100,1)}% da capacidade de um caminhão`;
+      q('rkg').textContent=isFinite(fr)&&kg>0?'R$ '+fmtN(fr/kg,2)+'/kg':'—';q('advv').textContent=av?R(av):'—';};
     const setDst=()=>{const x=f.destinos[+q('dst').value];q('km').value=x.km?fmtN(x.km,0):'';q('obs').hidden=!x.obs;q('obs').textContent=x.obs||'';calc()};
     el.addEventListener('input',e=>{if(e.target.dataset.k!=='dst')calc()});
     q('dst').addEventListener('change',setDst);
