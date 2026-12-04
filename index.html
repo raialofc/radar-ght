@@ -201,6 +201,7 @@ ul{padding-left:20px;margin:8px 0}li{margin-bottom:6px}
 .fbk{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:8px;padding:11px 16px;border-radius:999px;background:var(--am);color:#111014;font:800 13px "Red Hat Text",sans-serif;letter-spacing:.02em;text-decoration:none;box-shadow:0 6px 22px rgba(0,0,0,.28);transition:transform .15s,box-shadow .15s}.fbk:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(0,0,0,.34)}.fbk:focus-visible{outline:3px solid var(--ink);outline-offset:3px}.fbk svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.foot .fbl{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-color:var(--am);text-decoration-thickness:2px;text-underline-offset:3px}
 @media(max-width:700px){.fbk{padding:12px;gap:0}.fbk span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
 @media print{.fbk{display:none}}
+.fbpop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(max(16px,env(safe-area-inset-bottom)) + 56px);z-index:61;width:min(340px,calc(100vw - 32px));padding:18px 18px 16px;border-radius:16px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-top:4px solid var(--am);box-shadow:0 14px 40px rgba(0,0,0,.3);animation:fbin .25s ease-out}.fbpop[hidden]{display:none}@keyframes fbin{from{opacity:0;transform:translateY(10px)}}.fbpop h3{margin:0 26px 6px 0;font:800 16px "Red Hat Display","Red Hat Text",sans-serif}.fbpop p{margin:0 0 14px;color:var(--mute);font:400 14px/1.45 "Red Hat Text",sans-serif}.fbpop .fbx{position:absolute;top:10px;right:10px;width:30px;height:30px;border:0;border-radius:8px;background:transparent;color:var(--mute);font:400 20px/1 sans-serif;cursor:pointer}.fbpop .fbx:hover{background:var(--bg2);color:var(--ink)}.fbpop .fba{display:flex;gap:8px;flex-wrap:wrap}.fbpop .fba a,.fbpop .fba button{flex:1 1 auto;min-height:40px;padding:0 14px;border-radius:999px;font:800 13px "Red Hat Text",sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;text-decoration:none}.fbpop .fba a{background:var(--am);color:#111014;border:0}.fbpop .fba button.no{background:transparent;color:var(--ink);border:1px solid var(--line)}.fbpop .fba button.no:hover{background:var(--bg2)}@media print{.fbpop{display:none}}
 @media(max-width:700px){.top .bar{flex-wrap:nowrap;padding:8px 16px 2px;font-size:13px}.top .bar>b,#upd{display:none}.top .logo img{height:30px}.tabsnav a{min-height:42px;padding:0 10px}}
 .kb{font-size:12px;color:var(--mute);margin-top:10px}
 
@@ -470,6 +471,23 @@ button.chip{font:inherit;font-size:14px;background:transparent;cursor:pointer}bu
 </main>
 <footer class="band foot"><div class="w fw"><img class="on-dark" src="img/logo-ght-branco.png" alt="GHT" height="36"><img class="on-light" src="img/logo-ght.png" alt="GHT" height="36"><span>Uso interno GHT · Fontes públicas citadas em cada item · As recomendações são sugestões para avaliação das áreas, não decisões. · <a class="fbl" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=WkvCqTO-B0e4DeVjNBvW0ICDZBKAPWBElXF1pPQKS3hUMjhEOEROSUZMMExYQzFCNlFPQlZYT1NTUi4u" target="_blank" rel="noopener">Dar feedback ao Radar Squad</a></span></div></footer>
 <a class="fbk" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=WkvCqTO-B0e4DeVjNBvW0ICDZBKAPWBElXF1pPQKS3hUMjhEOEROSUZMMExYQzFCNlFPQlZYT1NTUi4u" target="_blank" rel="noopener" title="Abre o formulário de feedback (login GHT, respostas anônimas)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg><span>Dar feedback</span></a>
+<div class="fbpop" id="fbpop" role="dialog" aria-labelledby="fbpt" hidden><button type="button" class="fbx" aria-label="Fechar">×</button><h3 id="fbpt">O que está achando do Radar?</h3><p>Você já está usando o Radar há alguns minutos. Leva menos de 2 minutos para dizer o que melhorar, o que tirar ou o que curtiu. As respostas são anônimas.</p><div class="fba"><a class="ok" target="_blank" rel="noopener">Avaliar agora</a><button type="button" class="no">Agora não</button></div></div>
+<script>
+(()=>{const K='radarFb',ALVO=300,PASSO=5,DIA=864e5,OK=60,ADIA=7;
+const ler=()=>{try{return JSON.parse(localStorage.getItem(K))||{t:0,prox:0}}catch(e){return{t:0,prox:0}}};
+const gravar=o=>{try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}};
+const pop=document.getElementById('fbpop'),fbk=document.querySelector('.fbk');if(!pop||!fbk)return;
+pop.querySelector('.ok').href=fbk.href;let aberto=false;
+const fechar=dias=>{pop.hidden=true;aberto=false;gravar({t:0,prox:Date.now()+dias*DIA})};
+const abrir=()=>{aberto=true;pop.hidden=false};
+pop.querySelector('.ok').addEventListener('click',()=>fechar(OK));
+pop.querySelector('.no').addEventListener('click',()=>fechar(ADIA));
+pop.querySelector('.fbx').addEventListener('click',()=>fechar(ADIA));
+document.addEventListener('keydown',e=>{if(aberto&&e.key==='Escape')fechar(ADIA)});
+document.querySelectorAll('.fbk,.fbl').forEach(a=>a.addEventListener('click',()=>{if(aberto)pop.hidden=true;aberto=false;gravar({t:0,prox:Date.now()+OK*DIA})}));
+setInterval(()=>{if(aberto||document.visibilityState!=='visible'||!document.hasFocus())return;const o=ler();if(Date.now()<o.prox)return;o.t=(o.t||0)+PASSO;gravar(o);if(o.t>=ALVO)abrir()},PASSO*1000);
+})();
+</script>
 
 </div>
 <script>
