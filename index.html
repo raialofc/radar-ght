@@ -198,6 +198,9 @@ ul{padding-left:20px;margin:8px 0}li{margin-bottom:6px}
 .pager .btn small{display:block;font-weight:500;font-size:12px;color:var(--mute)}
 .pager .btn{min-height:56px;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;padding:6px 20px}
 .pager .nx{margin-left:auto;align-items:flex-end}
+.fbk{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:8px;padding:11px 16px;border-radius:999px;background:var(--am);color:#111014;font:800 13px "Red Hat Text",sans-serif;letter-spacing:.02em;text-decoration:none;box-shadow:0 6px 22px rgba(0,0,0,.28);transition:transform .15s,box-shadow .15s}.fbk:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(0,0,0,.34)}.fbk:focus-visible{outline:3px solid var(--ink);outline-offset:3px}.fbk svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.foot .fbl{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-color:var(--am);text-decoration-thickness:2px;text-underline-offset:3px}
+@media(max-width:700px){.fbk{padding:12px;gap:0}.fbk span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+@media print{.fbk{display:none}}
 @media(max-width:700px){.top .bar{flex-wrap:nowrap;padding:8px 16px 2px;font-size:13px}.top .bar>b,#upd{display:none}.top .logo img{height:30px}.tabsnav a{min-height:42px;padding:0 10px}}
 .kb{font-size:12px;color:var(--mute);margin-top:10px}
 
@@ -465,7 +468,9 @@ button.chip{font:inherit;font-size:14px;background:transparent;cursor:pointer}bu
   </div>
 </div></section>
 </main>
-<footer class="band foot"><div class="w fw"><img class="on-dark" src="img/logo-ght-branco.png" alt="GHT" height="36"><img class="on-light" src="img/logo-ght.png" alt="GHT" height="36"><span>Uso interno GHT · Fontes públicas citadas em cada item · As recomendações são sugestões para avaliação das áreas, não decisões.</span></div></footer>
+<footer class="band foot"><div class="w fw"><img class="on-dark" src="img/logo-ght-branco.png" alt="GHT" height="36"><img class="on-light" src="img/logo-ght.png" alt="GHT" height="36"><span>Uso interno GHT · Fontes públicas citadas em cada item · As recomendações são sugestões para avaliação das áreas, não decisões. · <a class="fbl" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=WkvCqTO-B0e4DeVjNBvW0ICDZBKAPWBElXF1pPQKS3hUMjhEOEROSUZMMExYQzFCNlFPQlZYT1NTUi4u" target="_blank" rel="noopener">Dar feedback ao Radar Squad</a></span></div></footer>
+<a class="fbk" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=WkvCqTO-B0e4DeVjNBvW0ICDZBKAPWBElXF1pPQKS3hUMjhEOEROSUZMMExYQzFCNlFPQlZYT1NTUi4u" target="_blank" rel="noopener" title="Abre o formulário de feedback (login GHT, respostas anônimas)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg><span>Dar feedback</span></a>
+
 </div>
 <script>
 {
