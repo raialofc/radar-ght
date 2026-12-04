@@ -394,7 +394,7 @@ button.chip{font:inherit;font-size:14px;background:transparent;cursor:pointer}bu
   <circle cx="86.5" cy="33.5" r="7" fill="#F2C200" stroke="currentColor" stroke-width="2.5"/>
 </svg>
 <span class="rtxt"><b>RADAR</b><small>Estratégico de Supply Chain</small></span></a><span class="sp"></span><div class="meta-r"><div class="dt"><span id="ed">Carregando…</span><span id="upd"></span></div><span class="eb sm">Desenvolvido internamente · GHT</span></div></div>
-  <nav class="tabsnav" aria-label="Blocos"><a href="#inicio" class="home" data-ico="home">Início</a><span id="tabsb" style="display:contents"></span><a href="#metodo" data-ico="metodo">Como ler</a><a href="#radar-squad" class="eq" data-ico="squad">Radar Squad</a></nav>
+  <nav class="tabsnav" aria-label="Blocos"><a href="#inicio" class="home" data-ico="home">Início</a><span id="tabsb" style="display:contents"></span><a href="#metodo" data-ico="metodo">Como ler</a><a href="#radar-squad" class="eq" data-ico="squad">Quem somos</a></nav>
   <div class="tick top-tick" aria-label="Flash News" title="Passe o mouse para rolar as notícias (no celular, toque em FLASH NEWS)"><b role="button" tabindex="0" aria-pressed="false"><span class="pl" aria-hidden="true">▶</span>FLASH NEWS</b><div class="vp"><div class="tr" id="tick"></div></div></div>
 </header>
 <main id="views">
@@ -756,7 +756,7 @@ function route(first){
   document.querySelectorAll('#views > .view').forEach(v=>{v.hidden=v.id!==id});
   document.querySelectorAll('.tabsnav a').forEach(a=>{const on=a.getAttribute('href')==='#'+id;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(on&&!first)a.scrollIntoView({block:'nearest',inline:'center'})});
   if(location.hash==='#pulso'){requestAnimationFrame(()=>document.getElementById('pulso').scrollIntoView({behavior:first?'auto':'smooth'}))}else{window.scrollTo(0,0)}
-  const t=D.blocos.find(b=>b.id===id);document.title=(t?t.titulo+' — ':'')+'Radar Supply Chain GHT';
+  const t=D.blocos.find(b=>b.id===id);document.title=(t?t.titulo+' — ':id==='radar-squad'?'Quem somos — ':id==='metodo'?'Como ler — ':'')+'Radar Supply Chain GHT';
   const fb=document.getElementById('fxfab');if(fb)fb.hidden=id!=='b1';if(id==='b1')requestAnimationFrame(draw);
 }
 addEventListener('hashchange',()=>route(false));
