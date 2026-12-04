@@ -47,6 +47,16 @@ a{color:var(--lk)}a:focus-visible,button:focus-visible{outline:2px solid var(--a
 .cell .c{font-size:14px;font-weight:700}.cell .v{font:800 clamp(26px,3vw,34px)/1.05 "Red Hat Display",sans-serif;white-space:nowrap}
 .cell .t{font-size:13px;font-weight:700}
 .cell .n{font-size:14px;line-height:1.35}.cell .s{font-size:13px;opacity:.8;margin-top:auto}
+.cell{background:var(--bg2);color:var(--ink);border:1px solid var(--line);padding:0 0 16px;overflow:hidden;gap:6px}
+.cell.normal{--k:var(--az);--kc:#06202a}.cell.atencao{--k:var(--am);--kc:#2a2400}.cell.alerta{--k:var(--vivo);--kc:#fff}.cell.semdado{--k:var(--bg3);--kc:var(--mute);background-image:none}
+.cell.normal,.cell.atencao,.cell.alerta,.cell.semdado{background:var(--bg2);color:var(--ink)}
+.cell>*{margin-left:18px;margin-right:18px}
+.cell .c{margin:0 0 8px;padding:10px 18px;background:var(--k);color:var(--kc);font-size:13px;letter-spacing:.01em}
+.cell.semdado .c{background-image:repeating-linear-gradient(135deg,transparent 0 10px,rgba(127,127,127,.12) 10px 20px)}
+.cell .t{align-self:flex-start;padding:2px 10px;border-radius:999px;background:color-mix(in srgb,var(--k) 22%,transparent);color:var(--ink);border:1px solid color-mix(in srgb,var(--k) 70%,transparent)}
+.cell.semdado .v{color:var(--mute)}.cell .n{color:var(--mute)}.cell .s{opacity:1;color:var(--mute)}
+.pulse .cell{padding:0 0 14px}
+
 .legend{display:flex;align-items:center;gap:12px;margin-top:14px;font-size:13px;color:var(--mute);flex-wrap:wrap}
 .legend span.k{display:flex;align-items:center;gap:6px}.legend span.k::before{content:"";width:14px;height:14px;border-radius:4px;background:var(--c)}
 nav.scroll{display:flex;gap:6px 22px;overflow-x:auto;padding:0 max(5vw,16px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px)}
@@ -176,7 +186,7 @@ ul{padding-left:20px;margin:8px 0}li{margin-bottom:6px}
 .pulse .hl2{font:800 clamp(22px,2.6vw,30px)/1.15 "Red Hat Display",sans-serif;margin:10px 0 0;text-wrap:balance}
 .pulse .lede{margin-top:10px}
 .pulse .grid{margin-top:22px}
-.pulse .cell{min-height:132px;padding:16px 18px}.pulse .cell .v{font-size:clamp(22px,2.4vw,28px)}
+.pulse .cell{min-height:132px;padding:0 0 14px}.pulse .cell .v{font-size:clamp(22px,2.4vw,28px)}
 .tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:22px}
 @media(max-width:1279px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.tiles{grid-template-columns:minmax(0,1fr)}}
@@ -258,7 +268,7 @@ ul{padding-left:20px;margin:8px 0}li{margin-bottom:6px}
 .conv .sw{align-self:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-size:16px;line-height:1}
 .conv .sw:hover{border-color:var(--am)}
 .conv .src{margin:0}
-#status{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.15fr);grid-auto-flow:dense}
+#status{grid-template-columns:repeat(3,minmax(0,1fr))}
 #status .conv{grid-column:4;grid-row:1 / span 3;align-self:start}
 @media(max-width:1100px){#status{grid-template-columns:repeat(3,minmax(0,1fr))}#status .conv{grid-column:1 / -1;grid-row:auto;order:-1}}
 @media(max-width:860px){#status{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -351,7 +361,7 @@ button.chip{font:inherit;font-size:14px;background:transparent;cursor:pointer}bu
 .hasimg.foto .obj{display:inline-block;padding:6px 12px;border-radius:12px;background:color-mix(in srgb,var(--bg) 60%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);text-shadow:none}
 .hasimg.foto .src,.hasimg.foto .aviso{text-shadow:0 0 8px var(--bg)}
 .hasimg.foto .team{background:color-mix(in srgb,var(--bg2) 78%,transparent);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%)}
-.eqv>.band{padding-top:40px}
+.eqv .team{margin-top:clamp(150px,30vw,440px)}@media(max-width:700px){.eqv .team{margin-top:28px}}.hasimg.foto.eqv .team,.hasimg.foto :is(.about,.aboutg>div,.pp){background:color-mix(in srgb,var(--bg2) 62%,transparent);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%)}.hasimg.foto :is(.aboutg>div,.pp){background:color-mix(in srgb,var(--bg) 50%,transparent)}.hasimg.foto .pp img{box-shadow:0 0 0 3px color-mix(in srgb,var(--bg) 70%,transparent),0 0 0 5px var(--c)}
 .eqimg{margin:22px 0 0;border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}.eqimg img{display:block;width:100%;height:auto}
 .about{margin-top:22px;background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:26px 28px}
 .about h2{margin:0 0 10px;font:800 28px "Red Hat Display",sans-serif}.about h3{margin:22px 0 12px;font:800 18px "Red Hat Display",sans-serif}
@@ -433,15 +443,12 @@ button.chip{font:inherit;font-size:14px;background:transparent;cursor:pointer}bu
 
   </div></div>
 </section>
-<section class="view eqv" id="radar-squad" hidden>
-  <div class="band"><div class="w">
+<section class="band view eqv hasimg foto" id="radar-squad" style="--img:url('img/radar-squad-oficial.jpg')" hidden><div class="w">
+  <div class="bh"><span class="num" style="--c:var(--am)" data-ico="squad"></span><h2 id="eq-t">Quem somos</h2></div><p class="obj">Idealizado e mantido por colaboradores de Logística e Compras do GHT.</p>
   <div class="team" id="equipe" aria-labelledby="eq-t">
-      <div class="sec-h"><h2 id="eq-t">Radar Squad</h2></div>
-      <p class="sub">Idealizado e mantido por colaboradores de Logística e Compras do GHT.</p>
-      <div class="ppl"><div class="pp" style="--c:var(--am)"><img src="img/equipe/kelvin.jpg" alt="Foto de Kelvin Barbosa" loading="lazy"><div><b>Kelvin Barbosa</b><a href="https://www.linkedin.com/in/kelvin-silva-48394b247/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a></div></div><div class="pp" style="--c:var(--ro)"><img src="img/equipe/rennys.jpg" alt="Foto de Rennys Rogger" loading="lazy"><div><b>Rennys Rogger</b><a href="https://www.linkedin.com/in/rennys-rogger-460322302" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a></div></div><div class="pp" style="--c:var(--az)"><img src="img/equipe/vinicius.jpg" alt="Foto de Vinicius Rocha" loading="lazy"><div><b>Vinicius Rocha</b><a href="https://www.linkedin.com/in/vinicius-dias-rocha-935457223/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a></div></div><div class="pp" style="--c:var(--la)"><img src="img/equipe/erikson.jpg" alt="Foto de Erikson Miranda" loading="lazy"><div><b>Erikson Miranda</b><a href="https://www.linkedin.com/in/erikson-miranda-01aa852b8" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a></div></div></div>
+      <div class="ppl"><div class="pp" style="--c:var(--ro)"><img src="img/equipe/rennys.jpg" alt="Foto de Rennys Rogger" loading="lazy"><div><b>Rennys Rogger</b><a href="https://www.linkedin.com/in/rennys-rogger-460322302" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a></div></div><div class="pp" style="--c:var(--az)"><img src="img/equipe/vinicius.jpg" alt="Foto de Vinicius Rocha" loading="lazy"><div><b>Vinicius Rocha</b><a href="https://www.linkedin.com/in/vinicius-dias-rocha-935457223/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a></div></div><div class="pp" style="--c:var(--am)"><img src="img/equipe/kelvin.jpg" alt="Foto de Kelvin Barbosa" loading="lazy"><div><b>Kelvin Barbosa</b><a href="https://www.linkedin.com/in/kelvin-silva-48394b247/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a></div></div><div class="pp" style="--c:var(--la)"><img src="img/equipe/erikson.jpg" alt="Foto de Erikson Miranda" loading="lazy"><div><b>Erikson Miranda</b><a href="https://www.linkedin.com/in/erikson-miranda-01aa852b8" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a></div></div></div>
       <p class="team-ft"><b>Feito por quem é da casa.</b> Sugestões de fontes, clientes, fornecedores e prestadores são bem-vindas: fale com o Radar Squad.</p>
-    </div>
-  <figure class="eqimg"><img src="img/radar-squad.jpg" alt="Ilustração do Radar Squad em um terminal de contêineres à noite" loading="lazy"></figure>
+  </div>
   <article class="about">
     <h2>Por que criamos o Radar</h2>
     <p>O Radar Estratégico de Supply Chain nasceu de uma necessidade do dia a dia. As notícias que mudam custos, prazos e demanda da GHT estão espalhadas em dezenas de fontes e quase sempre chegam tarde, quando o impacto já apareceu no pedido, no estoque ou no frete. Reunimos essas informações em um só lugar, com fonte, data e uma leitura do que cada fato significa para a empresa.</p>
@@ -451,13 +458,12 @@ button.chip{font:inherit;font-size:14px;background:transparent;cursor:pointer}bu
       <div style="--c:var(--ro)"><b>Compras</b>Acompanhar câmbio, matérias-primas e fornecedores-chave para negociar no momento certo e se proteger de reajustes.</div>
       <div style="--c:var(--az)"><b>Logística</b>Monitorar portos, rotas internacionais, contêineres e clima que afetam os prazos de importação e as entregas às filiais.</div>
       <div style="--c:var(--am)"><b>Planejamento</b>Ajustar a cobertura de estoque e a programação de compras com base em sinais de mercado, e não só no histórico.</div>
-      <div style="--c:var(--vivo)"><b>Transporte</b>Acompanhar diesel, piso mínimo da ANTT e condições das rodovias, e simular o custo de frete do CDSP para as filiais.</div>
+      <div style="--c:var(--vivo)"><b>Transporte</b>Acompanhar diesel, piso mínimo da ANTT e condições das rodovias que afetam as entregas do CDSP às filiais.</div>
       <div style="--c:var(--vd)"><b>Para todos</b>Uma leitura rápida e confiável do que acontece no Brasil e no mundo, sem precisar abrir dez sites.</div>
     </div>
     <p class="aboutf">Cada notícia traz a fonte original, a data e uma sugestão de ação por área. As recomendações são um ponto de partida para a decisão de cada setor, não decisões prontas.</p>
   </article>
-  </div></div>
-</section>
+</div></section>
 <section class="band view" id="metodo" hidden><div class="w">
   <div class="bh"><h2>Como ler este radar</h2></div>
   <div class="method" style="margin-top:20px">
@@ -657,7 +663,7 @@ function sazHTML(b){
      <p class="src">Clima: <a href="${url(b.regioes_fonte.url)}" target="_blank" rel="noopener">${esc(b.regioes_fonte.fonte)} (${esc(b.regioes_fonte.data)})</a>. ${esc(b.nota||'')}</p>`:''}`;
 }
 function fontesHTML(b){if(!b.fontes||!b.fontes.length)return '';
-  return `<details class="fontes"><summary>Fontes de referência deste bloco <b>${b.fontes.length}</b></summary><ul>${b.fontes.map(f=>`<li><a href="${url(f.url)}" target="_blank" rel="noopener">${esc(f.nome)}</a>${f.paywall?'<span class="pw">paywall</span>':''}<span>${esc(f.motivo)}</span></li>`).join('')}</ul></details>`;}
+  return `<details class="fontes"><summary>Fontes de referência <b>(${b.fontes.length})</b></summary><ul>${b.fontes.map(f=>`<li><a href="${url(f.url)}" target="_blank" rel="noopener">${esc(f.nome)}</a>${f.paywall?'<span class="pw">paywall</span>':''}<span>${esc(f.motivo)}</span></li>`).join('')}</ul></details>`;}
 const ICO={
  home:'<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
  b1:'<path d="M9 5v4"/><rect width="4" height="6" x="7" y="9" rx="1"/><path d="M9 15v2"/><path d="M17 3v2"/><rect width="4" height="8" x="15" y="5" rx="1"/><path d="M17 13v3"/><path d="M3 3v18h18"/>',
@@ -705,7 +711,7 @@ function render(){
   $('#ed').textContent=D.edicao;$('#pulso-ed').textContent=D.edicao;
   const u=new Date(D.atualizado);$('#upd').textContent='Atualizado em '+u.toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short',timeZone:'America/Sao_Paulo'});
   $('#headline').textContent=D.manchete;$('#lede').textContent=D.resumo;
-  $('#status').innerHTML=D.status.map((s,i)=>`<div class="cell ${esc(s.nivel)}" style="animation-delay:${i*40}ms" title="${esc(s.regra)}"><span class="c">${esc(s.cat)}</span><span class="v">${esc(s.valor)}</span>${s.rotulo!==s.valor?`<span class="t">${esc(s.rotulo)}</span>`:''}<span class="n">${esc(s.nota)}</span><span class="s">${esc(s.data)} · ${esc(s.fonte)}</span></div>`).join('')+convHTML();
+  $('#status').innerHTML=D.status.map((s,i)=>`<div class="cell ${esc(s.nivel)}" style="animation-delay:${i*40}ms" title="${esc(s.regra)}"><span class="c">${esc(s.cat)}</span><span class="v">${esc(s.valor)}</span>${s.rotulo!==s.valor?`<span class="t">${esc(s.rotulo)}</span>`:''}<span class="n">${esc(s.nota)}</span><span class="s">${esc(s.data)} · ${esc(s.fonte)}</span></div>`).join('');
   const tk=D.blocos.flatMap(b=>b.noticias.map(n=>`<a href="#${esc(b.id)}"><i>${esc(({b1:'CÂMBIO',b2:'COMMODITIES',b3:'COMEX',b4:'TRANSPORTE',b5:'CLIENTES',b7:'FORNECEDORES',b8:'TECNOLOGIA',b9:'CLIMA',b10:'MUNDO'}[b.id]||'RADAR'))}</i>${esc(n.titulo)}</a>`)).join('');$('#tick').innerHTML=tk+'<span aria-hidden="true" style="display:contents">'+tk+'</span>';
   $('#rules tbody').innerHTML=D.status.map(s=>`<tr><td>${esc(s.cat)}</td><td>${esc(s.regra)}</td></tr>`).join('');
   {const tr=$('#tick');requestAnimationFrame(()=>{const w=tr.scrollWidth/2;tr.style.animationDuration=Math.max(60,w/45).toFixed(0)+'s'});
