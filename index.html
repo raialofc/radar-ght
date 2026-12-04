@@ -38,7 +38,7 @@ a{color:var(--lk)}a:focus-visible,button:focus-visible{outline:2px solid var(--a
 .tick .tr span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--am)}
 .tick .tr{animation:mq 70s linear infinite;animation-play-state:paused}@keyframes mq{to{transform:translateX(-50%)}}
 @media(hover:hover){.tick:hover .tr{animation-play-state:running}}.tick.on .tr{animation-play-state:running}
-.tick>b{cursor:pointer;display:flex;align-items:center;gap:6px;border:0;user-select:none}.tick>b .pl{font-size:9px;opacity:.75}
+.tick>b{cursor:pointer;display:flex;align-items:center;gap:6px;border:0;user-select:none;white-space:nowrap}.tick>b .pl{font-size:9px;opacity:.75}
 .tick:hover>b .pl,.tick.on>b .pl{opacity:1}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:32px}
 .cell{padding:20px;display:flex;flex-direction:column;gap:4px;min-height:168px;border-radius:var(--r)}
@@ -385,7 +385,7 @@ button.chip{font:inherit;font-size:14px;background:transparent;cursor:pointer}bu
 </svg>
 <span class="rtxt"><b>RADAR</b><small>Estratégico de Supply Chain</small></span></a><span class="sp"></span><div class="meta-r"><div class="dt"><span id="ed">Carregando…</span><span id="upd"></span></div><span class="eb sm">Desenvolvido internamente · GHT</span></div></div>
   <nav class="tabsnav" aria-label="Blocos"><a href="#inicio" class="home" data-ico="home">Início</a><span id="tabsb" style="display:contents"></span><a href="#metodo" data-ico="metodo">Como ler</a><a href="#radar-squad" class="eq" data-ico="squad">Radar Squad</a></nav>
-  <div class="tick top-tick" aria-label="Flow" title="Passe o mouse para rolar as notícias (no celular, toque em FLOW)"><b role="button" tabindex="0" aria-pressed="false"><span class="pl" aria-hidden="true">▶</span>FLOW</b><div class="vp"><div class="tr" id="tick"></div></div></div>
+  <div class="tick top-tick" aria-label="Flash News" title="Passe o mouse para rolar as notícias (no celular, toque em FLASH NEWS)"><b role="button" tabindex="0" aria-pressed="false"><span class="pl" aria-hidden="true">▶</span>FLASH NEWS</b><div class="vp"><div class="tr" id="tick"></div></div></div>
 </header>
 <main id="views">
 <section class="view" id="inicio">
