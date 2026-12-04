@@ -250,10 +250,12 @@ ul{padding-left:20px;margin:8px 0}li{margin-bottom:6px}
 .eb.sm{white-space:nowrap}@media(max-width:700px){.meta-r .eb.sm{font-size:8px;padding:2px 7px;letter-spacing:.03em}.meta-r{gap:4px}}
 .team-ft{margin:18px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:15px;color:var(--mute)}.team-ft b{color:var(--ink)}
 .herobg{position:relative;background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 92%,transparent) 0,color-mix(in srgb,var(--bg) 75%,transparent) 40%,transparent 66%),linear-gradient(0deg,var(--bg) 0,transparent 22%),url('img/capa.webp') 88% center/cover no-repeat;min-height:min(82vh,800px);display:flex;align-items:center}
-@media(min-width:1100px){.herobg{background-color:var(--bg);background-size:100% 100%,100% 100%,auto 100%;background-position:0 0,0 0,calc(100% + 300px) center}}
+@media(min-width:1100px){.herobg{background-color:var(--bg);background-size:100% 100%,100% 100%,cover;background-position:0 0,0 0,left center;background-image:linear-gradient(90deg,color-mix(in srgb,var(--bg) 90%,transparent) 0,color-mix(in srgb,var(--bg) 82%,transparent) 42%,color-mix(in srgb,var(--bg) 35%,transparent) 58%,transparent 72%),linear-gradient(0deg,var(--bg) 0,transparent 22%),url("img/capa.webp")}}
+@media(min-width:1600px){.herobg{background-size:100% 100%,100% 100%,auto 128%;background-image:linear-gradient(90deg,color-mix(in srgb,var(--bg) 90%,transparent) 0,color-mix(in srgb,var(--bg) 82%,transparent) calc(50% + 40px),color-mix(in srgb,var(--bg) 30%,transparent) calc(50% + 160px),transparent calc(50% + 300px)),linear-gradient(0deg,var(--bg) 0,transparent 22%),url("img/capa.webp")}}
+@media(min-width:2200px){.herobg{background-size:100% 100%,100% 100%,cover}}
 .herobg .hero{grid-template-columns:minmax(0,1fr);width:100%}
-.herobg .hero>div{max-width:640px}
-.herobg .hero h1{font-size:clamp(44px,6.2vw,84px)}
+.herobg .hero>div{max-width:700px}
+.herobg .hero h1{font-size:clamp(32px,4.4vw,60px);line-height:1.05}.herobg .hero h1 span{display:block}.hero .tagl{font:800 clamp(19px,1.8vw,23px)/1.3 "Red Hat Display","Red Hat Text",sans-serif;color:var(--ink);margin:20px 0 0}.hero .intro p{margin:0 0 12px}@media(max-width:700px){.hero .intro{font-size:16px}}.hero .intro p:last-child{margin:0}.hero .intro b{color:var(--ink)}
 @media(max-width:900px){.herobg{background-position:70% center;min-height:auto}.herobg .hero>div{background:color-mix(in srgb,var(--bg) 78%,transparent);border-radius:20px;padding:4px 0}}
 
 .conv{display:flex;flex-direction:column;gap:12px;padding:18px 18px 14px;border-radius:var(--r);background:var(--bg2);border:1px solid var(--line);border-top:3px solid var(--am)}
@@ -418,7 +420,8 @@ button.chip{font:inherit;font-size:14px;background:transparent;cursor:pointer}bu
 </svg>
 </div>
       <h1>Radar Estratégico de <span>Supply Chain</span></h1>
-      <p class="intro">Um painel criado por colaboradores do Grupo Hidrau Torque para acompanhar, em um só lugar, o que acontece fora da empresa e pode mudar custos, prazos e demanda aqui dentro. Cada notícia vem com fonte, data e uma sugestão de ação para as áreas.</p>
+      <p class="tagl">O mercado se movimenta. O Radar acompanha.</p>
+      <div class="intro"><p>Em um cenário cada vez mais dinâmico e conectado, acompanhar as mudanças do mercado deixou de ser um diferencial e passou a ser essencial.</p><p>O Radar GHT reúne informações, tendências e acontecimentos que podem influenciar diretamente nosso negócio, conectando o cenário global aos desafios e oportunidades da nossa operação.</p><p>Da economia ao comércio exterior, dos fornecedores à logística, monitoramos movimentos importantes para ampliar nossa visão de mercado e contribuir com decisões mais conscientes e estratégicas.</p><p>Nosso objetivo é simples: <b>transformar informação em conhecimento e conhecimento em oportunidade.</b></p></div>
       <ul class="pts">
         <li style="--c:var(--am)" data-ico="b1">Câmbio, juros e inflação com dados do Banco Central</li>
         <li style="--c:var(--ro)" data-ico="b2">Matérias-primas que pesam no custo dos nossos produtos</li>
