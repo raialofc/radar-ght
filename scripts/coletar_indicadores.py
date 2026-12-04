@@ -4,6 +4,7 @@ Radar Estratégico de Supply Chain (GHT) - coleta de indicadores do Banco Centra
 
 Atualiza no data.json:
   - fx.usd, fx.eur (PTAX venda, ~90 dias úteis)   -> SGS 1 e 21619
+  - fx.cny (yuan em reais, ~90 dias úteis)        -> PTAX dólar ÷ USD/CNY do BCE (BCB não publica PTAX do yuan)
   - fx.usd_mensal (13 meses + mês corrente)       -> SGS 3698
   - indicadores (Selic, IPCA mês, IPCA 12m, IGP-M) -> SGS 432, 433, 13522, 189
   - status de Dólar e Euro (regra: >5% em 30 dias = alerta; >2% = atenção)
@@ -39,6 +40,29 @@ def sgs(codigo, inicio=None, fim=None, ultimos=None):
                 dados = json.load(r)
             return [[d["data"], float(d["valor"])] for d in dados]
         except Exception as e:  # 304, timeout, instabilidade do BCB
+            ultimo_erro = e
+            time.sleep(5 * (tentativa + 1))
+    raise ultimo_erro
+
+
+def bce_cny_por_usd(inicio):
+    """Dólar em yuan (CNY por USD) pelas taxas de referência do BCE: (CNY/EUR) ÷ (USD/EUR)."""
+    url = ("https://data-api.ecb.europa.eu/service/data/EXR/D.CNY+USD.EUR.SP00.A"
+           f"?startPeriod={inicio:%Y-%m-%d}&format=csvdata&detail=dataonly")
+    ultimo_erro = None
+    for tentativa in range(3):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r:
+                linhas = r.read().decode("utf-8").strip().splitlines()
+            cab = linhas[0].split(",")
+            i_cur, i_dt, i_v = cab.index("CURRENCY"), cab.index("TIME_PERIOD"), cab.index("OBS_VALUE")
+            tab = {}
+            for l in linhas[1:]:
+                c = l.split(",")
+                if c[i_v]:
+                    tab.setdefault(c[i_dt], {})[c[i_cur]] = float(c[i_v])
+            return {dt: v["CNY"] / v["USD"] for dt, v in tab.items() if "CNY" in v and "USD" in v}
+        except Exception as e:
             ultimo_erro = e
             time.sleep(5 * (tentativa + 1))
     raise ultimo_erro
@@ -80,6 +104,21 @@ def main(caminho):
             d["fx"][chave] = s[-90:]
         except Exception as e:  # mantém o anterior
             falhas.append(f"SGS {cod}: {e}")
+
+    # Yuan em reais: PTAX venda do dólar ÷ dólar em yuan (BCE, mesma data ou a anterior mais próxima)
+    try:
+        cross = bce_cny_por_usd(hoje - timedelta(days=140))
+        datas = sorted(cross)
+        cny = []
+        for dt, v in d["fx"]["usd"]:
+            iso = f"{dt[6:]}-{dt[3:5]}-{dt[:2]}"
+            ant = [x for x in datas if x <= iso]
+            if ant:
+                cny.append([dt, round(v / cross[ant[-1]], 4)])
+        if cny:
+            d["fx"]["cny"] = cny
+    except Exception as e:
+        falhas.append(f"BCE CNY: {e}")
 
     # Média mensal do dólar + mês corrente
     try:

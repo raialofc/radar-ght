@@ -202,6 +202,11 @@ ul{padding-left:20px;margin:8px 0}li{margin-bottom:6px}
 @media(max-width:700px){.fbk{padding:12px;gap:0}.fbk span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
 @media print{.fbk{display:none}}
 .fbpop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(max(16px,env(safe-area-inset-bottom)) + 56px);z-index:61;width:min(340px,calc(100vw - 32px));padding:18px 18px 16px;border-radius:16px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-top:4px solid var(--am);box-shadow:0 14px 40px rgba(0,0,0,.3);animation:fbin .25s ease-out}.fbpop[hidden]{display:none}@keyframes fbin{from{opacity:0;transform:translateY(10px)}}.fbpop h3{margin:0 26px 6px 0;font:800 16px "Red Hat Display","Red Hat Text",sans-serif}.fbpop p{margin:0 0 14px;color:var(--mute);font:400 14px/1.45 "Red Hat Text",sans-serif}.fbpop .fbx{position:absolute;top:10px;right:10px;width:30px;height:30px;border:0;border-radius:8px;background:transparent;color:var(--mute);font:400 20px/1 sans-serif;cursor:pointer}.fbpop .fbx:hover{background:var(--bg2);color:var(--ink)}.fbpop .fba{display:flex;gap:8px;flex-wrap:wrap}.fbpop .fba a,.fbpop .fba button{flex:1 1 auto;min-height:40px;padding:0 14px;border-radius:999px;font:800 13px "Red Hat Text",sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;text-decoration:none}.fbpop .fba a{background:var(--am);color:#111014;border:0}.fbpop .fba button.no{background:transparent;color:var(--ink);border:1px solid var(--line)}.fbpop .fba button.no:hover{background:var(--bg2)}@media print{.fbpop{display:none}}
+.fxwide .fig{min-height:340px;height:clamp(340px,38vw,440px);flex:none}.fxrow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;margin-top:24px;align-items:start}@media(max-width:860px){.fxrow{grid-template-columns:minmax(0,1fr)}.fxwide .fig{height:300px;min-height:300px}}
+.fxfab{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));z-index:60;display:flex;flex-direction:column-reverse;align-items:flex-start;gap:10px}.fxfab[hidden]{display:none}
+.fxbtn{display:flex;align-items:center;gap:8px;padding:11px 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:800 13px "Red Hat Text",sans-serif;cursor:pointer;box-shadow:0 6px 22px rgba(0,0,0,.25)}.fxbtn svg{width:18px;height:18px;fill:none;stroke:var(--am);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.fxbtn:hover,.fxfab.open .fxbtn{border-color:var(--am)}
+.fxpop{position:relative;width:min(340px,calc(100vw - 32px));border-radius:var(--r);box-shadow:0 14px 40px rgba(0,0,0,.3);animation:fbin .2s ease-out}.fxpop[hidden]{display:none}.fxpop .conv{background:var(--bg)}.fxpop .src{font:400 12px/1.45 "Red Hat Text",sans-serif;color:var(--mute)}.fxx{position:absolute;top:10px;right:10px;z-index:1;width:30px;height:30px;border:0;border-radius:8px;background:transparent;color:var(--mute);font:400 20px/1 sans-serif;cursor:pointer}.fxx:hover{background:var(--bg2);color:var(--ink)}
+@media(max-width:700px){.fxbtn{padding:12px}.fxbtn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}@media print{.fxfab{display:none}}
 @media(max-width:700px){.top .bar{flex-wrap:nowrap;padding:8px 16px 2px;font-size:13px}.top .bar>b,#upd{display:none}.top .logo img{height:30px}.tabsnav a{min-height:42px;padding:0 10px}}
 .kb{font-size:12px;color:var(--mute);margin-top:10px}
 
@@ -575,17 +580,17 @@ function prices(p){
     return `<div class="panel"><table class="stack"><thead><tr><th>Item</th><th>Valor</th><th>Variação</th><th>Data · fonte</th></tr></thead><tbody>${p.map(r=>`<tr><td>${esc(r.item)}</td><td class="nb">${esc(r.valor)}</td><td>${esc(r.var)}</td><td><a href="${url(r.url)}" target="_blank" rel="noopener">${esc(r.data)} · ${esc(r.fonte)}</a></td></tr>`).join('')}</tbody></table></div>`;
 }
 
-const CUR={BRL:['Real','R$'],USD:['Dólar','US$'],EUR:['Euro','€']};
+const CUR={BRL:['Real','R$'],USD:['Dólar','US$'],EUR:['Euro','€'],CNY:['Yuan','¥']};
 function rateBRL(c){if(c==='BRL')return 1;const s=D.fx[c.toLowerCase()];return s&&s.length?s[s.length-1][1]:NaN}
 function convHTML(){
-  const u=D.fx.usd[D.fx.usd.length-1],e=D.fx.eur[D.fx.eur.length-1];
+  const u=D.fx.usd[D.fx.usd.length-1],e=D.fx.eur[D.fx.eur.length-1],y=(D.fx.cny||[]).slice(-1)[0];
   const opt=sel=>Object.keys(CUR).map(k=>`<option value="${k}"${k===sel?' selected':''}>${k}</option>`).join('');
   return `<div class="conv" data-conv><h3>Conversor de moedas</h3>
    <div class="rate" aria-live="polite"><small data-k="lbl">1 Dólar americano igual a</small><span data-k="rt"></span></div>
    <label class="row"><input type="text" inputmode="decimal" data-k="a" value="1" aria-label="Valor de origem"><select data-k="ca" aria-label="Moeda de origem">${opt('USD')}</select></label>
    <button type="button" class="sw" data-k="sw" aria-label="Inverter moedas">⇅</button>
    <label class="row"><input type="text" inputmode="decimal" data-k="b" aria-label="Valor convertido"><select data-k="cb" aria-label="Moeda de destino">${opt('BRL')}</select></label>
-   <p class="src">PTAX venda do Banco Central · dólar ${esc(u[0])} · euro ${esc(e[0])}. Referência oficial; não inclui spread de banco, IOF nem câmbio turismo.</p></div>`;
+   <p class="src">PTAX venda do Banco Central · dólar ${esc(u[0])} · euro ${esc(e[0])}${y?` · yuan ${esc(y[0])} (cruzamento PTAX × BCE)`:''}. Referência; não inclui spread de banco, IOF nem câmbio turismo.</p></div>`;
 }
 const fmtN=(v,d=2)=>isFinite(v)?v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d}):'';
 const parseN=s=>{s=String(s).trim().replace(/\s|R\$|US\$|€/g,'');if(s.includes(',')||/^-?\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'').replace(',','.');const v=parseFloat(s);return isFinite(v)?v:NaN};
@@ -593,7 +598,7 @@ function convCalc(el,from){
   const q=k=>el.querySelector(`[data-k="${k}"]`),ca=q('ca').value,cb=q('cb').value,f=rateBRL(ca)/rateBRL(cb);
   if(from==='b'){const v=parseN(q('b').value);q('a').value=isFinite(v)?fmtN(v/f):''}
   else{const v=parseN(q('a').value);q('b').value=isFinite(v)?fmtN(v*f):''}
-  const nm={BRL:'Real brasileiro',USD:'Dólar americano',EUR:'Euro'};
+  const nm={BRL:'Real brasileiro',USD:'Dólar americano',EUR:'Euro',CNY:'Yuan chinês'};
   q('lbl').textContent=`1 ${nm[ca]} igual a`;q('rt').textContent=`${fmtN(f,4)} ${nm[cb]}`;
 }
 function bindConv(){
@@ -677,16 +682,24 @@ function temaSecs(b){
    </section>`}).join('')}</div>`;
 }
 function fxPanel(){
-  return `<div class="two"><div class="panel fxp">
-   <div class="tabs" role="group" aria-label="Moeda"><button data-c="usd">Dólar</button><button data-c="eur">Euro</button><span style="flex:1"></span><button data-r="21">30 dias</button><button data-r="90">90 dias</button></div>
+  return `<div class="panel fxp fxwide">
+   <div class="tabs" role="group" aria-label="Moeda"><button data-c="usd">Dólar</button><button data-c="eur">Euro</button><button data-c="cny">Yuan</button><span style="flex:1"></span><button data-r="21">30 dias</button><button data-r="90">90 dias</button></div>
    <div class="figtop"><div><div class="meta" id="fxname"></div><div class="big" id="fxlast"></div></div><div class="chg" id="fxchg"></div></div>
    <div class="fig" id="fxfig"><svg id="fxsvg" role="img" aria-label="Gráfico da cotação"></svg><div class="tip" id="tip"></div></div>
-   <div class="src">PTAX venda, dias úteis · Fonte: Banco Central do Brasil (SGS 1 e 21619)</div></div>
-   <div style="display:grid;gap:20px;align-content:start">
-   ${convHTML()}
+   <div class="src" id="fxsrc"></div></div>
+   <div class="fxrow">
    <div class="panel"><h3>Indicadores</h3><table class="stack"><thead><tr><th>Indicador</th><th>Valor</th><th>Referência</th></tr></thead><tbody>${D.indicadores.map(i=>`<tr><td><a href="${url(i.url)}" target="_blank" rel="noopener">${esc(i.nome)}</a></td><td class="nb">${esc(i.valor)}</td><td>${esc(i.ref)}</td></tr>`).join('')}</tbody></table><div class="src">Fontes: Banco Central e Copom</div></div>
    <div class="panel"><h3>Dólar · média mensal (12 meses)</h3><div class="bars" id="mbars"></div><div class="src">PTAX venda, média do mês · SGS 3698 · *mês em curso, média das PTAX diárias</div></div>
-   </div></div>`;
+   </div>`;
+}
+function fxFab(){
+  if(document.getElementById('fxfab'))return;
+  const w=document.createElement('div');w.id='fxfab';w.className='fxfab';w.hidden=true;
+  w.innerHTML=`<button type="button" class="fxbtn" aria-expanded="false" aria-controls="fxpop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg><span>Conversor de moedas</span></button><div class="fxpop" id="fxpop" hidden><button type="button" class="fxx" aria-label="Fechar conversor">×</button>${convHTML()}</div>`;
+  document.body.appendChild(w);
+  const b=w.querySelector('.fxbtn'),pp=w.querySelector('.fxpop'),set=o=>{pp.hidden=!o;b.setAttribute('aria-expanded',String(o));w.classList.toggle('open',o)};
+  b.addEventListener('click',()=>set(pp.hidden));w.querySelector('.fxx').addEventListener('click',()=>{set(false);b.focus()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pp.hidden){set(false);b.focus()}});
 }
 function render(){
   $('#ed').textContent=D.edicao;$('#pulso-ed').textContent=D.edicao;
@@ -707,7 +720,7 @@ function render(){
   const html=B.map((b,i)=>`<section class="band view${bgCls(b.fundo)}" id="${esc(b.id)}"${bgAttr(b.fundo)} hidden><div class="w">
    <div class="bh"><span class="num" style="--c:var(${BC[b.id]||'--az'})">${ico(b.id)}</span><h2>${esc(b.titulo)}</h2></div><p class="obj">${esc(b.objetivo)}</p>
    ${b.id==='b1'?fxPanel():''}${temasHTML(b)}${['b2','b3'].includes(b.id)?'':prices(b.precos)}${matriz(b.materias)}
-   ${b.id==='b5'?cliPanel(b,on):''}${b.frete?freteHTML(b.frete):''}${sazHTML(b)}
+   ${b.id==='b5'?cliPanel(b,on):''}${sazHTML(b)}
    ${b.abas?`<div class="abas" role="group" aria-label="Filtrar ${esc(b.titulo)}"><button data-aba="" aria-pressed="true">Todas</button>${b.abas.map(a=>`<button data-aba="${esc(a)}" aria-pressed="false">${esc(a)}</button>`).join('')}</div>`:''}
    ${b.empresas?empGroups(b.empresas,b.grupos):''}
    ${b.refs&&b.abas?temaSecs(b):(b.noticias.length?`<div class="news">${b.noticias.map(card).join('')}</div>`:'')}
@@ -725,7 +738,7 @@ function render(){
   $('#mbars').innerHTML=m.map((x,i)=>`<div class="bar"><span>${esc(x[0])}</span><i class="${i===m.length-1?'hot':''}" style="width:${((x[1]-mn)/(mx-mn)*100).toFixed(1)}%"></i><span>${br(x[1],2)}</span></div>`).join('');
   document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.c)cur=b.dataset.c;if(b.dataset.r)range=+b.dataset.r;draw()}));
   const ro=new ResizeObserver(draw);ro.observe($('#fxfig'));
-  bindConv();
+  fxFab();bindConv();
   bindCli(); bindFrete();
   route(true);
 }
@@ -738,7 +751,7 @@ function route(first){
   document.querySelectorAll('.tabsnav a').forEach(a=>{const on=a.getAttribute('href')==='#'+id;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(on&&!first)a.scrollIntoView({block:'nearest',inline:'center'})});
   if(location.hash==='#pulso'){requestAnimationFrame(()=>document.getElementById('pulso').scrollIntoView({behavior:first?'auto':'smooth'}))}else{window.scrollTo(0,0)}
   const t=D.blocos.find(b=>b.id===id);document.title=(t?t.titulo+' — ':'')+'Radar Supply Chain GHT';
-  if(id==='b1')requestAnimationFrame(draw);
+  const fb=document.getElementById('fxfab');if(fb)fb.hidden=id!=='b1';if(id==='b1')requestAnimationFrame(draw);
 }
 addEventListener('hashchange',()=>route(false));
 addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||!D)return;
@@ -751,13 +764,13 @@ function draw(){
   document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.c?b.dataset.c===cur:+b.dataset.r===range)));
   const all=D.fx[cur],pts=all.slice(-Math.min(range+1,all.length));
   const last=pts[pts.length-1][1],first=pts[0][1],ch=(last/first-1)*100;
-  $('#fxname').textContent=(cur==='usd'?'Dólar':'Euro')+' · PTAX venda em '+pts[pts.length-1][0];
+  const FXN={usd:['Dólar','PTAX venda'],eur:['Euro','PTAX venda'],cny:['Yuan','cruzamento PTAX × BCE']};$('#fxname').textContent=FXN[cur][0]+' · '+FXN[cur][1]+' em '+pts[pts.length-1][0];$('#fxsrc').textContent=cur==='cny'?'Yuan em reais = PTAX venda do dólar (Banco Central, SGS 1) ÷ dólar em yuan (taxa de referência do BCE). O Banco Central não publica PTAX do yuan; use como referência de tendência.':'PTAX venda, dias úteis · Fonte: Banco Central do Brasil (SGS 1 e 21619)';
   $('#fxlast').textContent='R$ '+br(last);
   const c=$('#fxchg');c.textContent=pct(ch)+' desde '+pts[0][0];c.className='chg '+(ch>0?'up':'dn');
   const W=s.clientWidth,H=s.clientHeight,nar=W<520,pl=nar?36:46,pr=12,pt=12,pb=26;
   const vs=pts.map(p=>p[1]),lo=Math.min(...vs),hi=Math.max(...vs),pad=(hi-lo)*0.12||0.05,y0=lo-pad,y1=hi+pad;
   const X=i=>pl+i*(W-pl-pr)/Math.max(1,pts.length-1),Y=v=>pt+(y1-v)/(y1-y0)*(H-pt-pb);
-  let g='';const tk=4;for(let k=0;k<=tk;k++){const v=y0+(y1-y0)*k/tk,yy=Y(v);g+=`<line class="gl" x1="${pl}" x2="${W-pr}" y1="${yy}" y2="${yy}"/><text class="tx" x="${pl-6}" y="${yy+4}" text-anchor="end">${br(v,2)}</text>`}
+  let g='';const tk=4;for(let k=0;k<=tk;k++){const v=y0+(y1-y0)*k/tk,yy=Y(v);g+=`<line class="gl" x1="${pl}" x2="${W-pr}" y1="${yy}" y2="${yy}"/><text class="tx" x="${pl-6}" y="${yy+4}" text-anchor="end">${br(v,cur==='cny'?3:2)}</text>`}
   const step=Math.ceil(pts.length/(nar?3:6));pts.forEach((p,i)=>{if(i%step===0)g+=`<text class="tx" x="${X(i)}" y="${H-6}" text-anchor="middle">${p[0].slice(0,5)}</text>`});
   const path=pts.map((p,i)=>(i?'L':'M')+X(i).toFixed(1)+','+Y(p[1]).toFixed(1)).join('');
   const area=path+`L${X(pts.length-1)},${H-pb}L${pl},${H-pb}Z`;
