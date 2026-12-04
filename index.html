@@ -56,7 +56,7 @@ nav.scroll a:hover{color:var(--lk)}
 @media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
 .bh{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
 .num{font:800 12px "Red Hat Display",sans-serif;color:var(--ink);display:flex;align-items:center;gap:7px;text-transform:uppercase;letter-spacing:.04em}
-.num .ico{width:16px;height:16px}
+.num .ico{width:22px;height:22px}
 .obj{color:var(--mute);margin:0 0 24px}
 .alt{background:var(--bg2)}.alt .card,.alt .panel{background:var(--bg)}
 #metodo .panel{align-self:start}#metodo .panel .lede{color:var(--ink)}
@@ -411,7 +411,7 @@ button.chip{font:inherit;font-size:14px;background:transparent;cursor:pointer}bu
         <li style="--c:var(--co)" data-ico="b5">Clientes, fornecedores e tecnologia</li>
         <li style="--c:var(--ght)" data-ico="b9">Clima, sazonalidade e notícias globais</li>
       </ul>
-      <div class="cta"><a class="btn pri" href="#b1">Começar pelo Bloco 1 →</a><a class="btn" href="#pulso">Pulso do dia</a></div>
+      <div class="cta"><a class="btn pri" href="#b1">Começar pelo Câmbio →</a><a class="btn" href="#pulso">Pulso do dia</a></div>
     </div>
     
   </div></div>
@@ -470,7 +470,7 @@ button.chip{font:inherit;font-size:14px;background:transparent;cursor:pointer}bu
 </div></section>
 </main>
 <footer class="band foot"><div class="w fw"><img class="on-dark" src="img/logo-ght-branco.png" alt="GHT" height="36"><img class="on-light" src="img/logo-ght.png" alt="GHT" height="36"><span>Uso interno GHT · Fontes públicas citadas em cada item · As recomendações são sugestões para avaliação das áreas, não decisões. · <a class="fbl" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=WkvCqTO-B0e4DeVjNBvW0ICDZBKAPWBElXF1pPQKS3hUMjhEOEROSUZMMExYQzFCNlFPQlZYT1NTUi4u" target="_blank" rel="noopener">Dar feedback ao Radar Squad</a></span></div></footer>
-<a class="fbk" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=WkvCqTO-B0e4DeVjNBvW0ICDZBKAPWBElXF1pPQKS3hUMjhEOEROSUZMMExYQzFCNlFPQlZYT1NTUi4u" target="_blank" rel="noopener" title="Abre o formulário de feedback (login GHT, respostas anônimas)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg><span>Dar feedback</span></a>
+<a class="fbk" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=WkvCqTO-B0e4DeVjNBvW0ICDZBKAPWBElXF1pPQKS3hUMjhEOEROSUZMMExYQzFCNlFPQlZYT1NTUi4u" target="_blank" rel="noopener" title="Abre o formulário de feedback (login GHT, respostas anônimas)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg><span>Dê seu feedback</span></a>
 <div class="fbpop" id="fbpop" role="dialog" aria-labelledby="fbpt" hidden><button type="button" class="fbx" aria-label="Fechar">×</button><h3 id="fbpt">O que está achando do Radar?</h3><p>Você já está usando o Radar há alguns minutos. Leva menos de 2 minutos para dizer o que melhorar, o que tirar ou o que curtiu. As respostas são anônimas.</p><div class="fba"><a class="ok" target="_blank" rel="noopener">Avaliar agora</a><button type="button" class="no">Agora não</button></div></div>
 <script>
 (()=>{const K='radarFb',ALVO=300,PASSO=5,DIA=864e5,OK=60,ADIA=7;
@@ -701,11 +701,11 @@ function render(){
   const on=new Set(D.com_noticia||[]);
   const TABN={b1:'Câmbio',b2:'Commodities',b3:'Comex',b4:'Transporte',b5:'Clientes',b7:'Fornecedores',b8:'Tecnologia',b9:'Sazonalidade',b10:'Globais'};
   const B=D.blocos,LBL={b1:'CÂMBIO',b2:'COMMODITIES',b3:'COMEX',b4:'TRANSPORTE',b5:'CLIENTES',b7:'FORNECEDORES',b8:'TECNOLOGIA',b9:'CLIMA',b10:'MUNDO'};
-  $('#tabsb').innerHTML=B.map(b=>`<a href="#${esc(b.id)}" style="--c:var(${BC[b.id]||'--az'})">${ico(b.id)}${esc(b.num)} ${esc(TABN[b.id]||b.titulo)}</a>`).join('');
+  $('#tabsb').innerHTML=B.map(b=>`<a href="#${esc(b.id)}" style="--c:var(${BC[b.id]||'--az'})">${ico(b.id)}${esc(TABN[b.id]||b.titulo)}</a>`).join('');
   document.querySelectorAll('[data-ico]').forEach(e=>{if(!e.querySelector('.ico'))e.insertAdjacentHTML('afterbegin',ico(e.dataset.ico))});
-  const pager=i=>{const p=B[i-1],n=B[i+1];return `<div class="pager">${p?`<a class="btn" href="#${esc(p.id)}"><small>← Bloco ${esc(p.num)}</small>${esc(p.titulo)}</a>`:`<a class="btn" href="#inicio"><small>←</small>Início</a>`}${n?`<a class="btn pri nx" href="#${esc(n.id)}"><small style="color:#2a2400">Bloco ${esc(n.num)} →</small>${esc(n.titulo)}</a>`:`<a class="btn pri nx" href="#metodo"><small style="color:#2a2400">→</small>Como ler o radar</a>`}</div>`};
+  const pager=i=>{const p=B[i-1],n=B[i+1];return `<div class="pager">${p?`<a class="btn" href="#${esc(p.id)}"><small>← Anterior</small>${esc(p.titulo)}</a>`:`<a class="btn" href="#inicio"><small>←</small>Início</a>`}${n?`<a class="btn pri nx" href="#${esc(n.id)}"><small style="color:#2a2400">Próximo →</small>${esc(n.titulo)}</a>`:`<a class="btn pri nx" href="#metodo"><small style="color:#2a2400">→</small>Como ler o radar</a>`}</div>`};
   const html=B.map((b,i)=>`<section class="band view${bgCls(b.fundo)}" id="${esc(b.id)}"${bgAttr(b.fundo)} hidden><div class="w">
-   <div class="bh"><span class="num" style="--c:var(${BC[b.id]||'--az'})">${ico(b.id)}Bloco ${esc(b.num)}</span><h2>${esc(b.titulo)}</h2></div><p class="obj">${esc(b.objetivo)}</p>
+   <div class="bh"><span class="num" style="--c:var(${BC[b.id]||'--az'})">${ico(b.id)}</span><h2>${esc(b.titulo)}</h2></div><p class="obj">${esc(b.objetivo)}</p>
    ${b.id==='b1'?fxPanel():''}${temasHTML(b)}${['b2','b3'].includes(b.id)?'':prices(b.precos)}${matriz(b.materias)}
    ${b.id==='b5'?cliPanel(b,on):''}${b.frete?freteHTML(b.frete):''}${sazHTML(b)}
    ${b.abas?`<div class="abas" role="group" aria-label="Filtrar ${esc(b.titulo)}"><button data-aba="" aria-pressed="true">Todas</button>${b.abas.map(a=>`<button data-aba="${esc(a)}" aria-pressed="false">${esc(a)}</button>`).join('')}</div>`:''}
@@ -716,7 +716,7 @@ function render(){
   $('#metodo').insertAdjacentHTML('beforebegin',html);
   B.forEach(b=>document.getElementById(b.id).dataset.blk='1');
   const lastDate=b=>{const ds=[...b.noticias,...(b.empresas||[]).flatMap(e=>e.noticias||[])].map(n=>n.data).filter(d=>/^\d\d\/\d\d\/\d{4}$/.test(d||'')).sort((x,y)=>x.split('/').reverse().join('').localeCompare(y.split('/').reverse().join('')));return ds.length?ds[ds.length-1].slice(0,5):''};
-  $('#tiles').innerHTML=B.map(b=>{const nn=b.noticias.length+(b.empresas||[]).reduce((a,e)=>a+(e.noticias||[]).length,0),ld=lastDate(b);return `<a class="tile" href="#${esc(b.id)}" style="--img:url('${img(b.fundo)}');--c:var(${BC[b.id]||'--az'})"><div class="in"><span class="n">${ico(b.id)}Bloco ${esc(b.num)}</span><h3>${esc(b.titulo)}</h3><p>${esc(b.objetivo)}</p><div class="ft"><span><b>${nn}</b> ${nn===1?'notícia':'notícias'}</span><span>${ld?'mais recente '+esc(ld):''}</span></div></div></a>`}).join('')+`<a class="tile" href="#metodo" style="--img:url('img/como-ler-guia.jpg');--c:var(--am)"><div class="in"><span class="n" style="--c:var(--mute)">${ico('metodo')}Guia</span><h3>Como ler este radar</h3><p>Regras dos status, fontes e como a atualização funciona.</p><div class="ft"><span>Metodologia</span><span>→</span></div></div></a>`;
+  $('#tiles').innerHTML=B.map(b=>{const nn=b.noticias.length+(b.empresas||[]).reduce((a,e)=>a+(e.noticias||[]).length,0),ld=lastDate(b);return `<a class="tile" href="#${esc(b.id)}" style="--img:url('${img(b.fundo)}');--c:var(${BC[b.id]||'--az'})"><div class="in"><span class="n">${ico(b.id)}</span><h3>${esc(b.titulo)}</h3><p>${esc(b.objetivo)}</p><div class="ft"><span><b>${nn}</b> ${nn===1?'notícia':'notícias'}</span><span>${ld?'mais recente '+esc(ld):''}</span></div></div></a>`}).join('')+`<a class="tile" href="#metodo" style="--img:url('img/como-ler-guia.jpg');--c:var(--am)"><div class="in"><span class="n" style="--c:var(--mute)">${ico('metodo')}Guia</span><h3>Como ler este radar</h3><p>Regras dos status, fontes e como a atualização funciona.</p><div class="ft"><span>Metodologia</span><span>→</span></div></div></a>`;
   const mt=$('#metodo');mt.className+=bgCls('img/como-ler-guia.jpg');mt.style.setProperty('--img',"url('img/como-ler-guia.jpg')");
   document.querySelectorAll('.tema').forEach(c=>c.addEventListener('click',()=>{const s=c.closest('section'),bt=[...s.querySelectorAll('.abas button')].find(x=>x.dataset.aba===c.dataset.tema);if(bt){bt.click();s.querySelector('.abas').scrollIntoView({behavior:'smooth',block:'start'})}}));
   document.querySelectorAll('.abas').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const sec=g.closest('section');sec.querySelectorAll('.card').forEach(c=>{c.hidden=!!b.dataset.aba&&c.dataset.aba!==b.dataset.aba});sec.querySelectorAll('.tsec').forEach(t=>{t.hidden=!!b.dataset.aba&&t.dataset.aba!==b.dataset.aba})}));
@@ -737,7 +737,7 @@ function route(first){
   document.querySelectorAll('#views > .view').forEach(v=>{v.hidden=v.id!==id});
   document.querySelectorAll('.tabsnav a').forEach(a=>{const on=a.getAttribute('href')==='#'+id;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(on&&!first)a.scrollIntoView({block:'nearest',inline:'center'})});
   if(location.hash==='#pulso'){requestAnimationFrame(()=>document.getElementById('pulso').scrollIntoView({behavior:first?'auto':'smooth'}))}else{window.scrollTo(0,0)}
-  const t=D.blocos.find(b=>b.id===id);document.title=(t?'Bloco '+t.num+' · '+t.titulo+' — ':'')+'Radar Supply Chain GHT';
+  const t=D.blocos.find(b=>b.id===id);document.title=(t?t.titulo+' — ':'')+'Radar Supply Chain GHT';
   if(id==='b1')requestAnimationFrame(draw);
 }
 addEventListener('hashchange',()=>route(false));
