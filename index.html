@@ -255,7 +255,11 @@ ul{padding-left:20px;margin:8px 0}li{margin-bottom:6px}
 @media(min-width:2200px){.herobg{background-size:100% 100%,100% 100%,cover}}
 @media(min-width:1600px){.herobg>.w.hero{max-width:none;margin:0;padding-left:clamp(48px,6vw,150px)}}
 .herobg .hero{grid-template-columns:minmax(0,1fr);width:100%}
-.herobg .hero>div{max-width:700px}@media(min-width:1600px){.herobg .hero>div{text-shadow:0 1px 2px light-dark(rgba(255,255,255,.7),rgba(0,0,0,.55)),0 0 18px light-dark(rgba(255,255,255,.6),rgba(0,0,0,.45))}.herobg .hero .intro{color:color-mix(in srgb,var(--ink) 82%,transparent)}}
+.herobg .hero>div{max-width:700px}.herobg .hero>.htiles{max-width:none}.herobg .hero{padding-top:8px;padding-bottom:40px}@media(max-width:700px){.herobg .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.herobg .tiles .tile{min-height:128px}.herobg .tiles .tile .in{padding:10px}.herobg .tiles .tile p{display:none}.herobg .tiles .tile h3{font-size:15px}.herobg .tiles .tile .ft{font-size:11px;flex-wrap:wrap;gap:2px}}.herobg .htiles{width:100%}.htl{font:800 13px "Red Hat Display",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:light-dark(#6b5600,var(--am));margin:0;text-shadow:none}.herobg .hbrand{display:none}.herobg .hero{row-gap:22px}.herobg .htext .intro{margin-top:0}
+.herobg .tiles{margin-top:12px;gap:12px}.herobg .tile{min-height:168px;box-shadow:0 18px 40px -20px rgba(0,0,0,.75);outline:1px solid rgba(255,255,255,.12)}.herobg .tile .in{padding:14px 14px 12px;gap:4px}.herobg .tile h3{font-size:18px}.herobg .tile p{font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.herobg .hero .intro{font-size:clamp(17px,1.3vw,20px)}
+@media(min-width:1600px){.herobg>.w.hero{padding-right:clamp(48px,6vw,150px)}}
+@media(min-width:1600px){.herobg .hero>div{text-shadow:0 1px 2px light-dark(rgba(255,255,255,.7),rgba(0,0,0,.55)),0 0 18px light-dark(rgba(255,255,255,.6),rgba(0,0,0,.45))}.herobg .hero .intro{color:color-mix(in srgb,var(--ink) 82%,transparent)}}
 .herobg .hero h1{font-size:clamp(32px,4.4vw,60px);line-height:1.05}.herobg .hero h1 span{display:block}.hero .tagl{font:800 clamp(19px,1.8vw,23px)/1.3 "Red Hat Display","Red Hat Text",sans-serif;color:var(--ink);margin:20px 0 0}.hero .intro p{margin:0 0 12px}@media(max-width:700px){.hero .intro{font-size:16px}}.hero .intro p:last-child{margin:0}.hero .intro b{color:var(--ink)}
 @media(max-width:900px){.herobg{background-position:70% center;min-height:auto}.herobg .hero>div{background:color-mix(in srgb,var(--bg) 78%,transparent);border-radius:20px;padding:4px 0}}
 
@@ -375,6 +379,24 @@ button.chip{font:inherit;font-size:14px;background:transparent;cursor:pointer}bu
 .about .aboutf{margin-top:18px;font-size:14px;color:var(--mute)}
 @media(max-width:900px){.aboutg{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.aboutg{grid-template-columns:minmax(0,1fr)}.about{padding:20px}}
 .ico{flex:none;fill:none;stroke:currentColor;color:var(--am);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+
+/* capa: título em linha, texto à esquerda, bússola ao centro, blocos à direita */
+.herobg .hero h1 span{display:inline;color:inherit}
+@media(min-width:1280px){
+.herobg{background-size:100% 100%,100% 100%,cover!important;background-position:0 0,0 0,center 62%!important;background-image:linear-gradient(90deg,color-mix(in srgb,var(--bg) 88%,transparent) 0,color-mix(in srgb,var(--bg) 72%,transparent) 26%,transparent 40%,transparent 56%,color-mix(in srgb,var(--bg) 35%,transparent) 70%),linear-gradient(180deg,color-mix(in srgb,var(--bg) 75%,transparent) 0,transparent 26%),linear-gradient(0deg,var(--bg) 0,transparent 18%),url("img/capa.webp")!important;min-height:min(86vh,820px)}
+.herobg>.w.hero{max-width:none;margin:0;padding:28px clamp(32px,4vw,96px) 44px}
+.herobg .hero{grid-template-columns:minmax(0,.95fr) minmax(0,.85fr) minmax(0,1.3fr);grid-template-areas:"t t t" "x . b";align-items:center;column-gap:24px;row-gap:28px}
+.herobg .hero>div:first-child{grid-area:t;max-width:none}
+.herobg .hero h1{font-size:clamp(30px,3.5vw,58px);white-space:nowrap}
+.herobg .hero>.htext{grid-area:x;max-width:460px;align-self:center}
+.herobg .hero>.htiles{grid-area:b;align-self:center;text-shadow:none}
+.herobg .htiles .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.herobg .htiles .tile{min-height:104px}
+.herobg .htiles .tile .in{padding:10px 12px 9px;gap:3px}
+.herobg .htiles .tile p{display:none}
+.herobg .htiles .tile h3{font-size:16px}
+.herobg .htiles .tile .ft{font-size:12px;padding-top:6px;margin-top:2px}
+}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -421,18 +443,12 @@ button.chip{font:inherit;font-size:14px;background:transparent;cursor:pointer}bu
 </svg>
 </div>
       <h1>Radar Estratégico de <span>Supply Chain</span></h1>
-      <p class="tagl">O mercado se movimenta. O Radar acompanha.</p>
-      <div class="intro"><p>Em um cenário cada vez mais dinâmico e conectado, acompanhar as mudanças do mercado deixou de ser um diferencial e passou a ser essencial.</p><p>O Radar GHT reúne informações, tendências e acontecimentos que podem influenciar diretamente nosso negócio, conectando o cenário global aos desafios e oportunidades da nossa operação.</p><p>Da economia ao comércio exterior, dos fornecedores à logística, monitoramos movimentos importantes para ampliar nossa visão de mercado e contribuir com decisões mais conscientes e estratégicas.</p><p>Nosso objetivo é simples: <b>transformar informação em conhecimento e conhecimento em oportunidade.</b></p></div>
-      <ul class="pts">
-        <li style="--c:var(--am)" data-ico="b1">Câmbio, juros e inflação com dados do Banco Central</li>
-        <li style="--c:var(--ro)" data-ico="b2">Matérias-primas que pesam no custo dos nossos produtos</li>
-        <li style="--c:var(--la)" data-ico="b3">Comex, frete marítimo e transporte rodoviário</li>
-        <li style="--c:var(--co)" data-ico="b5">Clientes, fornecedores e tecnologia</li>
-        <li style="--c:var(--ght)" data-ico="b9">Clima, sazonalidade e notícias globais</li>
-      </ul>
-      <div class="cta"><a class="btn pri" href="#b1">Começar pelo Câmbio →</a><a class="btn" href="#pulso">Pulso do dia</a></div>
+          </div>
+    <div class="htiles"><p class="htl">Acesse os blocos</p><div class="tiles" id="tiles"></div></div>
+    <div class="htext">
+      <div class="intro"><p>O Radar GHT reúne informações, tendências e acontecimentos que podem influenciar diretamente nosso negócio, conectando o cenário global aos desafios e oportunidades da nossa operação.</p><p>Nosso objetivo é simples: <b>transformar informação em conhecimento e conhecimento em oportunidade.</b></p></div>
+      <div class="cta"><a class="btn pri" href="#b1">Começar pelo Câmbio →</a></div>
     </div>
-    
   </div></div>
   <div class="band alt pulse" id="pulso"><div class="w">
     <div class="sec-h"><h2>Pulso do dia</h2><span class="meta" id="pulso-ed"></span></div>
@@ -440,11 +456,6 @@ button.chip{font:inherit;font-size:14px;background:transparent;cursor:pointer}bu
     <p class="lede" id="lede"></p>
     <div class="grid" id="status" aria-label="Painel executivo"></div>
     <div class="legend"><span class="k" style="--c:var(--az)">Normal</span><span class="k" style="--c:var(--am)">Atenção</span><span class="k" style="--c:var(--vivo)">Alerta</span><span class="k" style="--c:var(--bg3)">Sem dado</span></div>
-  </div></div>
-  <div class="band"><div class="w">
-    <div class="sec-h"><h2>Acesse os blocos</h2><span class="meta">Clique em um bloco para abrir. Use as setas ← → do teclado para avançar na apresentação.</span></div>
-    <div class="tiles" id="tiles"></div>
-
   </div></div>
 </section>
 <section class="band view eqv" id="radar-squad" hidden><div class="w">
