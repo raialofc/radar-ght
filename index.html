@@ -383,7 +383,7 @@ button.chip{font:inherit;font-size:14px;background:transparent;cursor:pointer}bu
 /* capa: título em linha, texto à esquerda, bússola ao centro, blocos à direita */
 .herobg .hero h1 span{display:inline;color:inherit}
 @media(min-width:1280px){
-.herobg{background-size:100% 100%,100% 100%,cover!important;background-position:0 0,0 0,center 62%!important;background-image:linear-gradient(90deg,color-mix(in srgb,var(--bg) 88%,transparent) 0,color-mix(in srgb,var(--bg) 72%,transparent) 26%,transparent 40%,transparent 56%,color-mix(in srgb,var(--bg) 35%,transparent) 70%),linear-gradient(180deg,color-mix(in srgb,var(--bg) 75%,transparent) 0,transparent 26%),linear-gradient(0deg,var(--bg) 0,transparent 18%),url("img/capa.webp")!important;min-height:min(86vh,820px)}
+.herobg{background-size:100% 100%,100% 100%,100% 100%,cover!important;background-repeat:no-repeat!important;background-position:0 0,0 0,0 0,center 62%!important;background-image:linear-gradient(90deg,color-mix(in srgb,var(--bg) 88%,transparent) 0,color-mix(in srgb,var(--bg) 72%,transparent) 26%,transparent 40%,transparent 56%,color-mix(in srgb,var(--bg) 35%,transparent) 70%),linear-gradient(180deg,color-mix(in srgb,var(--bg) 75%,transparent) 0,transparent 26%),linear-gradient(0deg,var(--bg) 0,transparent 18%),url("img/capa.webp")!important;min-height:min(86vh,820px)}
 .herobg>.w.hero{max-width:none;margin:0;padding:28px clamp(32px,4vw,96px) 44px}
 .herobg .hero{grid-template-columns:minmax(0,.95fr) minmax(0,.85fr) minmax(0,1.3fr);grid-template-areas:"t t t" "x . b";align-items:center;column-gap:24px;row-gap:28px}
 .herobg .hero>div:first-child{grid-area:t;max-width:none}
@@ -412,6 +412,16 @@ button.chip{font:inherit;font-size:14px;background:transparent;cursor:pointer}bu
 .hpulse:hover{border-color:var(--am)}.hpulse .hpk{display:block;font:800 12px "Red Hat Display",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--am);margin-bottom:4px}
 .hpulse b{display:block;font:700 17px/1.35 "Red Hat Display","Red Hat Text",sans-serif}.hpulse .hpr{display:block;margin-top:8px;font-size:15px;line-height:1.5;color:color-mix(in srgb,var(--ink) 85%,transparent)}.hpulse .hpm{display:block;margin-top:10px;padding-top:8px;border-top:1px solid color-mix(in srgb,var(--ink) 15%,transparent);font-size:13px;color:var(--mute)}@media(max-width:700px){.hpulse .hpr{font-size:14px}}
 @media(min-width:1280px){.herobg>.w.hero{padding-top:44px!important}.herobg .hero{grid-template-areas:"t t b" "x x b"!important}.herobg .hero>.htext{max-width:800px!important}.herobg .hero .intro{font-size:18px}}
+
+.qn{display:flex;flex-direction:column;gap:6px;padding:12px 14px;border-radius:12px;text-decoration:none;color:var(--ink);background:color-mix(in srgb,var(--bg) 28%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);transition:background .2s,border-color .2s;min-height:0}
+.qn:hover,.qn:focus-visible{background:color-mix(in srgb,var(--bg) 55%,transparent);border-color:var(--am)}
+.qn .qk{display:flex;align-items:center;gap:6px;font:800 11.5px "Red Hat Display",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:light-dark(#7a6200,var(--am))}.qn .qk .ico{width:14px;height:14px}
+.qn b{font:700 14.5px/1.35 "Red Hat Text",sans-serif;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.qn .qd{font-size:12px;color:var(--mute);margin-top:auto}
+.herobg .htiles .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:700px){.herobg .htiles .tiles{grid-template-columns:minmax(0,1fr)!important}.qn b{font-size:14px}}
+.hpulse{background:none!important;border:0!important;padding:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;margin-top:22px!important;text-shadow:0 1px 2px light-dark(rgba(255,255,255,.7),rgba(0,0,0,.6)),0 0 14px light-dark(rgba(255,255,255,.5),rgba(0,0,0,.4))!important}
+.hpulse .hpm{border-top:0!important;padding-top:0!important}.hpulse .hpk{color:light-dark(#7a6200,var(--am))}.qn .qk .ico{color:currentColor}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -459,7 +469,7 @@ button.chip{font:inherit;font-size:14px;background:transparent;cursor:pointer}bu
 </div>
       <h1>Radar Estratégico de <span>Supply Chain</span></h1>
           </div>
-    <div class="htiles"><p class="htl">Acesso rápido aos blocos</p><div class="tiles" id="tiles"></div></div>
+    <div class="htiles"><p class="htl">Quick news</p><div class="tiles" id="tiles"></div></div>
     <div class="htext">
       <div class="intro"><p>O Radar GHT reúne informações, tendências e acontecimentos que podem influenciar diretamente nosso negócio, conectando o cenário global aos desafios e oportunidades da nossa operação.</p><p>Nosso objetivo é simples: <b>transformar informação em conhecimento e conhecimento em oportunidade.</b></p></div>
       <a class="hpulse" href="#pulso" id="hpulse"><span class="hpk">Pulso do dia</span><b id="hp-t"></b><span class="hpr" id="hp-r"></span><span class="hpm" id="hp-m"></span></a>
@@ -765,7 +775,7 @@ function render(){
   $('#metodo').insertAdjacentHTML('beforebegin',html);
   B.forEach(b=>document.getElementById(b.id).dataset.blk='1');
   const lastDate=b=>{const ds=[...b.noticias,...(b.empresas||[]).flatMap(e=>e.noticias||[])].map(n=>n.data).filter(d=>/^\d\d\/\d\d\/\d{4}$/.test(d||'')).sort((x,y)=>x.split('/').reverse().join('').localeCompare(y.split('/').reverse().join('')));return ds.length?ds[ds.length-1].slice(0,5):''};
-  $('#tiles').innerHTML=B.map(b=>{const nn=b.noticias.length+(b.empresas||[]).reduce((a,e)=>a+(e.noticias||[]).length,0),ld=lastDate(b);return `<a class="tile" href="#${esc(b.id)}" style="--img:url('${img(b.fundo)}');--c:var(${BC[b.id]||'--az'})"><div class="in"><span class="n">${ico(b.id)}</span><h3>${esc(b.titulo)}</h3><p>${esc(b.objetivo)}</p><div class="ft"><span><b>${nn}</b> ${nn===1?'notícia':'notícias'}</span><span>${ld?'mais recente '+esc(ld):''}</span></div></div></a>`}).join('')+`<a class="tile" href="#metodo" style="--img:url('img/como-ler-guia.jpg');--c:var(--am)"><div class="in"><span class="n" style="--c:var(--mute)">${ico('metodo')}Guia</span><h3>Como ler este radar</h3><p>Regras dos status, fontes e como a atualização funciona.</p><div class="ft"><span>Metodologia</span><span>→</span></div></div></a>`;
+  $('#tiles').innerHTML=B.map(b=>{const all=(b.noticias||[]).concat(...(b.empresas||[]).map(e=>e.noticias||[])),k=x=>(x.data||'').split('/').reverse().join(''),n=all.slice().sort((a,c)=>k(c).localeCompare(k(a)))[0];return `<a class="qn" href="#${esc(b.id)}" style="--c:var(${BC[b.id]||'--az'})"><span class="qk">${ico(b.id)}${esc(TABN[b.id]||b.titulo)}</span><b>${n?esc(n.titulo):'Sem notícias nesta edição'}</b><span class="qd">${n?esc((n.fonte||'').split(' (')[0])+' · '+esc((n.data||'').slice(0,5)):''}</span></a>`}).join('');
   const mt=$('#metodo');mt.className+=bgCls('img/como-ler-guia.jpg');mt.style.setProperty('--img',"url('img/como-ler-guia.jpg')");
   document.querySelectorAll('.tema').forEach(c=>c.addEventListener('click',()=>{const s=c.closest('section'),bt=[...s.querySelectorAll('.abas button')].find(x=>x.dataset.aba===c.dataset.tema);if(bt){bt.click();s.querySelector('.abas').scrollIntoView({behavior:'smooth',block:'start'})}}));
   document.querySelectorAll('.abas').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const sec=g.closest('section');sec.querySelectorAll('.card').forEach(c=>{c.hidden=!!b.dataset.aba&&c.dataset.aba!==b.dataset.aba});sec.querySelectorAll('.tsec').forEach(t=>{t.hidden=!!b.dataset.aba&&t.dataset.aba!==b.dataset.aba})}));
