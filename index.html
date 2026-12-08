@@ -407,6 +407,11 @@ button.chip{font:inherit;font-size:14px;background:transparent;cursor:pointer}bu
 .herobg .hero>.htiles{align-self:start}
 .herobg .hero .intro p{margin-bottom:10px}
 }
+
+.hpulse{display:block;margin-top:18px;padding:14px 18px;border-radius:14px;text-decoration:none;color:var(--ink);background:color-mix(in srgb,var(--bg) 62%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid color-mix(in srgb,var(--am) 45%,transparent);text-shadow:none;max-width:min(760px,40vw)}@media(max-width:1279px){.hpulse{max-width:none}}
+.hpulse:hover{border-color:var(--am)}.hpulse .hpk{display:block;font:800 12px "Red Hat Display",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--am);margin-bottom:4px}
+.hpulse b{display:block;font:700 17px/1.35 "Red Hat Display","Red Hat Text",sans-serif}.hpulse .hpr{display:block;margin-top:8px;font-size:15px;line-height:1.5;color:color-mix(in srgb,var(--ink) 85%,transparent)}.hpulse .hpm{display:block;margin-top:10px;padding-top:8px;border-top:1px solid color-mix(in srgb,var(--ink) 15%,transparent);font-size:13px;color:var(--mute)}@media(max-width:700px){.hpulse .hpr{font-size:14px}}
+@media(min-width:1280px){.herobg>.w.hero{padding-top:44px!important}.herobg .hero{grid-template-areas:"t t b" "x x b"!important}.herobg .hero>.htext{max-width:800px!important}.herobg .hero .intro{font-size:18px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -457,7 +462,7 @@ button.chip{font:inherit;font-size:14px;background:transparent;cursor:pointer}bu
     <div class="htiles"><p class="htl">Acesso rápido aos blocos</p><div class="tiles" id="tiles"></div></div>
     <div class="htext">
       <div class="intro"><p>O Radar GHT reúne informações, tendências e acontecimentos que podem influenciar diretamente nosso negócio, conectando o cenário global aos desafios e oportunidades da nossa operação.</p><p>Nosso objetivo é simples: <b>transformar informação em conhecimento e conhecimento em oportunidade.</b></p></div>
-      <div class="cta"><a class="btn pri" href="#b1">Começar pelo Câmbio →</a></div>
+      <a class="hpulse" href="#pulso" id="hpulse"><span class="hpk">Pulso do dia</span><b id="hp-t"></b><span class="hpr" id="hp-r"></span><span class="hpm" id="hp-m"></span></a>
     </div>
   </div></div>
   <div class="band alt pulse" id="pulso"><div class="w">
@@ -735,7 +740,7 @@ function fxFab(){
 function render(){
   $('#ed').textContent=D.edicao;$('#pulso-ed').textContent=D.edicao;
   const u=new Date(D.atualizado);$('#upd').textContent='Atualizado em '+u.toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short',timeZone:'America/Sao_Paulo'});
-  $('#headline').textContent=D.manchete;$('#lede').textContent=D.resumo;
+  $('#headline').textContent=D.manchete;{const hs=(D.status||[]).filter(x=>['atencao','alerta'].includes(x.nivel)).map(x=>x.cat.replace(/ \(.*\)/,''));if($('#hp-t'))$('#hp-t').textContent=D.manchete;if($('#hp-r'))$('#hp-r').textContent=D.resumo;if($('#hp-m'))$('#hp-m').textContent=(hs.length?'Em atenção: '+hs.join(', ')+' · ':'')+'ver painel completo ↓';}$('#lede').textContent=D.resumo;
   $('#status').innerHTML=D.status.map((s,i)=>`<div class="cell ${esc(s.nivel)}" style="animation-delay:${i*40}ms" title="${esc(s.regra)}"><span class="c">${esc(s.cat)}</span><span class="v">${esc(s.valor)}</span>${s.rotulo!==s.valor?`<span class="t">${esc(s.rotulo)}</span>`:''}<span class="n">${esc(s.nota)}</span><span class="s">${esc(s.data)} · ${esc(s.fonte)}</span></div>`).join('');
   const tk=D.blocos.flatMap(b=>b.noticias.map(n=>`<a href="#${esc(b.id)}"><i>${esc(({b1:'CÂMBIO',b2:'COMMODITIES',b3:'COMEX',b4:'TRANSPORTE',b5:'CLIENTES',b7:'FORNECEDORES',b8:'TECNOLOGIA',b9:'CLIMA',b10:'MUNDO'}[b.id]||'RADAR'))}</i>${esc(n.titulo)}</a>`)).join('');$('#tick').innerHTML=tk+'<span aria-hidden="true" style="display:contents">'+tk+'</span>';
   $('#rules tbody').innerHTML=D.status.map(s=>`<tr><td>${esc(s.cat)}</td><td>${esc(s.regra)}</td></tr>`).join('');
