@@ -499,13 +499,6 @@ button.chip{font:inherit;font-size:14px;background:transparent;cursor:pointer}bu
       <div class="intro"><p>O Radar GHT reúne informações, tendências e acontecimentos que podem influenciar diretamente nosso negócio, conectando o cenário global aos desafios e oportunidades da nossa operação.</p><p>Nosso objetivo é simples: <b>transformar informação em conhecimento e conhecimento em oportunidade.</b></p></div>
     </div>
   </div></div>
-  <div class="band alt pulse" id="pulso"><div class="w">
-    <div class="sec-h"><h2>Pulso do dia</h2><span class="meta" id="pulso-ed"></span></div>
-    <p class="hl2" id="headline"></p>
-    <p class="lede" id="lede"></p>
-    <div class="grid" id="status" aria-label="Painel executivo"></div>
-    <div class="legend"><span class="k" style="--c:var(--az)">Normal</span><span class="k" style="--c:var(--am)">Atenção</span><span class="k" style="--c:var(--vivo)">Alerta</span><span class="k" style="--c:var(--bg3)">Sem dado</span></div>
-  </div></div>
 </section>
 <section class="band view eqv" id="radar-squad" hidden><div class="w">
   <div class="bh"><span class="num" style="--c:var(--am)" data-ico="squad"></span><h2 id="eq-t">Quem somos</h2></div><p class="obj">Idealizado e mantido por colaboradores de Logística e Compras do GHT.</p>
@@ -772,10 +765,10 @@ function fxFab(){
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pp.hidden){set(false);b.focus()}});
 }
 function render(){
-  $('#ed').textContent=D.edicao;$('#pulso-ed').textContent=D.edicao;
+  $('#ed').textContent=D.edicao;($('#pulso-ed')||{}).textContent=D.edicao;
   const u=new Date(D.atualizado);$('#upd').textContent='Atualizado em '+u.toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short',timeZone:'America/Sao_Paulo'});
-  $('#headline').textContent=D.manchete;{const hs=(D.status||[]).filter(x=>['atencao','alerta'].includes(x.nivel)).map(x=>x.cat.replace(/ \(.*\)/,''));if($('#hp-t'))$('#hp-t').textContent=D.manchete;if($('#hp-r'))$('#hp-r').textContent=D.resumo;if($('#hp-m'))$('#hp-m').textContent=(hs.length?'Em atenção: '+hs.join(', ')+' · ':'')+'ver painel completo ↓';}$('#lede').textContent=D.resumo;
-  $('#status').innerHTML=D.status.map((s,i)=>`<div class="cell ${esc(s.nivel)}" style="animation-delay:${i*40}ms" title="${esc(s.regra)}"><span class="c">${esc(s.cat)}</span><span class="v">${esc(s.valor)}</span>${s.rotulo!==s.valor?`<span class="t">${esc(s.rotulo)}</span>`:''}<span class="n">${esc(s.nota)}</span><span class="s">${esc(s.data)} · ${esc(s.fonte)}</span></div>`).join('');
+  ($('#headline')||{}).textContent=D.manchete;{const hs=(D.status||[]).filter(x=>['atencao','alerta'].includes(x.nivel)).map(x=>x.cat.replace(/ \(.*\)/,''));if($('#hp-t'))$('#hp-t').textContent=D.manchete;if($('#hp-r'))$('#hp-r').textContent=D.resumo;if($('#hp-m'))$('#hp-m').textContent=(hs.length?'Em atenção: '+hs.join(', ')+' · ':'')+'ver painel completo ↓';}($('#lede')||{}).textContent=D.resumo;
+  ($('#status')||{}).innerHTML=D.status.map((s,i)=>`<div class="cell ${esc(s.nivel)}" style="animation-delay:${i*40}ms" title="${esc(s.regra)}"><span class="c">${esc(s.cat)}</span><span class="v">${esc(s.valor)}</span>${s.rotulo!==s.valor?`<span class="t">${esc(s.rotulo)}</span>`:''}<span class="n">${esc(s.nota)}</span><span class="s">${esc(s.data)} · ${esc(s.fonte)}</span></div>`).join('');
   const tk=D.blocos.flatMap(b=>b.noticias.map(n=>`<a href="#${esc(b.id)}"><i>${esc(({b1:'CÂMBIO',b2:'COMMODITIES',b3:'COMEX',b4:'TRANSPORTE',b5:'CLIENTES',b7:'FORNECEDORES',b8:'TECNOLOGIA',b9:'CLIMA',b10:'MUNDO'}[b.id]||'RADAR'))}</i>${esc(n.titulo)}</a>`)).join('');$('#tick').innerHTML=tk+'<span aria-hidden="true" style="display:contents">'+tk+'</span>';
   $('#rules tbody').innerHTML=D.status.map(s=>`<tr><td>${esc(s.cat)}</td><td>${esc(s.regra)}</td></tr>`).join('');
   {const tr=$('#tick');requestAnimationFrame(()=>{const w=tr.scrollWidth/2;tr.style.animationDuration=Math.max(60,w/45).toFixed(0)+'s'});
@@ -851,7 +844,7 @@ function draw(){
     tip.style.display='block';tip.textContent=pts[i][0]+' · R$ '+br(pts[i][1]);const tw=tip.offsetWidth;tip.style.left=Math.min(Math.max(0,px-tw/2),W-tw)+'px';tip.style.top=Math.max(0,py-38)+'px'};
   s.onpointerleave=()=>{tip.style.display='none';hl.setAttribute('visibility','hidden');hc.setAttribute('visibility','hidden')};
 }
-fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{D=j;render()}).catch(()=>{$('#status').innerHTML='<div class="err">Não foi possível carregar os dados do radar. Recarregue a página em alguns minutos.</div>'});
+fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{D=j;render()}).catch(()=>{($('#status')||{}).innerHTML='<div class="err">Não foi possível carregar os dados do radar. Recarregue a página em alguns minutos.</div>'});
 }
 </script>
 </body>
