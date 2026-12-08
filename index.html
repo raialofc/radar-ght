@@ -397,6 +397,16 @@ button.chip{font:inherit;font-size:14px;background:transparent;cursor:pointer}bu
 .herobg .htiles .tile h3{font-size:16px}
 .herobg .htiles .tile .ft{font-size:12px;padding-top:6px;margin-top:2px}
 }
+
+.htl{color:var(--ink)!important;font-size:14px!important}
+@media(min-width:1280px){
+.herobg{min-height:auto!important;align-items:flex-start}
+.herobg>.w.hero{padding:22px clamp(16px,2vw,40px) 40px clamp(32px,4vw,96px)}
+.herobg .hero{grid-template-columns:minmax(0,1.05fr) minmax(0,.5fr) minmax(0,.95fr);grid-template-rows:auto 1fr;grid-template-areas:"t t b" "x . b";align-items:start;row-gap:18px}.herobg{padding:0!important}.herobg .hero h1{font-size:clamp(28px,3.1vw,56px)!important;margin:0}.herobg .hero>.htext{max-width:560px!important}.herobg .hero .intro{font-size:17px}
+.herobg .hero>.htext{max-width:640px;align-self:start}
+.herobg .hero>.htiles{align-self:start}
+.herobg .hero .intro p{margin-bottom:10px}
+}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -444,7 +454,7 @@ button.chip{font:inherit;font-size:14px;background:transparent;cursor:pointer}bu
 </div>
       <h1>Radar Estratégico de <span>Supply Chain</span></h1>
           </div>
-    <div class="htiles"><p class="htl">Acesse os blocos</p><div class="tiles" id="tiles"></div></div>
+    <div class="htiles"><p class="htl">Acesso rápido aos blocos</p><div class="tiles" id="tiles"></div></div>
     <div class="htext">
       <div class="intro"><p>O Radar GHT reúne informações, tendências e acontecimentos que podem influenciar diretamente nosso negócio, conectando o cenário global aos desafios e oportunidades da nossa operação.</p><p>Nosso objetivo é simples: <b>transformar informação em conhecimento e conhecimento em oportunidade.</b></p></div>
       <div class="cta"><a class="btn pri" href="#b1">Começar pelo Câmbio →</a></div>
