@@ -1,0 +1,20 @@
+[
+ {"ncm":"73181500","item":"Parafuso"},
+ {"ncm":"84314200","item":"FPS laminados"},
+ {"ncm":"84314100","item":"FPS forjados/fundidos"},
+ {"ncm":"84212300","item":"Filtro óleo"},
+ {"ncm":"84212990","item":"Filtro combustível"},
+ {"ncm":"84213100","item":"Filtro ar"},
+ {"ncm":"84219999","item":"Ar generalista"},
+ {"ncm":"40169300","item":"Vedações generalistas (junta, anel, retentor etc.)"},
+ {"ncm":"73182900","item":"Itens de motor generalistas"},
+ {"ncm":"84099912","item":"Bloco motor"},
+ {"ncm":"84099914","item":"Válvula"},
+ {"ncm":"84099929","item":"Pistão"},
+ {"ncm":"84099959","item":"Cabeçote"},
+ {"ncm":"84133090","item":"Bombas"},
+ {"ncm":"84831019","item":"Virabrequim"},
+ {"ncm":"84833029","item":"Bronzina"},
+ {"ncm":"84314922","item":"Corrente, sapata, esteira"},
+ {"ncm":"84314929","item":"Rolete, roda-guia, usinados em geral"}
+]

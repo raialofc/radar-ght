@@ -448,6 +448,12 @@ button.chip{font:inherit;font-size:14px;background:transparent;cursor:pointer}bu
 .herobg .hero>div,.herobg .hero>.htiles,.herobg .hero>.htext{background:none!important}
 .herobg .hero h1,.herobg .hero .intro{text-shadow:0 2px 10px rgba(0,0,0,.55)!important}
 @media(max-width:1279px){.herobg .hero>.htext{order:1}.herobg .hero>.htiles{order:2}}
+.ncmp .lede{margin:-4px 0 12px;color:var(--mute);font-size:14px}
+.ncm td{vertical-align:middle}.ncm .nn b{display:block;font-variant-numeric:tabular-nums;letter-spacing:.02em}.ncm .nn span{font-size:13px;color:var(--mute)}
+.ncm .nb{white-space:nowrap;font-variant-numeric:tabular-nums}.ncm .np{font-size:13px;line-height:1.35}.ncm .np small{color:var(--mute)}
+.nv{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}.nv.up{color:var(--vivo)}.nv.dn{color:var(--az)}.nv.est{color:var(--mute)}
+.nsp{display:block;overflow:visible}.nsp path{fill:none;stroke:var(--az);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}.nsp circle{fill:var(--am);stroke:var(--bg2);stroke-width:1}
+@media(max-width:600px){.ncm .nn b{display:inline;margin-inline-end:6px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -589,6 +595,18 @@ function empGroups(L,ord){
 function emp(e){
   const nw=(e.noticias||[]).map(n=>`<div><a href="${url(n.url)}" target="_blank" rel="noopener">${esc(n.titulo)}</a><div class="meta">${esc(n.data)} · ${esc(n.fonte)}</div><p>${esc(n.resumo)}</p></div>`).join('');
   return `<article class="emp" id="emp-${esc((e.nome||'').toLowerCase().replace(/[^a-z0-9]+/g,'-'))}"><span class="tp">${esc(e.tipo)}</span><h3>${esc(e.nome)}</h3><p>${esc(e.perfil)}${e.url_perfil?` <a href="${url(e.url_perfil)}" target="_blank" rel="noopener">Fonte</a>`:''}</p>${nw?`<div class="nw">${nw}</div>`:''}${e.vazio?`<div class="vz">${esc(e.vazio)}</div>`:''}</article>`;
+}
+function ncmPanel(N){if(!N||!N.itens||!N.itens.length)return '';
+  const pk=x=>x[2]?x[1]/x[2]:null,fm=v=>v>=1e6?'US$ '+br(v/1e6,1)+' mi':'US$ '+br(v/1e3,0)+' mil',tn=v=>br(v/1e3,v<1e4?1:0)+' t';
+  const vr=(a,b)=>{if(a==null||!b)return '<span class="nv">—</span>';const p=(a/b-1)*100,c=Math.abs(p)<2?'est':(p>0?'up':'dn');return `<span class="nv ${c}">${c==='est'?'◆':p>0?'▲':'▼'} ${br(Math.abs(p),1)}%</span>`};
+  const sp=s=>{const v=s.map(pk).filter(x=>x!=null);if(v.length<2)return '';const mx=Math.max(...v),mn=Math.min(...v),w=96,h=26,st=w/(s.length-1);let d='';s.forEach((x,i)=>{const p=pk(x);if(p==null)return;d+=(d?'L':'M')+(i*st).toFixed(1)+','+(h-2-((p-mn)/((mx-mn)||1))*(h-4)).toFixed(1)});const l=s.length-1,pl=pk(s[l]);return `<svg class="nsp" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="Preço médio em US$/kg nos últimos ${s.length} meses"><path d="${d}"/>${pl!=null?`<circle cx="${(l*st).toFixed(1)}" cy="${(h-2-((pl-mn)/((mx-mn)||1))*(h-4)).toFixed(1)}" r="2.6"/>`:''}</svg>`};
+  const rows=N.itens.map(i=>{const s=i.serie,u=s[s.length-1],a=s[s.length-2],y=s[0],pu=pk(u);
+    return `<tr><td class="nn" data-l="NCM"><b>${esc(i.ncm)}</b><span title="${esc(i.desc)}">${esc(i.item)}</span></td><td class="nb" data-l="FOB no mês">${u[1]?fm(u[1]):'—'}</td><td class="nb" data-l="Peso">${u[2]?tn(u[2]):'—'}</td><td class="nb" data-l="US$/kg"><b>${pu!=null?br(pu,2):'—'}</b></td><td data-l="vs mês ant.">${vr(pu,pk(a))}</td><td data-l="vs 12 meses">${vr(pu,pk(y))}</td><td data-l="13 meses">${sp(s)}</td><td class="np" data-l="Origens">${(i.paises||[]).map(p=>`${esc(p[0])} <small>${br(p[2],0)}%</small>`).join('<br>')||'—'}</td></tr>`}).join('');
+  const s0=N.itens[0].serie;
+  return `<div class="panel ncmp" id="ncm"><h3>Importações do Brasil nas NCMs da GHT · ${esc(N.ref)}</h3>
+   <p class="lede">Mercado brasileiro inteiro (não só a GHT), para usar como referência de preço na negociação com fornecedores. Preço médio = valor FOB ÷ peso.</p>
+   <div class="tblw"><table class="stack ncm"><thead><tr><th>NCM · item</th><th>Importado no mês (FOB)</th><th>Peso</th><th>US$/kg</th><th>vs mês anterior</th><th>vs ${esc(s0[0][0])}</th><th>US$/kg em 13 meses</th><th>Principais origens</th></tr></thead><tbody>${rows}</tbody></table></div>
+   <div class="src">Fonte: <a href="${url(N.url)}" target="_blank" rel="noopener">${esc(N.fonte)}</a>, importação, dados de ${esc(s0[0][0])} a ${esc(N.ref)} (publicados em ${esc((N.publicado||'').split('-').reverse().join('/'))}). Atualização automática quando o Comex Stat publica um mês novo. ▲ preço médio subiu, ▼ caiu, ◆ variação menor que 2%. Em NCMs genéricas (como 73182900, 84212990 e 84314929) o preço médio mistura produtos diferentes: use mais a tendência que o valor.</div></div>`;
 }
 function matriz(m){if(!m||!m.length)return '';
   const ic={'Muito alto':'mto','Alto':'alto','Médio':'medio'},tl={alta:'▲ Alta',queda:'▼ Queda',misto:'◆ Misto',semdado:'— Sem dado'};
@@ -783,7 +801,7 @@ function render(){
   const pager=i=>{const p=B[i-1],n=B[i+1];return `<div class="pager">${p?`<a class="btn" href="#${esc(p.id)}"><small>← Anterior</small>${esc(p.titulo)}</a>`:`<a class="btn" href="#inicio"><small>←</small>Início</a>`}${n?`<a class="btn pri nx" href="#${esc(n.id)}"><small style="color:#2a2400">Próximo →</small>${esc(n.titulo)}</a>`:`<a class="btn pri nx" href="#metodo"><small style="color:#2a2400">→</small>Como ler o radar</a>`}</div>`};
   const html=B.map((b,i)=>`<section class="band view${bgCls(b.fundo)}" id="${esc(b.id)}"${bgAttr(b.fundo)} hidden><div class="w">
    <div class="bh"><span class="num" style="--c:var(${BC[b.id]||'--az'})">${ico(b.id)}</span><h2>${esc(b.titulo)}</h2></div><p class="obj">${esc(b.objetivo)}</p>
-   ${b.id==='b1'?fxPanel():''}${temasHTML(b)}${['b2','b3'].includes(b.id)?'':prices(b.precos)}${matriz(b.materias)}
+   ${b.id==='b1'?fxPanel():''}${temasHTML(b)}${b.id==='b3'?ncmPanel(D.ncm):''}${['b2','b3'].includes(b.id)?'':prices(b.precos)}${matriz(b.materias)}
    ${b.id==='b5'?cliPanel(b,on):''}${sazHTML(b)}
    ${b.abas?`<div class="abas" role="group" aria-label="Filtrar ${esc(b.titulo)}"><button data-aba="" aria-pressed="true">Todas</button>${b.abas.map(a=>`<button data-aba="${esc(a)}" aria-pressed="false">${esc(a)}</button>`).join('')}</div>`:''}
    ${b.empresas?empGroups(b.empresas,b.grupos):''}

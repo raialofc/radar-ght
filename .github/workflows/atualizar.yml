@@ -18,6 +18,9 @@ jobs:
           python-version: "3.12"
       - name: Coletar dados do Banco Central
         run: python scripts/coletar_indicadores.py data.json
+      - name: Coletar importações das NCMs da GHT (Comex Stat, mensal)
+        continue-on-error: true   # se o Comex Stat falhar, o câmbio é salvo mesmo assim
+        run: python scripts/coletar_ncm.py data.json
       - name: Salvar alterações
         run: |
           git config user.name "radar-bot"
