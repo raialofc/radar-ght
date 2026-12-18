@@ -472,6 +472,31 @@ button.chip{font:inherit;font-size:14px;background:transparent;cursor:pointer}bu
 .fixtag{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;width:max-content;font-size:12px;font-weight:800;letter-spacing:.02em;color:#1A1A1A;background:#F2C200;border-radius:12px;padding:3px 10px;margin:0 0 6px}.fixtag svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.card.fix{border-color:#C99F00;box-shadow:0 0 0 1px rgba(242,194,0,.5)}
 .cport rect{fill:#0B3D5C;stroke:#fff;stroke-width:1.5}.cport.on rect{fill:#F2C200;stroke:#1A1A1A}.cto{stroke:#0B3D5C;stroke-width:1.6;stroke-dasharray:4 4;opacity:0;pointer-events:none}.cpin.on .cto{opacity:.9}.cpo{font-size:12.5px;color:var(--mute);margin:6px 0 2px;line-height:1.4}.cpo b{color:inherit;font-weight:700}.cleg .lpo{display:inline-block;width:9px;height:9px;background:#0B3D5C;transform:rotate(45deg);margin-right:6px;border-radius:2px}.cports{margin-top:14px}.cports h4{margin:0 0 8px;font-size:15px}[data-theme=dark] .cport rect{fill:#5DA9D6;stroke:#111}
 .cfil{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:4px 0 14px}.cfq{flex:1 1 280px;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:22px;background:var(--bg)}.cfq svg{width:18px;height:18px;fill:none;stroke:var(--mute);stroke-width:2;stroke-linecap:round;flex:none}.cfq input{flex:1;min-width:0;border:0;background:transparent;font:500 15px "Red Hat Text",sans-serif;color:var(--ink);outline:none}.cfq:focus-within{border-color:#C99F00;box-shadow:0 0 0 3px rgba(242,194,0,.25)}.cfil select{min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:22px;background:var(--bg);color:var(--ink);font:600 14px "Red Hat Text",sans-serif;max-width:100%}.cclr{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font:600 14px "Red Hat Text",sans-serif;cursor:pointer}.cfn{font-size:14px;color:var(--mute);font-weight:600}.cmap .cpin.off,.cmap .cport.off{opacity:.1;pointer-events:none}.cmap.filt .cpin:not(.off) .chead{stroke:#1A1A1A;stroke-width:2}.clist .cf span.hit{background:#F2C200;color:#1A1A1A;border-color:#C99F00;font-weight:700}
+.cmsvg{position:relative}
+.cmap .cpin.on .chead{fill:#F2C200;stroke:#1A1A1A;stroke-width:2.5}.cmap .cpin.rt .chead{fill:#F2C200;stroke:#0B3D5C;stroke-width:2.5}
+.ctip{position:absolute;z-index:5;width:min(300px,calc(100% - 8px));padding:12px 14px;border-radius:14px;background:var(--bg);color:var(--ink);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.18);font-size:14px;line-height:1.35}
+.ctip b{font-size:15px}.ctip .cpo{color:var(--mute);font-size:12.5px;margin:4px 0 8px}.ctip .cf{display:flex;flex-wrap:wrap;gap:6px}
+.ctip .cf button{font:600 12.5px "Red Hat Text",sans-serif;padding:5px 9px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);cursor:pointer}
+.ctip .cf button:hover,.ctip .cf button.ok{background:#F2C200;color:#1A1A1A;border-color:#C99F00}
+.ctip .ctiph{margin-top:8px;font-size:12px;color:var(--mute)}.ctip .ctx{position:absolute;top:6px;right:8px;border:0;background:none;font-size:20px;line-height:1;color:var(--mute);cursor:pointer;min-width:32px;min-height:32px}
+.ctip:not(.stick){pointer-events:none}
+.croute{pointer-events:none}.croute polyline{fill:none;stroke:#0B3D5C;stroke-width:3;stroke-dasharray:8 5;stroke-linejoin:round;stroke-linecap:round}
+.croute .cnn circle{fill:#0B3D5C;stroke:#fff;stroke-width:2}.croute .cnn text{fill:#fff;font:800 11px "Red Hat Text",sans-serif;text-anchor:middle}
+.croute .cdst{fill:#F2C200;stroke:#1A1A1A;stroke-width:2}
+.calc{margin-top:18px;padding:18px;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--bg2) 70%,transparent)}
+.calc h4{margin:0 0 4px;font-size:17px}.calc .csub{margin:0 0 12px;color:var(--mute);font-size:14px}
+.cstops{display:grid;gap:8px}.cstop{display:flex;align-items:center;gap:8px}.cstop .cnum{flex:none;width:28px;height:28px;border-radius:50%;background:#0B3D5C;color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center}
+.cstop select,.cdest{flex:1;min-width:0;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:500 14px "Red Hat Text",sans-serif}
+.cstop .crm{flex:none;min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer}
+.cact{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:12px 0}
+.cadd{min-height:44px;padding:0 16px;border-radius:22px;border:1px dashed var(--ink);background:transparent;color:var(--ink);font:700 14px "Red Hat Text",sans-serif;cursor:pointer}
+.cdl2{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;flex:1 1 300px}.cchk{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;min-height:44px}.cchk input{width:18px;height:18px;accent-color:#C99F00}
+.ckpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:4px 0 12px}.ckpi>div{padding:12px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.ckpi span{display:block;font-size:12.5px;color:var(--mute);font-weight:600}.ckpi b{display:block;font-size:20px;margin:2px 0}.ckpi small{color:var(--mute);font-size:12.5px}
+@media(max-width:700px){.ckpi{grid-template-columns:1fr}}
+.cobs{font-size:14px;margin:10px 0 0}.cemp{color:var(--mute);font-size:14px;margin:4px 0}
+.cfil select{min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:22px;background:var(--bg);color:var(--ink);font:600 14px "Red Hat Text",sans-serif;max-width:100%}
+.cmsvg svg{display:block;width:100%;max-width:980px;margin:0 auto;max-height:78vh}.czoom{position:absolute;right:10px;top:10px;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 13px "Red Hat Text",sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.12)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -628,39 +653,95 @@ function ncmPanel(N){if(!N||!N.itens||!N.itens.length)return '';
 }
 function chinaPanel(m){
   if(!m||!m.locais)return '';
-  const L=m.locais,mx=Math.max(...L.map(l=>l.fornecedores.length));
-  const r=n=>11+11*Math.sqrt(n/mx);
-  const PT=m.portos||[],pp=k=>PT.find(p=>p.nome===k),nf=v=>Number(v).toLocaleString('pt-BR'),kmL=l=>l.km_porto<=10?'na própria cidade':'~'+nf(l.km_porto)+' km em linha reta';
+  const L=m.locais,PT=m.portos||[];
+  const allF=[...new Set(L.flatMap(l=>l.fornecedores))].sort((x,y)=>x.localeCompare(y,'pt',{numeric:true}));
+  const opt=a=>a.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');
+  const pins=L.map((l,i)=>{const prov=l.tipo==='provincia';
+   return `<g class="cpin${prov?' prov':''}" data-i="${i}" tabindex="0" role="button" aria-label="${esc(l.cidade)}: ${esc(l.fornecedores.join(', '))}">
+    ${prov?`<circle class="cblob" cx="${l.x}" cy="${l.y}" r="30"/>`:''}<line x1="${l.x}" y1="${l.y}" x2="${l.hx}" y2="${l.hy}"/><circle class="cbase" cx="${l.x}" cy="${l.y}" r="4"/>
+    <circle class="chead" cx="${l.hx}" cy="${l.hy}" r="10"/><text class="cl" x="${l.hx}" y="${(l.hy+25).toFixed(1)}">${esc(l.cidade)}</text></g>`}).join('');
   const ports=PT.map(p=>`<g class="cport" data-p="${esc(p.nome)}"><rect x="${p.x-5}" y="${p.y-5}" width="10" height="10" rx="2" transform="rotate(45 ${p.x} ${p.y})"/><title>Porto ${esc(p.nome)}</title></g>`).join('');
-  const pins=L.map((l,i)=>{const n=l.fornecedores.length,R=r(n),prov=l.tipo==='provincia';const po=pp(l.porto);
-   return `<g class="cpin${prov?' prov':''}" data-i="${i}" tabindex="0" role="button" aria-label="${esc(l.cidade)}: ${n} ${n>1?'fornecedores':'fornecedor'}">
-    ${prov?`<circle class="cblob" cx="${l.x}" cy="${l.y}" r="30"/>`:''}${po&&l.km_porto>10?`<line class="cto" x1="${l.x}" y1="${l.y}" x2="${po.x}" y2="${po.y}"/>`:''}<line x1="${l.x}" y1="${l.y}" x2="${l.hx}" y2="${l.hy}"/><circle class="cbase" cx="${l.x}" cy="${l.y}" r="4"/>
-    <circle class="chead" cx="${l.hx}" cy="${l.hy}" r="${R.toFixed(1)}"/><text class="cn" x="${l.hx}" y="${l.hy}" dy=".35em">${n}</text>
-    <text class="cl" x="${l.hx}" y="${(l.hy+R+15).toFixed(1)}">${esc(l.cidade)}</text></g>`}).join('');
-  const rows=L.map((l,i)=>`<li data-i="${i}"><b>${esc(l.cidade)}</b>${l.tipo==='provincia'?' <span class="cprov">província</span>':''}<span class="cq">${l.fornecedores.length}</span>${l.porto?`<div class="cpo">⚓ Porto de embarque: <b>${esc(l.porto)}</b> · ${kmL(l)}${pp(l.porto)?` · até Santos ~${nf(pp(l.porto).mn)} mn (${nf(Math.round(pp(l.porto).km_mar/100)/10)} mil km)`:''}</div>`:''}<div class="cf">${l.fornecedores.map(f=>`<span>${esc(f)}</span>`).join('')}</div></li>`).join('');
-  return `<div class="panel cmap"><div class="cmh"><h3>${esc(m.titulo)}</h3><span class="ctot"><b>${m.total}</b> fornecedores · <b>${L.length}</b> localidades</span></div>
-   <div class="cfil" role="search"><label class="cfq"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Filtrar fornecedor (ex.: 150, USCO, Sunord)" aria-label="Filtrar fornecedor" list="cdl" autocomplete="off"><datalist id="cdl">${[...new Set(L.flatMap(l=>l.fornecedores))].sort((x,y)=>x.localeCompare(y,'pt',{numeric:true})).map(f=>`<option value="${esc(f)}">`).join('')}</datalist></label>${PT.length?`<select aria-label="Filtrar por porto de embarque"><option value="">Todos os portos</option>${PT.map(p=>`<option value="${esc(p.nome)}">${esc(p.nome)} (${p.n})</option>`).join('')}</select>`:''}<button type="button" class="cclr" hidden>Limpar</button><span class="cfn" aria-live="polite"></span></div>
-   <div class="cmg"><div class="cmsvg"><svg viewBox="0 0 ${m.w} ${m.h}" role="img" aria-label="Mapa da China com a localização dos fornecedores"><image href="${esc(m.mapa)}" pointer-events="none" width="${m.w}" height="${m.h}"/>${ports}${pins}</svg>
-   <div class="cleg"><span><i class="lp"></i>cidade informada</span><span><i class="lb"></i>só a província informada</span><span>Número no pino = fornecedores na localidade</span>${PT.length?'<span><i class="lpo"></i>porto de embarque</span>':''}</div></div>
-   <ul class="clist">${rows}</ul></div>
-   ${PT.length?`<div class="cports"><h4>Portos de embarque → Santos</h4><table class="stack"><thead><tr><th>Porto</th><th>Fornecedores</th><th>Distância marítima até Santos</th><th>Navegação estimada</th></tr></thead><tbody>${PT.map(p=>`<tr><td><b>${esc(p.nome)}</b></td><td>${p.n}</td><td>~${nf(p.mn)} mn · ${nf(Math.round(p.km_mar/100)/10)} mil km</td><td>~${p.dias} dias</td></tr>`).join('')}</tbody></table><div class="src">${esc(m.nota_portos||'')}</div></div>`:''}
+  return `<div class="panel cmap"><div class="cmh"><h3>${esc(m.titulo)}</h3><span class="ctot"><b>${m.total}</b> fornecedores · <b>${L.length}</b> localidades · <b>${PT.length}</b> portos</span></div>
+   <div class="cfil" role="search">
+    <label class="cfq"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Buscar fornecedor (ex.: 150, USCO)" aria-label="Buscar fornecedor" list="cdl" autocomplete="off"><datalist id="cdl">${allF.map(f=>`<option value="${esc(f)}">`).join('')}</datalist></label>
+    <select class="fpt" aria-label="Filtrar por porto de embarque"><option value="">Todos os portos</option>${opt(PT.map(p=>p.nome))}</select>
+    <select class="flc" aria-label="Filtrar por localidade"><option value="">Todas as localidades</option>${opt(L.map(l=>l.cidade).sort((a,b)=>a.localeCompare(b,'pt')))}</select>
+    <button type="button" class="cclr" hidden>Limpar</button><span class="cfn" aria-live="polite"></span></div>
+   <div class="cmsvg"><svg viewBox="0 0 ${m.w} ${m.h}" role="img" aria-label="Mapa da China com a localização dos fornecedores e dos portos"><image href="${esc(m.mapa)}" pointer-events="none" width="${m.w}" height="${m.h}"/>${ports}${pins}<g class="croute"></g></svg><div class="ctip" role="dialog" hidden></div><button type="button" class="czoom" hidden>Ver mapa inteiro</button></div>
+   <div class="cleg"><span><i class="lp"></i>localidade de fornecedor (passe o mouse ou toque para ver)</span><span><i class="lb"></i>só a província informada</span><span><i class="lpo"></i>porto de embarque</span></div>
+   <div class="calc"><h4>Calculadora de rota · coleta consolidada</h4>
+    <p class="csub">Aproveite a carga de um fornecedor para pegar a de outro antes de seguir para o porto. Escolha os fornecedores da coleta e o porto de embarque.</p>
+    <div class="cstops"></div>
+    <div class="cact"><button type="button" class="cadd">+ Adicionar fornecedor</button>
+     <label class="cdl2">Porto de embarque <select class="cdest"><option value="auto">Melhor porto (menor rota)</option>${opt(PT.map(p=>p.nome))}</select></label>
+     <label class="cchk"><input type="checkbox" class="copt" checked> Otimizar ordem das coletas</label></div>
+    <div class="cres" aria-live="polite"></div>
+    <div class="src">${esc(m.nota_portos||'')}</div></div>
    <div class="src">${esc(m.nota)} Fonte: ${esc(m.fonte)}.</div></div>`;
 }
 function bindChina(){
   const p=document.querySelector('.cmap');if(!p||p.dataset.ok)return;p.dataset.ok=1;
-  const sel=i=>{p.querySelectorAll('[data-i]').forEach(e=>e.classList.toggle('on',e.dataset.i===String(i)));const L=(D.fornecedores_china||{}).locais||[],pk=i!==null&&L[i]?L[i].porto:null;p.querySelectorAll('.cport').forEach(e=>e.classList.toggle('on',e.dataset.p===pk));p.classList.toggle('has',i!==null);const li=p.querySelector(`.clist li[data-i="${i}"]`);if(li&&matchMedia('(min-width:900px)').matches){const ul=li.parentElement;ul.scrollTo({top:li.offsetTop-ul.offsetTop-8,behavior:'smooth'})}};
-  p.querySelectorAll('[data-i]').forEach(e=>{e.addEventListener('mouseenter',()=>sel(e.dataset.i));e.addEventListener('focus',()=>sel(e.dataset.i));e.addEventListener('click',()=>sel(e.dataset.i));e.addEventListener('keydown',k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();sel(e.dataset.i)}})});
-  p.querySelector('.cmg').addEventListener('mouseleave',()=>sel(null));const LL=(D.fornecedores_china||{}).locais||[],qi=p.querySelector('.cfil input'),ps=p.querySelector('.cfil select'),cl=p.querySelector('.cclr'),cn=p.querySelector('.cfn'),tot=new Set(LL.flatMap(l=>l.fornecedores)).size;
+  const M=D.fornecedores_china||{},LL=M.locais||[],PT=M.portos||[],sv=p.querySelector('.cmsvg svg'),tip=p.querySelector('.ctip'),box=p.querySelector('.cmsvg');
+  const nf=v=>Number(v).toLocaleString('pt-BR',{maximumFractionDigits:0});
+  const loc=f=>LL.findIndex(l=>l.fornecedores.includes(f));
+  const hv=(a,b)=>{const R=6371,r=Math.PI/180,dl=(b.lat-a.lat)*r,dn=(b.lon-a.lon)*r,x=Math.sin(dl/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
+  let pinned=null,zoom=null,zon=true;const zb=p.querySelector('.czoom');const full=sv.getAttribute('viewBox'),mq=matchMedia('(max-width:899px)'),fit=()=>{sv.setAttribute('viewBox',zon&&zoom?zoom:(mq.matches?'470 200 530 560':full));zb.textContent=zon&&zoom?'Ver mapa inteiro':'Aproximar na rota';if(!tip.hidden){if(pinned!==null)requestAnimationFrame(()=>showTip(pinned,1));else tip.hidden=true}};fit();mq.addEventListener('change',fit);zb.addEventListener('click',()=>{zon=!zon;fit()});
+  /* tooltip */
+  const showTip=(i,stick)=>{const l=LL[i];if(!l)return;const g=p.querySelector(`.cpin[data-i="${i}"] .chead`),gb=g.getBoundingClientRect(),bb=box.getBoundingClientRect();
+   tip.innerHTML=`<b>${esc(l.cidade)}</b>${l.tipo==='provincia'?' <span class="cprov">província</span>':''}<div class="cpo">⚓ ${esc(l.porto)} · ${l.km_porto<=10?'na própria cidade':'~'+nf(l.km_porto)+' km em linha reta'}</div><div class="cf">${l.fornecedores.map(f=>`<button type="button" data-f="${esc(f)}" title="Adicionar à rota">${esc(f)}</button>`).join('')}</div><div class="ctiph">${stick?'Toque num fornecedor para incluir na rota':'Clique no pino para fixar e incluir na rota'}</div>${stick?'<button type="button" class="ctx" aria-label="Fechar">×</button>':''}`;
+   tip.hidden=false;const tw=tip.offsetWidth,th=tip.offsetHeight;let x=gb.left-bb.left+gb.width/2-tw/2,y=gb.top-bb.top-th-10;
+   if(y<4)y=gb.bottom-bb.top+10;x=Math.max(4,Math.min(x,bb.width-tw-4));tip.style.left=x+'px';tip.style.top=y+'px';tip.classList.toggle('stick',!!stick);
+   p.querySelectorAll('.cpin').forEach(e=>e.classList.toggle('on',e.dataset.i===String(i)));p.querySelectorAll('.cport').forEach(e=>e.classList.toggle('on',e.dataset.p===l.porto))};
+  const hideTip=()=>{if(pinned!==null)return;tip.hidden=true;p.querySelectorAll('.cpin.on,.cport.on').forEach(e=>e.classList.remove('on'))};
+  p.querySelectorAll('.cpin').forEach(e=>{const i=+e.dataset.i;
+   e.addEventListener('mouseenter',()=>{if(pinned===null)showTip(i)});e.addEventListener('mouseleave',hideTip);
+   e.addEventListener('focus',()=>{if(pinned===null)showTip(i)});e.addEventListener('blur',()=>setTimeout(()=>{if(!tip.contains(document.activeElement))hideTip()},0));
+   const pin=()=>{pinned=i;showTip(i,1)};e.addEventListener('click',pin);e.addEventListener('keydown',k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();pin()}})});
+  const unpin=()=>{pinned=null;hideTip()};
+  tip.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.classList.contains('ctx')){unpin();return}if(b.dataset.f){addStop(b.dataset.f);b.classList.add('ok');}});
+  document.addEventListener('click',e=>{if(pinned!==null&&!tip.contains(e.target)&&!e.target.closest('.cpin'))unpin()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pinned!==null)unpin()});
+  /* filtros */
+  const qi=p.querySelector('.cfil input'),fp=p.querySelector('.fpt'),fl=p.querySelector('.flc'),cl=p.querySelector('.cclr'),cn=p.querySelector('.cfn'),tot=new Set(LL.flatMap(l=>l.fornecedores)).size;
   const nm=x=>normTxt(x).replace(/[^a-z0-9]+/g,' ').trim();
   const hit=(f,q)=>{if(!q)return true;const F=nm(f);if(/^\d+$/.test(q)){const m=F.match(/\d+/);return !!m&&m[0].startsWith(q)}return F.includes(q)};
-  const filt=()=>{const q=nm(qi.value),pt=ps?ps.value:'';let nf=0,nl=0;
-   LL.forEach((l,i)=>{const okp=!pt||l.porto===pt,fs=okp?l.fornecedores.filter(f=>hit(f,q)):[],on=fs.length>0;nf+=fs.length;if(on)nl++;
-    p.querySelectorAll(`[data-i="${i}"]`).forEach(e=>{e.classList.toggle('off',!on);if(e.tagName==='LI'){e.hidden=!on;e.querySelectorAll('.cf span').forEach(c=>c.classList.toggle('hit',!!q&&on&&hit(c.textContent,q)))}})});
+  const filt=()=>{const q=nm(qi.value),pt=fp.value,lc=fl.value;let n=0,nl=0;
+   LL.forEach((l,i)=>{const ok=(!pt||l.porto===pt)&&(!lc||l.cidade===lc),fs=ok?l.fornecedores.filter(f=>hit(f,q)):[],on=fs.length>0;n+=fs.length;if(on)nl++;p.querySelector(`.cpin[data-i="${i}"]`).classList.toggle('off',!on)});
    p.querySelectorAll('.cport').forEach(e=>e.classList.toggle('off',!!pt&&e.dataset.p!==pt));
-   const act=!!(q||pt);p.classList.toggle('filt',act);cl.hidden=!act;
-   cn.textContent=act?(nf?`${nf} de ${tot} fornecedores · ${nl} ${nl===1?'localidade':'localidades'}`:'Nenhum fornecedor encontrado'):'';
-   if(act&&nl===1){const i=LL.findIndex((l,i)=>!p.querySelector(`.cpin[data-i="${i}"]`).classList.contains('off'));sel(i)}else if(act)sel(null)};
-  qi.addEventListener('input',filt);ps&&ps.addEventListener('change',filt);cl.addEventListener('click',()=>{qi.value='';if(ps)ps.value='';filt();qi.focus()});const sv=p.querySelector('svg'),full=sv.getAttribute('viewBox'),mq=matchMedia('(max-width:899px)'),fit=()=>sv.setAttribute('viewBox',mq.matches?'470 200 530 560':full);fit();mq.addEventListener('change',fit);
+   const act=!!(q||pt||lc);cl.hidden=!act;cn.textContent=act?(n?`${n} de ${tot} fornecedores · ${nl} ${nl===1?'localidade':'localidades'}`:'Nenhum fornecedor encontrado'):''};
+  [qi,fp,fl].forEach(e=>e.addEventListener(e===qi?'input':'change',filt));
+  cl.addEventListener('click',()=>{qi.value='';fp.value='';fl.value='';filt();qi.focus()});
+  /* calculadora */
+  const allF=[...new Set(LL.flatMap(l=>l.fornecedores))].sort((x,y)=>x.localeCompare(y,'pt',{numeric:true}));
+  const stE=p.querySelector('.cstops'),dest=p.querySelector('.cdest'),optE=p.querySelector('.copt'),res=p.querySelector('.cres'),rt=p.querySelector('.croute');
+  let stops=[];
+  const row=(f,k)=>`<div class="cstop"><span class="cnum">${k+1}</span><select aria-label="Fornecedor ${k+1}"><option value="">Escolha o fornecedor…</option>${allF.map(x=>`<option value="${esc(x)}"${x===f?' selected':''}>${esc(x)} · ${esc(LL[loc(x)].cidade)}</option>`).join('')}</select><button type="button" class="crm" aria-label="Remover fornecedor ${k+1}">×</button></div>`;
+  const drawRows=()=>{stE.innerHTML=stops.map(row).join('');stE.querySelectorAll('select').forEach((s,k)=>s.addEventListener('change',()=>{stops[k]=s.value;calc()}));stE.querySelectorAll('.crm').forEach((b,k)=>b.addEventListener('click',()=>{stops.splice(k,1);if(!stops.length)stops=[''];drawRows();calc()}))};
+  function addStop(f){const k=stops.indexOf('');if(stops.includes(f))return;if(k>=0)stops[k]=f;else stops.push(f);drawRows();calc()}
+  const perms=a=>a.length<=1?[a]:a.flatMap((x,i)=>perms([...a.slice(0,i),...a.slice(i+1)]).map(r=>[x,...r]));
+  const len=(seq,port)=>{let s=0;for(let k=1;k<seq.length;k++)s+=hv(LL[seq[k-1]],LL[seq[k]]);return s+hv(LL[seq[seq.length-1]],port)};
+  function calc(){rt.innerHTML='';zoom=null;zb.hidden=true;p.querySelectorAll('.cpin.rt').forEach(e=>e.classList.remove('rt'));
+   const fs=stops.filter(Boolean);if(!fs.length){fit();stE.querySelectorAll('.cnum').forEach((n,k)=>n.textContent=k+1);res.innerHTML='<p class="cemp">Escolha pelo menos um fornecedor, ou clique num pino do mapa e toque no nome do fornecedor.</p>';return}
+   const L0=fs.map(loc),cand=dest.value==='auto'?PT:PT.filter(x=>x.nome===dest.value);
+   const orders=optE.checked&&fs.length<=7?perms(fs.map((_,k)=>k)):[fs.map((_,k)=>k)];
+   let best=null;cand.forEach(pt=>orders.forEach(o=>{const d=len(o.map(k=>L0[k]),pt);if(!best||d<best.d)best={d,o,pt}}));
+   const seq=best.o.map(k=>fs[k]),pt=best.pt,legs=[];
+   for(let k=0;k<seq.length;k++){const a=LL[loc(seq[k])],b=k<seq.length-1?LL[loc(seq[k+1])]:pt;legs.push({de:seq[k],dc:a.cidade,para:k<seq.length-1?seq[k+1]:'Porto '+pt.nome,pc:k<seq.length-1?b.cidade:'',km:hv(a,b)})}
+   const sep=fs.reduce((s,f)=>s+hv(LL[loc(f)],pt),0),tot=best.d,sav=sep-tot,prov=[...new Set(fs.map(f=>LL[loc(f)]).filter(l=>l.tipo==='provincia').map(l=>l.cidade))];
+   res.innerHTML=`<div class="ckpi"><div><span>Rota consolidada</span><b>~${nf(tot)} km</b><small>linha reta · rodoviária ~${nf(tot*1.3)} km</small></div><div><span>Porto de embarque</span><b>${esc(pt.nome)}</b><small>${dest.value==='auto'?'menor rota entre os portos':'escolhido'}</small></div><div><span>Se cada um fosse direto ao porto</span><b>~${nf(sep)} km</b><small>soma de ${fs.length} ${fs.length===1?'viagem':'viagens'} separadas</small></div></div>
+    <table class="stack cleg2"><thead><tr><th>#</th><th>De</th><th>Para</th><th>Distância (linha reta)</th></tr></thead><tbody>${legs.map((g,k)=>`<tr><td>${k+1}</td><td><b>${esc(g.de)}</b> · ${esc(g.dc)}</td><td><b>${esc(g.para)}</b>${g.pc?' · '+esc(g.pc):''}</td><td>${g.km<1?'mesma cidade':'~'+nf(g.km)+' km'}</td></tr>`).join('')}</tbody></table>
+    ${fs.length>1?`<p class="cobs">${sav>1?`Juntar a carga evita ~${nf(sav)} km de rodagem em linha reta (${nf(sav/sep*100)}% a menos) frente a viagens separadas, mas exige um veículo com capacidade para tudo e acordo de coleta entre os fornecedores.`:`Neste caso a rota consolidada não reduz distância frente a viagens separadas; avalie só pelo ganho de frete por volume.`}</p>`:''}
+    ${prov.length?`<p class="cobs">Atenção: ${esc(prov.join(' e '))} só tem a província informada; a distância usa a capital como referência.</p>`:''}`;
+   /* desenha rota */
+   const pts=seq.map(f=>LL[loc(f)]).map(l=>[l.x,l.y]).concat([[pt.x,pt.y]]);
+   rt.innerHTML=`<polyline points="${pts.map(q=>q.join(',')).join(' ')}"/>`+seq.map((f,k)=>{const l=LL[loc(f)];return `<g class="cnn"><circle cx="${l.x}" cy="${l.y}" r="9"/><text x="${l.x}" y="${l.y}" dy=".35em">${k+1}</text></g>`}).join('')+`<rect class="cdst" x="${pt.x-8}" y="${pt.y-8}" width="16" height="16" rx="3" transform="rotate(45 ${pt.x} ${pt.y})"/>`;
+   seq.forEach(f=>{const e=p.querySelector(`.cpin[data-i="${loc(f)}"]`);e&&e.classList.add('rt')});
+   stE.querySelectorAll('.cstop').forEach((r,k)=>{const v=stops[k],n=r.querySelector('.cnum');n.textContent=v?seq.indexOf(v)+1:'–';n.title=v?'Ordem de coleta na rota':''});
+   const xs=pts.map(q=>q[0]),ys=pts.map(q=>q[1]),pad=70;let x0=Math.min(...xs)-pad,x1=Math.max(...xs)+pad,y0=Math.min(...ys)-pad,y1=Math.max(...ys)+pad;
+   const W=Math.max(x1-x0,560,(y1-y0)*1.3),H=Math.max(y1-y0,430,(x1-x0)/1.3),cx=(x0+x1)/2,cy=(y0+y1)/2;zoom=`${(cx-W/2).toFixed(0)} ${(cy-H/2).toFixed(0)} ${W.toFixed(0)} ${H.toFixed(0)}`;zb.hidden=false;if(zon)fit()}
+  p.querySelector('.cadd').addEventListener('click',()=>{stops.push('');drawRows();stE.querySelector('.cstop:last-child select').focus()});
+  dest.addEventListener('change',calc);optE.addEventListener('change',calc);
+  stops=['',''];drawRows();calc();
 }
 function matriz(m){if(!m||!m.length)return '';
   const ic={'Muito alto':'mto','Alto':'alto','Médio':'medio'},tl={alta:'▲ Alta',queda:'▼ Queda',misto:'◆ Misto',semdado:'— Sem dado'};
