@@ -454,6 +454,23 @@ button.chip{font:inherit;font-size:14px;background:transparent;cursor:pointer}bu
 .nv{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}.nv.up{color:var(--vivo)}.nv.dn{color:var(--az)}.nv.est{color:var(--mute)}
 .nsp{display:block;overflow:visible}.nsp path{fill:none;stroke:var(--az);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}.nsp circle{fill:var(--am);stroke:var(--bg2);stroke-width:1}
 @media(max-width:600px){.ncm .nn b{display:inline;margin-inline-end:6px}}
+.card.arq{border-style:dashed}.arqtag{display:inline-block;align-self:flex-start;width:max-content;max-width:100%;font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--mute);background:var(--bg);border:1px dashed var(--line);border-radius:12px;padding:2px 10px;margin:0 0 6px}
+.cmap{margin:18px 0}.cmh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}.cmh h3{margin:0}.ctot{color:var(--mute);font-size:14px}.ctot b{color:var(--ink)}
+.cmg{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:18px;margin-top:12px;align-items:start}
+.cmsvg svg{width:100%;height:auto;display:block}
+.cpin{cursor:pointer;outline:none}.cpin line{stroke:var(--ink);stroke-width:2;opacity:.55}.cpin .cbase{fill:var(--ink)}
+.cpin .chead{fill:#F2C200;stroke:#1A1A1A;stroke-width:2;transition:transform .15s}.cpin .cn{font:800 15px "Red Hat Display",sans-serif;fill:#1A1A1A;text-anchor:middle;pointer-events:none}
+.cpin .cl{font:700 15px "Red Hat Text",sans-serif;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.cpin .cblob{fill:#F2C200;fill-opacity:.35;stroke:#C99F00;stroke-dasharray:4 3}
+.cmap.has .cpin:not(.on){opacity:.35}.cpin.on .chead{stroke-width:3.5}.cpin:focus-visible .chead{stroke:var(--az,#0a7);stroke-width:4}
+.cleg{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:6px}.cleg i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}.cleg .lp{background:#F2C200;border:2px solid #1A1A1A}.cleg .lb{background:rgba(242,194,0,.35);border:1px dashed #C99F00}
+.clist{list-style:none;margin:0;padding:0;max-height:620px;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.clist li{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--bg2);cursor:pointer}.clist li.on{border-color:#C99F00;box-shadow:0 0 0 2px rgba(242,194,0,.45)}
+.clist b{font-size:15px}.cq{float:right;font-weight:800;background:#F2C200;color:#1A1A1A;border-radius:12px;padding:0 9px;font-size:13px}.cprov{font-size:11px;text-transform:uppercase;letter-spacing:.03em;color:var(--mute)}
+.cf{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.cf span{font-size:12px;border:1px solid var(--line);border-radius:10px;padding:1px 7px;color:var(--mute)}
+@media(max-width:899px){.cmg{grid-template-columns:1fr}.clist{max-height:none}}
+.fixtag{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;width:max-content;font-size:12px;font-weight:800;letter-spacing:.02em;color:#1A1A1A;background:#F2C200;border-radius:12px;padding:3px 10px;margin:0 0 6px}.fixtag svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.card.fix{border-color:#C99F00;box-shadow:0 0 0 1px rgba(242,194,0,.5)}
+.cport rect{fill:#0B3D5C;stroke:#fff;stroke-width:1.5}.cport.on rect{fill:#F2C200;stroke:#1A1A1A}.cto{stroke:#0B3D5C;stroke-width:1.6;stroke-dasharray:4 4;opacity:0;pointer-events:none}.cpin.on .cto{opacity:.9}.cpo{font-size:12.5px;color:var(--mute);margin:6px 0 2px;line-height:1.4}.cpo b{color:inherit;font-weight:700}.cleg .lpo{display:inline-block;width:9px;height:9px;background:#0B3D5C;transform:rotate(45deg);margin-right:6px;border-radius:2px}.cports{margin-top:14px}.cports h4{margin:0 0 8px;font-size:15px}[data-theme=dark] .cport rect{fill:#5DA9D6;stroke:#111}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -579,9 +596,9 @@ const bgAttr=u=>img(u)?` style="--img:url('${img(u)}')"`:'';
 const bgCls=u=>img(u)?' hasimg'+(/\.svg$/i.test(u)?'':' foto'):'';
 let D,cur='usd',range=90;
 
-function card(n){
+function card(n,arq){
   const acts=AREAS.map(([k,l,cv])=>{const t=n.rec?.[k]||'';const na=/^Sem (ação|efeito)/.test(t);return `<div class="${na?'na':''}"><b style="--c:var(${cv})">${l}</b>${esc(t)}</div>`}).join('');
-  return `<article class="card" data-aba="${esc(n.aba||'')}">${n.aba?`<span class="aba">${esc(n.aba)}</span>`:''}<h3><a href="${url(n.url)}" target="_blank" rel="noopener">${esc(n.titulo)}</a></h3>
+  return `<article class="card${arq?' arq':''}${n.fixada&&!arq?' fix':''}" data-aba="${esc(n.aba||'')}"${arq?' hidden':''}>${arq?`<span class="arqtag">Última notícia registrada · ${esc(n.data)}</span>`:''}${n.fixada&&!arq?`<span class="fixtag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>Notícia fixada</span>`:''}${n.aba?`<span class="aba">${esc(n.aba)}</span>`:''}<h3><a href="${url(n.url)}" target="_blank" rel="noopener">${esc(n.titulo)}</a></h3>
   <div class="meta">${esc(n.data)} · ${esc(n.fonte)}</div><p>${esc(n.resumo)}</p>
   <div class="tags"><span class="tag ${esc(n.impacto)}">Impacto ${esc(n.impacto)}</span><span class="tag ${esc(n.prob)}">Probabilidade ${esc(n.prob)}</span><span class="tag">Prazo ${esc(n.prazo)}</span></div>
   <div class="acts">${acts}</div></article>`;
@@ -607,6 +624,31 @@ function ncmPanel(N){if(!N||!N.itens||!N.itens.length)return '';
    <p class="lede">Mercado brasileiro inteiro (não só a GHT), para usar como referência de preço na negociação com fornecedores. Preço médio = valor FOB ÷ peso.</p>
    <div class="tblw"><table class="stack ncm"><thead><tr><th>NCM · item</th><th>Importado no mês (FOB)</th><th>Peso</th><th>US$/kg</th><th>vs mês anterior</th><th>vs ${esc(s0[0][0])}</th><th>US$/kg em 13 meses</th><th>Principais origens</th></tr></thead><tbody>${rows}</tbody></table></div>
    <div class="src">Fonte: <a href="${url(N.url)}" target="_blank" rel="noopener">${esc(N.fonte)}</a>, importação, dados de ${esc(s0[0][0])} a ${esc(N.ref)} (publicados em ${esc((N.publicado||'').split('-').reverse().join('/'))}). Atualização automática quando o Comex Stat publica um mês novo. ▲ preço médio subiu, ▼ caiu, ◆ variação menor que 2%. Em NCMs genéricas (como 73182900, 84212990 e 84314929) o preço médio mistura produtos diferentes: use mais a tendência que o valor.</div></div>`;
+}
+function chinaPanel(m){
+  if(!m||!m.locais)return '';
+  const L=m.locais,mx=Math.max(...L.map(l=>l.fornecedores.length));
+  const r=n=>11+11*Math.sqrt(n/mx);
+  const PT=m.portos||[],pp=k=>PT.find(p=>p.nome===k),nf=v=>Number(v).toLocaleString('pt-BR'),kmL=l=>l.km_porto<=10?'na própria cidade':'~'+nf(l.km_porto)+' km em linha reta';
+  const ports=PT.map(p=>`<g class="cport" data-p="${esc(p.nome)}"><rect x="${p.x-5}" y="${p.y-5}" width="10" height="10" rx="2" transform="rotate(45 ${p.x} ${p.y})"/><title>Porto ${esc(p.nome)}</title></g>`).join('');
+  const pins=L.map((l,i)=>{const n=l.fornecedores.length,R=r(n),prov=l.tipo==='provincia';const po=pp(l.porto);
+   return `<g class="cpin${prov?' prov':''}" data-i="${i}" tabindex="0" role="button" aria-label="${esc(l.cidade)}: ${n} ${n>1?'fornecedores':'fornecedor'}">
+    ${prov?`<circle class="cblob" cx="${l.x}" cy="${l.y}" r="30"/>`:''}${po&&l.km_porto>10?`<line class="cto" x1="${l.x}" y1="${l.y}" x2="${po.x}" y2="${po.y}"/>`:''}<line x1="${l.x}" y1="${l.y}" x2="${l.hx}" y2="${l.hy}"/><circle class="cbase" cx="${l.x}" cy="${l.y}" r="4"/>
+    <circle class="chead" cx="${l.hx}" cy="${l.hy}" r="${R.toFixed(1)}"/><text class="cn" x="${l.hx}" y="${l.hy}" dy=".35em">${n}</text>
+    <text class="cl" x="${l.hx}" y="${(l.hy+R+15).toFixed(1)}">${esc(l.cidade)}</text></g>`}).join('');
+  const rows=L.map((l,i)=>`<li data-i="${i}"><b>${esc(l.cidade)}</b>${l.tipo==='provincia'?' <span class="cprov">província</span>':''}<span class="cq">${l.fornecedores.length}</span>${l.porto?`<div class="cpo">⚓ Porto de embarque: <b>${esc(l.porto)}</b> · ${kmL(l)}${pp(l.porto)?` · até Santos ~${nf(pp(l.porto).mn)} mn (${nf(Math.round(pp(l.porto).km_mar/100)/10)} mil km)`:''}</div>`:''}<div class="cf">${l.fornecedores.map(f=>`<span>${esc(f)}</span>`).join('')}</div></li>`).join('');
+  return `<div class="panel cmap"><div class="cmh"><h3>${esc(m.titulo)}</h3><span class="ctot"><b>${m.total}</b> fornecedores · <b>${L.length}</b> localidades</span></div>
+   <div class="cmg"><div class="cmsvg"><svg viewBox="0 0 ${m.w} ${m.h}" role="img" aria-label="Mapa da China com a localização dos fornecedores"><image href="${esc(m.mapa)}" pointer-events="none" width="${m.w}" height="${m.h}"/>${ports}${pins}</svg>
+   <div class="cleg"><span><i class="lp"></i>cidade informada</span><span><i class="lb"></i>só a província informada</span><span>Número no pino = fornecedores na localidade</span>${PT.length?'<span><i class="lpo"></i>porto de embarque</span>':''}</div></div>
+   <ul class="clist">${rows}</ul></div>
+   ${PT.length?`<div class="cports"><h4>Portos de embarque → Santos</h4><table class="stack"><thead><tr><th>Porto</th><th>Fornecedores</th><th>Distância marítima até Santos</th><th>Navegação estimada</th></tr></thead><tbody>${PT.map(p=>`<tr><td><b>${esc(p.nome)}</b></td><td>${p.n}</td><td>~${nf(p.mn)} mn · ${nf(Math.round(p.km_mar/100)/10)} mil km</td><td>~${p.dias} dias</td></tr>`).join('')}</tbody></table><div class="src">${esc(m.nota_portos||'')}</div></div>`:''}
+   <div class="src">${esc(m.nota)} Fonte: ${esc(m.fonte)}.</div></div>`;
+}
+function bindChina(){
+  const p=document.querySelector('.cmap');if(!p||p.dataset.ok)return;p.dataset.ok=1;
+  const sel=i=>{p.querySelectorAll('[data-i]').forEach(e=>e.classList.toggle('on',e.dataset.i===String(i)));const L=(D.fornecedores_china||{}).locais||[],pk=i!==null&&L[i]?L[i].porto:null;p.querySelectorAll('.cport').forEach(e=>e.classList.toggle('on',e.dataset.p===pk));p.classList.toggle('has',i!==null);const li=p.querySelector(`.clist li[data-i="${i}"]`);if(li&&matchMedia('(min-width:900px)').matches){const ul=li.parentElement;ul.scrollTo({top:li.offsetTop-ul.offsetTop-8,behavior:'smooth'})}};
+  p.querySelectorAll('[data-i]').forEach(e=>{e.addEventListener('mouseenter',()=>sel(e.dataset.i));e.addEventListener('focus',()=>sel(e.dataset.i));e.addEventListener('click',()=>sel(e.dataset.i));e.addEventListener('keydown',k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();sel(e.dataset.i)}})});
+  p.querySelector('.cmg').addEventListener('mouseleave',()=>sel(null));const sv=p.querySelector('svg'),full=sv.getAttribute('viewBox'),mq=matchMedia('(max-width:899px)'),fit=()=>sv.setAttribute('viewBox',mq.matches?'470 200 530 560':full);fit();mq.addEventListener('change',fit);
 }
 function matriz(m){if(!m||!m.length)return '';
   const ic={'Muito alto':'mto','Alto':'alto','Médio':'medio'},tl={alta:'▲ Alta',queda:'▼ Queda',misto:'◆ Misto',semdado:'— Sem dado'};
@@ -635,9 +677,9 @@ function bindCli(){
   const apply=(names,label,seg)=>{
     p.querySelectorAll('.cb').forEach(x=>x.setAttribute('aria-pressed',String(seg!==undefined?x.dataset.seg===seg:(!names&&x.classList.contains('all')))));
     p.querySelectorAll('.chip[data-cli]').forEach(x=>x.setAttribute('aria-pressed',String(!!names&&names.length===1&&x.dataset.cli===names[0])));
-    let vis=0;sec.querySelectorAll('.news .card').forEach(c=>{const ok=!names||names.some(nm=>normTxt(c.textContent).includes(normTxt(nm)));c.hidden=!ok;if(ok)vis++});
+    let vis=0;sec.querySelectorAll('.news .card:not(.arq)').forEach(c=>{const ok=!names||names.some(nm=>normTxt(c.textContent).includes(normTxt(nm)));c.hidden=!ok;if(ok)vis++});sec.querySelectorAll('.news .card.arq').forEach(c=>c.hidden=true);if(names&&!vis){const o=[...sec.querySelectorAll('.news .card.arq')].find(c=>names.some(nm=>normTxt(c.textContent).includes(normTxt(nm))));if(o){o.hidden=false;vis=1}}
     sel.textContent=names?label:'todos os clientes';
-    if(empty){empty.hidden=!!vis||!names;empty.textContent=`Sem notícias de ${label} nesta edição.`}
+    if(empty){empty.hidden=!!vis||!names;empty.textContent=`Ainda não há notícia registrada de ${label}.`}
   };
   const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
   p.querySelectorAll('.cseg').forEach(g=>{
@@ -759,7 +801,7 @@ function temaSecs(b){
   return `<div class="tsecs">${b.abas.map(a=>{const t=(b.temas||[]).find(x=>x.tema===a)||{},ns=b.noticias.filter(n=>n.aba===a),rf=(b.refs||{})[a]||[],n=t.nivel||'semdado';
    return `<section class="tsec" data-aba="${esc(a)}"><div class="tsh"><div><span class="tg ${esc(n)}">${LB[n]||esc(n)}</span><h3>${esc(a)}</h3></div>${t.valor?`<div class="tv">${esc(t.valor)}<small>${esc(t.rotulo||'')}</small></div>`:''}</div>
     ${t.leitura?`<p class="tl">${esc(t.leitura)}${t.url?` <a href="${url(t.url)}" target="_blank" rel="noopener">${esc(t.data||'')} · ${esc(t.fonte||'')}</a>`:''}</p>`:''}
-    ${ns.length?`<div class="tnews">${ns.map(card).join('')}</div>`:`<p class="tl">Sem notícia deste tema nesta edição.</p>`}
+    ${ns.length?`<div class="tnews">${ns.map(x=>card(x)).join('')}</div>`:(()=>{const o=(b.arquivo||[]).find(x=>x.aba===a);return o?`<div class="tnews">${card(o,1).replace(' hidden>','>')}</div>`:`<p class="tl">Sem notícia deste tema nesta edição.</p>`})()}
     ${rf.length?`<div class="trefs"><b>Referências para acompanhar este tema</b><ul>${rf.map(r=>`<li><a href="${url(r.url)}" target="_blank" rel="noopener">${esc(r.nome)}</a>${r.paywall?'<span class="pw">paywall</span>':''}${r.lista?'':'<span class="esp">fonte especializada</span>'}<span>${esc(r.motivo)}</span></li>`).join('')}</ul></div>`:''}
    </section>`}).join('')}</div>`;
 }
@@ -801,20 +843,20 @@ function render(){
   const pager=i=>{const p=B[i-1],n=B[i+1];return `<div class="pager">${p?`<a class="btn" href="#${esc(p.id)}"><small>← Anterior</small>${esc(p.titulo)}</a>`:`<a class="btn" href="#inicio"><small>←</small>Início</a>`}${n?`<a class="btn pri nx" href="#${esc(n.id)}"><small style="color:#2a2400">Próximo →</small>${esc(n.titulo)}</a>`:`<a class="btn pri nx" href="#metodo"><small style="color:#2a2400">→</small>Como ler o radar</a>`}</div>`};
   const html=B.map((b,i)=>`<section class="band view${bgCls(b.fundo)}" id="${esc(b.id)}"${bgAttr(b.fundo)} hidden><div class="w">
    <div class="bh"><span class="num" style="--c:var(${BC[b.id]||'--az'})">${ico(b.id)}</span><h2>${esc(b.titulo)}</h2></div><p class="obj">${esc(b.objetivo)}</p>
-   ${b.id==='b1'?fxPanel():''}${temasHTML(b)}${b.id==='b3'?ncmPanel(D.ncm):''}${['b2','b3'].includes(b.id)?'':prices(b.precos)}${matriz(b.materias)}
+   ${b.id==='b1'?fxPanel():''}${temasHTML(b)}${b.id==='b3'?chinaPanel(D.fornecedores_china)+ncmPanel(D.ncm):''}${['b2','b3'].includes(b.id)?'':prices(b.precos)}${matriz(b.materias)}
    ${b.id==='b5'?cliPanel(b,on):''}${sazHTML(b)}
    ${b.abas?`<div class="abas" role="group" aria-label="Filtrar ${esc(b.titulo)}"><button data-aba="" aria-pressed="true">Todas</button>${b.abas.map(a=>`<button data-aba="${esc(a)}" aria-pressed="false">${esc(a)}</button>`).join('')}</div>`:''}
    ${b.empresas?empGroups(b.empresas,b.grupos):''}
-   ${b.refs&&b.abas?temaSecs(b):(b.noticias.length?`<div class="news">${b.noticias.map(card).join('')}</div>`:'')}
+   ${b.refs&&b.abas?temaSecs(b):((b.noticias.length||(b.arquivo||[]).length)&&!b.empresas?`<div class="news">${b.noticias.map(x=>card(x)).join('')}${(b.arquivo||[]).map((x,j)=>{const c=card(x,1);return !b.noticias.length&&j<3?c.replace(' hidden>','>'):c}).join('')}</div>`:'')}
    ${b.aviso?`<div class="aviso">${esc(b.aviso)}</div>`:''}${fontesHTML(b)}${pager(i)}</div></section>`).join('');
   document.querySelectorAll('#views > section[data-blk]').forEach(s=>s.remove());
   $('#metodo').insertAdjacentHTML('beforebegin',html);
-  B.forEach(b=>document.getElementById(b.id).dataset.blk='1');
+  B.forEach(b=>document.getElementById(b.id).dataset.blk='1');bindChina();
   const lastDate=b=>{const ds=[...b.noticias,...(b.empresas||[]).flatMap(e=>e.noticias||[])].map(n=>n.data).filter(d=>/^\d\d\/\d\d\/\d{4}$/.test(d||'')).sort((x,y)=>x.split('/').reverse().join('').localeCompare(y.split('/').reverse().join('')));return ds.length?ds[ds.length-1].slice(0,5):''};
-  $('#tiles').innerHTML=B.map(b=>{const all=(b.noticias||[]).concat(...(b.empresas||[]).map(e=>e.noticias||[])),k=x=>(x.data||'').split('/').reverse().join(''),n=all.slice().sort((a,c)=>k(c).localeCompare(k(a)))[0];return `<a class="qn" href="#${esc(b.id)}" style="--c:var(${BC[b.id]||'--az'})"><span class="qk">${ico(b.id)}${esc(TABN[b.id]||b.titulo)}</span><b>${n?esc(n.titulo):'Sem notícias nesta edição'}</b><span class="qd">${n?esc((n.fonte||'').split(' (')[0])+' · '+esc((n.data||'').slice(0,5)):''}</span></a>`}).join('');
+  $('#tiles').innerHTML=B.map(b=>{const all=(b.noticias||[]).concat(...(b.empresas||[]).map(e=>e.noticias||[])),k=x=>(x.data||'').split('/').reverse().join(''),n=(all.length?all:(b.arquivo||[])).slice().sort((a,c)=>k(c).localeCompare(k(a)))[0];return `<a class="qn" href="#${esc(b.id)}" style="--c:var(${BC[b.id]||'--az'})"><span class="qk">${ico(b.id)}${esc(TABN[b.id]||b.titulo)}</span><b>${n?esc(n.titulo):'Sem notícias nesta edição'}</b><span class="qd">${n?esc((n.fonte||'').split(' (')[0])+' · '+esc((n.data||'').slice(0,5)):''}</span></a>`}).join('');
   const mt=$('#metodo');mt.className+=bgCls('img/como-ler-guia.jpg');mt.style.setProperty('--img',"url('img/como-ler-guia.jpg')");
   document.querySelectorAll('.tema').forEach(c=>c.addEventListener('click',()=>{const s=c.closest('section'),bt=[...s.querySelectorAll('.abas button')].find(x=>x.dataset.aba===c.dataset.tema);if(bt){bt.click();s.querySelector('.abas').scrollIntoView({behavior:'smooth',block:'start'})}}));
-  document.querySelectorAll('.abas').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const sec=g.closest('section');sec.querySelectorAll('.card').forEach(c=>{c.hidden=!!b.dataset.aba&&c.dataset.aba!==b.dataset.aba});sec.querySelectorAll('.tsec').forEach(t=>{t.hidden=!!b.dataset.aba&&t.dataset.aba!==b.dataset.aba})}));
+  document.querySelectorAll('.abas').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const sec=g.closest('section');const ab=b.dataset.aba;let vz=0;sec.querySelectorAll('.news .card:not(.arq)').forEach(c=>{c.hidden=!!ab&&c.dataset.aba!==ab;if(!c.hidden)vz++});sec.querySelectorAll('.news .card.arq').forEach(c=>c.hidden=true);if(ab&&!vz){const o=[...sec.querySelectorAll('.news .card.arq')].find(c=>c.dataset.aba===ab);if(o)o.hidden=false}else if(!ab&&!sec.querySelector('.news .card:not(.arq)')){[...sec.querySelectorAll('.news .card.arq')].slice(0,3).forEach(c=>c.hidden=false)}sec.querySelectorAll('.tnews .card').forEach(c=>{c.hidden=false});sec.querySelectorAll('.tsec').forEach(t=>{t.hidden=!!b.dataset.aba&&t.dataset.aba!==b.dataset.aba})}));
   document.addEventListener('click',e=>{const g=e.target.closest('[data-goto]');if(!g)return;e.preventDefault();const t=document.getElementById(g.dataset.goto);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
   const m=D.fx.usd_mensal,mx=Math.max(...m.map(x=>x[1])),mn=Math.min(...m.map(x=>x[1]))*0.97;
   $('#mbars').innerHTML=m.map((x,i)=>`<div class="bar"><span>${esc(x[0])}</span><i class="${i===m.length-1?'hot':''}" style="width:${((x[1]-mn)/(mx-mn)*100).toFixed(1)}%"></i><span>${br(x[1],2)}</span></div>`).join('');
